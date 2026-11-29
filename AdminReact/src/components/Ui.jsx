@@ -1,3 +1,5 @@
+import React from 'react';
+
 export function Stat({ icon, tone = '', value, label, hint }) {
   return (
     <div className="card stat">

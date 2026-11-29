@@ -1,18 +1,18 @@
 // ==================== DATA TRANSAKSI (13 DATA SESUAI DESAIN) ====================
 const transactionsData = [
-  { no: 1,  user: "Hash Aurelia",     motor: "Honda Vario 125", date: "18 Oktober 2026", status: "Aktif",   total: "Rp 83.000" },
-  { no: 2,  user: "Reyna Putri",      motor: "Honda Vario 125", date: "19 Oktober 2026", status: "Aktif",   total: "Rp 130.000" },
-  { no: 3,  user: "Jett Oktavia",     motor: "Honda Vario 125", date: "20 Oktober 2026", status: "Aktif",   total: "Rp 150.000" },
-  { no: 4,  user: "Phoenix Saputra",  motor: "Honda Vario 125", date: "21 Oktober 2026", status: "Selesai", total: "Rp 180.000" },
-  { no: 5,  user: "Sova Mahendra",    motor: "Honda Vario 125", date: "22 Oktober 2026", status: "Selesai", total: "Rp 200.000" },
-  { no: 6,  user: "Omen Blackwood",   motor: "Honda Vario 125", date: "23 Oktober 2026", status: "Aktif",   total: "Rp 83.000" },
-  { no: 7,  user: "Raze Oktaviani",   motor: "Honda Vario 125", date: "24 Oktober 2026", status: "Aktif",   total: "Rp 130.000" },
-  { no: 8,  user: "Chamber Alfarizi", motor: "Honda Vario 125", date: "25 Oktober 2026", status: "Aktif",   total: "Rp 150.000" },
-  { no: 9,  user: "Yoru Maulana",     motor: "Honda Vario 125", date: "26 Oktober 2026", status: "Selesai", total: "Rp 180.000" },
-  { no: 10, user: "Sage Anggrain",    motor: "Honda Vario 125", date: "27 Oktober 2026", status: "Selesai", total: "Rp 200.000" },
-  { no: 11, user: "Skye Maharani",    motor: "Honda Vario 125", date: "28 Oktober 2026", status: "Aktif",   total: "Rp 83.000" },
-  { no: 12, user: "Neon Safira",      motor: "Honda Vario 125", date: "19 Oktober 2026", status: "Aktif",   total: "Rp 130.000" },
-  { no: 13, user: "Astra Valencia",   motor: "Honda Vario 125", date: "20 Oktober 2026", status: "Aktif",   total: "Rp 150.000" },
+  { no: 1,  user: "Hash Aurelia",     motor: "Honda Vario 125 Street 2024", date: "18 Oktober 2026", status: "Aktif",   total: "Rp 83.000" },
+  { no: 2,  user: "Reyna Putri",      motor: "Honda Beat Deluxe 2023/2024", date: "19 Oktober 2026", status: "Aktif",   total: "Rp 130.000" },
+  { no: 3,  user: "Jett Oktavia",     motor: "Honda Honda Beat Deluxe 2026", date: "20 Oktober 2026", status: "Aktif",   total: "Rp 150.000" },
+  { no: 4,  user: "Phoenix Saputra",  motor: "Honda Honda Beat Street 2024", date: "21 Oktober 2026", status: "Selesai", total: "Rp 180.000" },
+  { no: 5,  user: "Sova Mahendra",    motor: "Honda Honda Beat Street 2025", date: "22 Oktober 2026", status: "Selesai", total: "Rp 200.000" },
+  { no: 6,  user: "Omen Blackwood",   motor: "Honda Honda Scoopy Prestige 2023", date: "23 Oktober 2026", status: "Aktif",   total: "Rp 83.000" },
+  { no: 7,  user: "Raze Oktaviani",   motor: "Honda Vario CBS 2023", date: "24 Oktober 2026", status: "Aktif",   total: "Rp 130.000" },
+  { no: 8,  user: "Chamber Alfarizi", motor: "Honda Vario ABS 2022", date: "25 Oktober 2026", status: "Aktif",   total: "Rp 150.000" },
+  { no: 9,  user: "Yoru Maulana",     motor: "Honda Trial by CRF 2024", date: "26 Oktober 2026", status: "Selesai", total: "Rp 180.000" },
+  { no: 10, user: "Sage Anggrain",    motor: "Honda Beat Deluxe 2021/2022", date: "27 Oktober 2026", status: "Selesai", total: "Rp 200.000" },
+  { no: 11, user: "Skye Maharani",    motor: "Honda Vario 125 Street 2024", date: "28 Oktober 2026", status: "Aktif",   total: "Rp 83.000" },
+  { no: 12, user: "Neon Safira",      motor: "Honda Vario 125 Street 2024", date: "19 Oktober 2026", status: "Aktif",   total: "Rp 130.000" },
+  { no: 13, user: "Astra Valencia",   motor: "Honda Vario 125 Street 2024", date: "20 Oktober 2026", status: "Aktif",   total: "Rp 150.000" },
 ];
 
 // ==================== DATA STATISTIK PENDAPATAN 9 HARI ====================

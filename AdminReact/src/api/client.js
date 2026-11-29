@@ -22,6 +22,12 @@ const httpApi = {
   completeReturn: payload => request(`/returns/${payload.id}/complete`, { method: 'POST', body: JSON.stringify(payload) }),
   getRentals: () => request('/rentals'),
   getMotors: () => request('/motors'),
+  getTransactions: () => request('/transactions'),
+  createTransaction: payload => request('/transactions', { method: 'POST', body: JSON.stringify(payload) }),
+  updateTransaction: payload => request(`/transactions/${payload.id}`, { method: 'POST', body: JSON.stringify(payload) }),
+  setTransactionStatus: (id, status) => request(`/transactions/${id}/status`, { method: 'POST', body: JSON.stringify({ status }) }),
+  savePayment: payload => request(`/transactions/${payload.id}/payment`, { method: 'POST', body: JSON.stringify(payload) }),
+  saveInvoiceDraft: payload => request(`/transactions/${payload.id}/invoice`, { method: 'POST', body: JSON.stringify(payload) }),
   health: () => request('/health'),
   resetDemo: () => request('/demo/reset', { method: 'POST' })
 };

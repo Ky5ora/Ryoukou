@@ -177,6 +177,47 @@ tbody tr.overdue td { background: #fff9f0; }
 .is-hidden { display: none !important; }
 .placeholder { display: grid; place-items: center; min-height: 60vh; text-align: center; color: var(--muted); }
 
+/* Kelola Transaksi */
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.tab-btn { border: 0; background: transparent; padding: 9px 11px; font-size: 10px; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; }
+.tab-btn:hover { color: var(--teal); }
+.tab-btn.active { color: var(--teal); border-bottom-color: var(--teal); }
+.tab-panel { min-height: 260px; }
+.workflow-strip { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+.workflow-step { flex: 1 1 100px; min-width: 100px; padding: 8px 5px; border-radius: 9px; background: #f4f7f8; text-align: center; border: 1px solid var(--line); }
+.workflow-step span { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #dce5e9; color: #6c7a89; font-size: 9px; font-weight: 800; margin-bottom: 5px; }
+.workflow-step strong { display: block; font-size: 9px; color: #6c7a89; }
+.workflow-step.done { background: #e9f7f1; border-color: #c9e9dc; }
+.workflow-step.done span { background: var(--green); color: #fff; }
+.workflow-step.current { background: #fff4d9; border-color: #f0d498; }
+.workflow-step.current span { background: var(--orange); color: #fff; }
+.workflow-step.cancel { background: #fdeaea; border-color: #f4c2c2; }
+.workflow-step.cancel span { background: var(--red); color: #fff; }
+.customer-block, .rental-block { display: flex; gap: 11px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.customer-photo, .motor-picture { width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center; border-radius: 11px; background: #e6f4f1; color: var(--teal); font-size: 20px; overflow: hidden; }
+.customer-photo img, .motor-picture img { width: 100%; height: 100%; object-fit: cover; }
+.customer-data b, .rental-data b { display: block; font-size: 10px; }
+.customer-data span, .rental-data span { display: block; font-size: 9px; color: var(--muted); margin-top: 3px; }
+.rental-data > div { margin-bottom: 8px; }
+.doc-card { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; margin-bottom: 8px; background: #fafcfe; }
+.doc-thumb { width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center; border-radius: 8px; background: #eaf1f4; color: #4f6c7b; font-size: 17px; }
+.doc-card .doc-info { flex: 1; min-width: 0; }
+.doc-card .doc-info b { display: block; font-size: 10px; }
+.doc-card .doc-info small { display: block; color: var(--muted); font-size: 9px; margin-top: 2px; }
+.photo-grid.compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.photo-grid.compact .ph, .photo-grid.compact img { height: 58px; }
+.cost-line { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 10px; }
+.cost-line.total { border-bottom: 0; font-weight: 800; color: var(--teal); padding-top: 10px; }
+.cost-line.total strong { font-size: 15px; }
+.form-section { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.form-section h3 { margin: 0 0 10px; font-size: 11px; }
+.upload-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 14px; border: 1px dashed #c8d7dd; border-radius: 10px; background: #f7fafb; color: var(--teal); cursor: pointer; text-align: center; }
+.upload-box input { display: none; }
+.upload-box b { font-size: 10px; }
+.upload-box small { color: var(--muted); font-size: 9px; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.status-note { margin-top: 10px; }
+
 @media (max-width: 1180px) { .split { grid-template-columns: 1fr; } .grid-6 { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 900px) {
   .sidebar { position: fixed; left: -260px; z-index: 100; transition: left .2s; }
@@ -191,4 +232,7 @@ tbody tr.overdue td { background: #fff9f0; }
   .grid-4, .grid-6, .row-2, .row-3, .photo-grid, .modal-stats { grid-template-columns: 1fr; }
   .kv { grid-template-columns: 104px minmax(0, 1fr); }
   .count { margin-left: 0; width: 100%; }
+  .workflow-step { flex: 1 1 44%; }
+  .doc-card { flex-wrap: wrap; }
+  .doc-card .doc-info { flex-basis: calc(100% - 60px); }
 }

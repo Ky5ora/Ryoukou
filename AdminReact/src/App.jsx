@@ -1,8 +1,10 @@
+import React from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import Pengembalian from './pages/Pengembalian';
 import RiwayatPenyewaan from './pages/RiwayatPenyewaan';
 import LaporanDataMotor from './pages/LaporanDataMotor';
+import KelolaTransaksi from './pages/KelolaTransaksi';
 
 function Placeholder({ title }) {
   return (
@@ -29,7 +31,7 @@ export default function App() {
         <Route path="/laporan-motor" element={<LaporanDataMotor />} />
         <Route path="/dashboard" element={<Placeholder title="Dashboard" />} />
         <Route path="/motor" element={<Placeholder title="Kelola Data Motor" />} />
-        <Route path="/transaksi" element={<Placeholder title="Kelola Transaksi" />} />
+        <Route path="/transaksi" element={<KelolaTransaksi />} />
         <Route path="/info" element={<Placeholder title="Info Penyewaan" />} />
         <Route path="/pembayaran" element={<Placeholder title="Pembayaran" />} />
         <Route path="/invoice" element={<Placeholder title="Invoice" />} />

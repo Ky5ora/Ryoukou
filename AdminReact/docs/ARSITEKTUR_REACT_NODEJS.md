@@ -7,7 +7,7 @@
 | Backend | **Node.js + Express** (menyusul) |
 | Database demo | **SQLite** (direpresentasikan mock API berbasis `localStorage`) |
 | Database produksi | Supabase/PostgreSQL (skema ada di `Admin/docs/skema_database.sql`) |
-| Status saat ini | Frontend React selesai untuk 3 halaman; API masih mock |
+| Status saat ini | Frontend React selesai untuk 4 halaman; API masih mock |
 
 ---
 
@@ -32,6 +32,7 @@ AdminReact/
     ├── pages/
     │   ├── Pengembalian.jsx
     │   ├── RiwayatPenyewaan.jsx
+    │   ├── KelolaTransaksi.jsx  # daftar + tab detail + walk-in
     │   └── LaporanDataMotor.jsx
     ├── styles/admin.css
     └── utils/format.js       # money, tanggal, hitungDenda, CSV
@@ -45,7 +46,9 @@ npm install
 npm run dev
 ```
 
-Buka `http://localhost:5173/pengembalian`. Mode demo ditampilkan di sidebar: **“Demo SQLite (mock API)”**.
+Buka `http://localhost:5173/transaksi` untuk Kelola Transaksi. Halaman lain:
+`http://localhost:5173/pengembalian`, `/riwayat`, `/laporan-motor`.
+Mode demo ditampilkan di sidebar: **“Demo SQLite (mock API)”**.
 
 ## 3. LAPISAN API (Siap Diganti Backend)
 
@@ -70,8 +73,14 @@ Buat file `.env` di folder `AdminReact` dengan dua baris di atas. **Tidak ada ko
 | GET | `/api/returns` | Pengembalian | Antrean pengembalian |
 | POST | `/api/returns/:id/draft` | Pengembalian | Simpan draft pemeriksaan |
 | POST | `/api/returns/:id/complete` | Pengembalian | Tutup pengembalian + update motor + denda |
-| GET | `/api/rentals` | Riwayat | Daftar transaksi |
-| GET | `/api/motors` | Laporan | Inventaris motor + agregat sewa |
+| GET | `/api/rentals` | Riwayat | Daftar transaksi (riwayat) |
+| GET | `/api/transactions` | Kelola Transaksi | Antrean transaksi aktif |
+| POST | `/api/transactions` | Kelola Transaksi | Buat transaksi walk-in |
+| POST | `/api/transactions/:id` | Kelola Transaksi | Simpan perubahan detail/dokumen |
+| POST | `/api/transactions/:id/status` | Kelola Transaksi | Ubah status (Menunggu → Diproses → Terkonfirmasi → Selesai / Dibatalkan) |
+| POST | `/api/transactions/:id/payment` | Kelola Transaksi | Simpan status pembayaran & denda |
+| POST | `/api/transactions/:id/invoice` | Kelola Transaksi | Simpan draft invoice ke `ryokouInvoiceData` |
+| GET | `/api/motors` | Laporan / Walk-in | Inventaris motor + agregat sewa |
 | POST | `/api/demo/reset` | Demo | Reset data contoh |
 
 ## 4. SKEMA SQLITE UNTUK DEMO/BACKEND
@@ -110,6 +119,35 @@ CREATE TABLE IF NOT EXISTS rentals (
   fine NUMERIC DEFAULT 0,
   status TEXT NOT NULL,
   payment_status TEXT NOT NULL
+);
+
+-- Transaksi aktif yang dikelola admin (terpisah dari rentals sebagai riwayat)
+CREATE TABLE IF NOT EXISTS transactions (
+  id TEXT PRIMARY KEY,
+  customer TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  address TEXT,
+  motor TEXT NOT NULL,
+  plate TEXT NOT NULL,
+  branch TEXT NOT NULL,
+  start_at TEXT NOT NULL,
+  end_at TEXT NOT NULL,
+  days INTEGER NOT NULL,
+  total NUMERIC NOT NULL,
+  service_fee NUMERIC DEFAULT 10000,
+  status TEXT NOT NULL DEFAULT 'Menunggu',
+  payment_status TEXT NOT NULL DEFAULT 'Belum Lunas',
+  method TEXT,
+  guarantee TEXT,
+  docs_json TEXT DEFAULT '{}',
+  verified_docs_json TEXT DEFAULT '{}',
+  handover_photos_json TEXT DEFAULT '[]',
+  return_photos_json TEXT DEFAULT '[]',
+  condition_unit TEXT DEFAULT 'Baik',
+  fine_late NUMERIC DEFAULT 0,
+  fine_region NUMERIC DEFAULT 0,
+  fine_damage NUMERIC DEFAULT 0,
+  note TEXT
 );
 
 CREATE TABLE IF NOT EXISTS motors (

@@ -1,6 +1,7 @@
 # RYOKOU Admin — Versi React
 
-Frontend Admin Website RYOKOU untuk 3 halaman:
+Frontend Admin Website RYOKOU untuk 4 halaman:
+- **Kelola Transaksi** (`/transaksi`) — daftar transaksi, tab detail (informasi, dokumen, konfirmasi motor, pembayaran & denda), status workflow, dan Transaksi Walk-in.
 - **Pengembalian** (`/pengembalian`)
 - **Riwayat Penyewaan** (`/riwayat`)
 - **Laporan Data Motor** (`/laporan-motor`)

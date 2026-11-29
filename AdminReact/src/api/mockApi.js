@@ -1,6 +1,6 @@
 /* Mock API - meniru endpoint Node.js/Express dengan penyimpanan localStorage.
    Bentuk data mengikuti tabel SQLite pada docs/ARSITEKTUR_REACT_NODEJS.md. */
-import { returnsSeed, rentalsSeed, motorsSeed } from '../data/seed';
+import { returnsSeed, rentalsSeed, motorsSeed, transactionsSeed } from '../data/seed';
 
 const DB_KEY = 'ryokou_react_sqlite_demo_v1';
 
@@ -13,6 +13,7 @@ function readDb() {
     returns: structuredClone(returnsSeed),
     rentals: structuredClone(rentalsSeed),
     motors: structuredClone(motorsSeed),
+    transactions: structuredClone(transactionsSeed),
     activity_logs: []
   };
   writeDb(fresh);
@@ -58,6 +59,56 @@ export const mockApi = {
 
   // GET /api/motors
   async getMotors() { return delay(readDb().motors); },
+
+  // GET /api/transactions
+  async getTransactions() { return delay(readDb().transactions); },
+
+  // POST /api/transactions
+  async createTransaction(payload) {
+    const db = readDb();
+    const data = { ...payload, created_at: new Date().toISOString() };
+    db.transactions.unshift(data);
+    db.activity_logs.push({ aksi: 'transaksi_dibuat', entity: 'transaction', entity_id: data.id, created_at: new Date().toISOString() });
+    writeDb(db);
+    return delay(data);
+  },
+
+  // POST /api/transactions/:id
+  async updateTransaction(payload) {
+    const db = readDb();
+    const i = db.transactions.findIndex(t => t.id === payload.id);
+    if (i >= 0) db.transactions[i] = { ...db.transactions[i], ...payload };
+    db.activity_logs.push({ aksi: 'transaksi_diubah', entity: 'transaction', entity_id: payload.id, created_at: new Date().toISOString() });
+    writeDb(db);
+    return delay(payload);
+  },
+
+  // POST /api/transactions/:id/status
+  async setTransactionStatus(id, status) {
+    const db = readDb();
+    const i = db.transactions.findIndex(t => t.id === id);
+    if (i < 0) throw new Error('Transaksi tidak ditemukan');
+    db.transactions[i].status = status;
+    db.activity_logs.push({ aksi: 'status_transaksi', entity: 'transaction', entity_id: id, detail: { status }, created_at: new Date().toISOString() });
+    writeDb(db);
+    return delay(db.transactions[i]);
+  },
+
+  // POST /api/transactions/:id/payment
+  async savePayment(payload) {
+    const db = readDb();
+    const i = db.transactions.findIndex(t => t.id === payload.id);
+    if (i >= 0) db.transactions[i] = { ...db.transactions[i], ...payload };
+    db.activity_logs.push({ aksi: 'pembayaran_diubah', entity: 'transaction', entity_id: payload.id, created_at: new Date().toISOString() });
+    writeDb(db);
+    return delay(payload);
+  },
+
+  // POST /api/transactions/:id/invoice — meniru localStorage invoice lama
+  async saveInvoiceDraft(payload) {
+    try { localStorage.setItem('ryokouInvoiceData', JSON.stringify(payload)); } catch { /* abaikan */ }
+    return delay(payload);
+  },
 
   // GET /api/health (dipakai UI untuk menandakan mode demo)
   async health() { return { mode: 'mock-sqlite-demo', version: '0.1.0' }; },
