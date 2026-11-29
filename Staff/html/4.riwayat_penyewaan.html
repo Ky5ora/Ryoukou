@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RYOKOU Oto Rent — Riwayat Penyewaan</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans: ['"Plus Jakarta Sans"', "sans-serif"] },
+        colors: { brand: { dark: "#0C4651", darker: "#093841", light: "#16606E", gold: "#F4CE5C", cream: "#F5F2DC", bg: "#F4F7F8" } },
+      } },
+    };
+  </script>
+
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/riwayat_penyewaan.css" />
+</head>
+<body class="bg-[#F4F7F8] text-[#111827] antialiased selection:bg-[#0C4651] selection:text-white">
+
+  <div class="flex min-h-screen w-full overflow-x-clip">
+
+    <!-- SIDEBAR STAFF + BACKDROP (sidebar.js) -->
+    <script src="../js/sidebar.js" data-role="staff" data-active="riwayat"></script>
+
+    <div class="flex-1 flex flex-col min-w-0 w-full">
+
+      <!-- Top Header Bar (sama dengan halaman lain) -->
+      <header class="bg-white border-b border-gray-100 px-4 sm:px-7 py-3.5 flex items-center justify-between gap-4 sticky top-0 z-20 w-full">
+        <div class="flex items-center gap-3 flex-1 max-w-2xl">
+          <button id="toggleSidebarBtn" type="button" title="Buka / Tutup Menu Sidebar" class="p-2.5 rounded-xl bg-[#F3F2F0] hover:bg-[#E7E5E2] text-[#0C4651] transition-colors shrink-0 flex items-center justify-center">
+            <svg id="toggleIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="16" rx="2.5" /><line x1="9" y1="4" x2="9" y2="20" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l-2 2 2 2" />
+            </svg>
+            <svg id="toggleIconClosed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="16" rx="2.5" /><line x1="9" y1="4" x2="9" y2="20" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10l2 2-2 2" />
+            </svg>
+          </button>
+          <div class="relative flex-1">
+            <svg class="w-[18px] h-[18px] text-gray-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" /><path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+            </svg>
+            <input id="searchInput" type="text" placeholder="Pencarian"
+              class="w-full bg-[#F3F2F0] hover:bg-[#ECEAE7] focus:bg-white focus:ring-2 focus:ring-[#0C4651]/20 focus:border-[#0C4651] border border-transparent rounded-xl pl-11 pr-4 py-2.5 text-[13.5px] text-gray-800 placeholder-gray-400 outline-none transition-all" />
+          </div>
+        </div>
+
+        <div class="relative shrink-0">
+          <button id="profileTrigger" class="flex items-center gap-3 py-1 px-2 rounded-xl hover:bg-gray-50 transition-colors text-left">
+            <div class="w-10 h-10 rounded-full bg-[#0C4651] text-white font-bold text-[13.5px] flex items-center justify-center shrink-0">P1</div>
+            <div class="hidden sm:block leading-tight">
+              <div class="text-[13px] font-bold text-gray-900">Pegawai_001</div>
+              <div class="text-[11px] font-medium text-gray-500">Staff</div>
+            </div>
+            <svg id="profileChevron" class="w-4 h-4 text-gray-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div id="profilePopover" class="hidden absolute right-0 mt-2.5 w-64 bg-white rounded-2xl shadow-xl border border-gray-100 p-5 z-50">
+            <div class="flex items-center gap-3.5 pb-4 border-b border-gray-100">
+              <div class="w-11 h-11 rounded-full bg-[#0C4651] text-white font-bold text-[14px] flex items-center justify-center shrink-0">P1</div>
+              <div class="min-w-0">
+                <div class="text-[14px] font-bold text-gray-900 truncate">Pegawai_001</div>
+                <div class="text-[11.5px] text-gray-400 truncate">pegawai001@gmail.com</div>
+                <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#15803D] text-[10.5px] font-bold">Staff</span>
+              </div>
+            </div>
+            <button id="popoverLogoutBtn" class="mt-3.5 w-full flex items-center gap-2.5 px-2 py-2 rounded-lg text-[13px] font-semibold text-[#EF4444] hover:bg-red-50 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+              Keluar Sistem
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================== VIEW: RIWAYAT PENYEWAAN ==================== -->
+      <main id="view-riwayat" class="content w-full flex-1">
+
+        <div class="rw-head">
+          <div class="rw-head__main">
+            <div class="rw-eyebrow"><span><i></i>OPERASIONAL ARMADA • ARSIP &amp; REKAPITULASI</span><em>Tahun Operasional 2025</em></div>
+            <h1>Riwayat Penyewaan <span class="rw-ok">Arsip Terverifikasi</span></h1>
+            <p>Arsip seluruh riwayat transaksi penyewaan motor yang telah selesai maupun dibatalkan, lengkap dengan rekaman status pemesanan, log waktu serah-terima/pengembalian, dan riwayat bukti pembayaran.</p>
+          </div>
+          <div class="rw-head__act rw-noprint">
+            <div class="rw-head__row">
+              <button type="button" class="rw-btn rw-btn--ghost"><svg viewBox="0 0 24 24" class="stroke"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>1 Apr 2025 – 30 Apr 2025</button>
+              <button type="button" class="rw-btn rw-btn--line" id="exportBtn"><svg viewBox="0 0 24 24" class="stroke"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Ekspor Laporan</button>
+            </div>
+            <button type="button" class="rw-btn rw-btn--dark" id="printBtn"><svg viewBox="0 0 24 24" class="stroke"><path d="M7 9V3h10v6M7 17H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2M7 14h10v7H7z"/></svg>Cetak Rekap</button>
+          </div>
+        </div>
+
+        <!-- KPI -->
+        <section class="rw-kpis">
+          <article class="rw-kpi rw-kpi--teal">
+            <div class="rw-kpi__top"><span>TOTAL TRANSAKSI ARSIP</span><i class="rw-kpi__ico"><svg viewBox="0 0 24 24" class="stroke"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg></i></div>
+            <strong>156</strong>
+            <p><b class="rw-up"><svg viewBox="0 0 24 24" class="stroke"><path d="M4 16l6-6 4 4 6-7"/></svg>+18.4%</b><small>dibandingkan Maret 2025</small></p>
+          </article>
+          <article class="rw-kpi rw-kpi--gold">
+            <div class="rw-kpi__top"><span>TOTAL OMZET TERKUMPUL</span><i class="rw-kpi__ico rw-kpi__ico--gold"><svg viewBox="0 0 24 24" class="stroke"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></i></div>
+            <strong class="rw-money"><small>Rp</small>24.850.000</strong>
+            <p><b class="rw-up"><svg viewBox="0 0 24 24" class="stroke"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>100% Terekonsiliasi</b><small>Kas &amp; Gateway</small></p>
+          </article>
+          <article class="rw-kpi rw-kpi--green">
+            <div class="rw-kpi__top"><span>SELESAI TEPAT WAKTU</span><i class="rw-kpi__ico rw-kpi__ico--green"><svg viewBox="0 0 24 24" class="stroke"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></i></div>
+            <strong>142 <em class="rw-chip">91% Rasio Prima</em></strong>
+            <div class="rw-meter" role="img" aria-label="91 persen"><i style="width:91%"></i></div>
+            <p><small>Tanpa penalti / kerusakan</small><small><b>142 Unit</b></small></p>
+          </article>
+          <article class="rw-kpi rw-kpi--red">
+            <div class="rw-kpi__top"><span>PENGEMBALIAN BERMASALAH</span><i class="rw-kpi__ico rw-kpi__ico--red"><svg viewBox="0 0 24 24" class="stroke"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"/></svg></i></div>
+            <strong class="rw-bad">14 <small>Unit</small></strong>
+            <p><small>11 Telat + 3 Goresan</small><small class="rw-bad">+Rp 640.000 denda</small></p>
+          </article>
+        </section>
+
+        <!-- Filter + Tabel -->
+        <section class="rw-panel">
+          <div class="rw-filters rw-noprint">
+            <label class="rw-search"><svg viewBox="0 0 24 24" class="stroke"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
+              <input type="search" id="fSearch" placeholder="Cari ID, nama, atau motor" aria-label="Cari transaksi"></label>
+            <select id="fPlat" aria-label="Filter plat motor"><option value="">Semua Plat Motor</option></select>
+            <select id="fStatus" aria-label="Filter status">
+              <option value="">Semua Status (Selesai, Dibatalkan, Denda)</option>
+              <option value="done">Selesai / Lunas</option>
+              <option value="fine">Selesai + Denda Lunas</option>
+              <option value="cancel">Dibatalkan</option>
+            </select>
+            <select id="fMetode" aria-label="Filter metode pembayaran"><option value="">Semua Metode Pembayaran</option></select>
+            <select id="fBulan" aria-label="Filter periode">
+              <option value="2025-04">Bulan Ini (April 2025)</option>
+              <option value="">Semua Periode</option>
+            </select>
+            <button type="button" class="rw-reset" id="fReset" title="Atur ulang filter" aria-label="Atur ulang filter"><svg viewBox="0 0 24 24" class="stroke"><path d="M4 12a8 8 0 018-8 8 8 0 016 3M20 4v4h-4M20 12a8 8 0 01-14 5M4 20v-4h4"/></svg></button>
+          </div>
+
+          <div class="rw-scroll">
+            <table class="rw-table">
+              <thead><tr>
+                <th>ID TRANSAKSI &amp; BOOKING</th><th>DATA PELANGGAN</th><th>UNIT MOTOR &amp; PLAT</th>
+                <th>DURASI &amp; PENGEMBALIAN</th><th>TOTAL &amp; METODE</th><th>STATUS PESANAN</th><th class="rw-noprint">AKSI &amp; BUKTI</th>
+              </tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+
+          <div class="rw-foot rw-noprint">
+            <p id="pageInfo">Menampilkan 0 dari 0 transaksi</p>
+            <nav id="pager" aria-label="Halaman"></nav>
+          </div>
+        </section>
+
+        <!-- Bawah -->
+        <section class="rw-bottom">
+          <article class="rw-card">
+            <div class="rw-card__head"><svg viewBox="0 0 24 24" class="stroke"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h2>Protokol Validasi Pengembalian Digital</h2><span class="rw-sop">SOP Berlaku</span></div>
+            <p class="rw-card__txt">Setiap riwayat transaksi yang tersimpan di sistem telah melalui tahap inspeksi 4 titik: kondisi fisik bodi, kilometer akhir, status tangki bensin, dan kelengkapan 2 unit helm standar SNI.</p>
+            <div class="rw-stats">
+              <div><small>TINGKAT KETEPATAN</small><strong class="rw-up">98.2%</strong><small>Sesuai jam booking</small></div>
+              <div><small>BEBAS INSIDEN BERAT</small><strong>100%</strong><small>No kecelakaan parah</small></div>
+              <div><small>DIGITAL RECEIPT QRIS</small><strong>156 / 156</strong><small>Arsip foto &amp; log rapi</small></div>
+            </div>
+            <div class="rw-card__foot"><small>Sinkronisasi basis data terakhir: 26 April 2025, 17:00:22 WIB</small><a href="#">Lihat Log Audit Sistem ›</a></div>
+          </article>
+
+          <article class="rw-fav">
+            <div class="rw-fav__top"><small>ARMADA FAVORIT BULAN INI</small><svg viewBox="0 0 24 24" class="stroke"><circle cx="12" cy="12" r="9"/><path d="M12 8l1.5 3 3.5.5-2.5 2.5.6 3.5L12 16l-3.1 1.5.6-3.5L7 11.5 10.5 11z"/></svg></div>
+            <h2>Honda Vario 125 Street</h2>
+            <p>Mencatatkan 64 siklus rental selesai dengan tingkat kepuasan pelanggan 4.9/5.0.</p>
+            <div class="rw-fav__img">
+              <svg viewBox="0 0 160 70" role="img" aria-label="Honda Vario 125 Street di showroom"><defs><linearGradient id="fv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6a5a43"/><stop offset="1" stop-color="#2d3b3c"/></linearGradient></defs><rect width="160" height="70" fill="url(#fv)"/><rect y="52" width="160" height="18" fill="#1c2a2c"/><circle cx="58" cy="54" r="10" fill="#0f1416"/><circle cx="108" cy="54" r="10" fill="#0f1416"/><path d="M50 46c4-12 14-18 26-18h16c6 0 9 3 11 9l7 12-13 2-5-7H64l-9 7z" fill="#1a2025"/></svg>
+              <span>Plat N 1234 XXX</span>
+            </div>
+            <div class="rw-fav__foot"><small>Ketersediaan: Ready Pool A</small><b>Siap Disewa Kembali</b></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal bukti -->
+  <div class="rw-modal" id="proofModal" hidden>
+    <div class="rw-modal__box" role="dialog" aria-modal="true" aria-labelledby="proofTitle">
+      <div class="rw-modal__head"><h3 id="proofTitle">Bukti Transaksi</h3>
+        <button type="button" id="proofClose" aria-label="Tutup"><svg viewBox="0 0 24 24" class="stroke"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <dl class="rw-modal__list" id="proofBody"></dl>
+    </div>
+  </div>
+  <div class="rw-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/dashboard.js"></script>
+  <script src="../js/riwayat_penyewaan.js"></script>
+</body>
+</html>
