@@ -243,6 +243,8 @@ body {
 /* RYOKOU emblem displayed on the branded side of all authentication screens. */
 .auth-brand-logo { position:absolute; z-index:2; top:56px; left:10.5%; width:112px; height:112px; object-fit:contain; filter:drop-shadow(0 4px 8px rgba(0,0,0,.12)); }
 .auth-brand .welcome { padding-left:112px; text-align:center; margin-top:34px; margin-bottom:92px; }
+.auth-brand-login .auth-brand-logo { top:32px; left:8%; width:180px; height:185px; }
+.auth-brand-login .welcome { padding-left:0; margin-top:205px; margin-bottom:56px; }
 .otp-form-wrap { max-width:360px; }
 .otp-lock-icon { width:48px; height:48px; margin-bottom:16px; display:grid; place-items:center; border-radius:14px; background:#e8f3f4; color:#104955; font-size:23px; }
 .otp-email-display { margin:-18px 0 20px; padding:9px 11px; border:1px solid #e3eaed; border-radius:8px; background:#f8fafb; color:#56677a; font-size:10px; }
@@ -256,4 +258,6 @@ body {
 @media(max-width:760px) {
  .auth-brand-logo { top:22px; left:8%; width:68px; height:68px; }
  .auth-brand .welcome { margin:6px 0 36px; padding-left:72px; text-align:center; font-size:20px; }
+ .auth-brand-login .auth-brand-logo { top:14px; width:72px; height:72px; }
+ .auth-brand-login .welcome { margin:76px 0 22px; padding-left:0; }
 }
