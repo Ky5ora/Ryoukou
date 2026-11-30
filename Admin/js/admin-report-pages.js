@@ -338,7 +338,7 @@
         <td class="rp-money">${money(r.total)}</td>
         <td>${r.fine ? '<span class="rp-late">' + money(r.fine) + '</span>' : '—'}</td>
         <td>${pill(r.status, toneForStatus(r.status))}<span class="rp-cell-sub">${pill(r.payment, toneForStatus(r.payment))}</span></td>
-        <td><button type="button" class="workflow-btn" data-detail="${esc(r.id)}"><i class="bi bi-eye"></i> Detail</button> ${r.status === 'Selesai' ? `<a class="workflow-btn" href="invoice.html"><i class="bi bi-receipt"></i> Invoice</a>` : ''}</td>
+        <td><button type="button" class="workflow-btn" data-detail="${esc(r.id)}"><i class="bi bi-eye"></i> Detail</button> ${r.status === 'Selesai' ? `<a class="workflow-btn" href="13.invoice.html"><i class="bi bi-receipt"></i> Invoice</a>` : ''}</td>
       </tr>`).join('') : `<tr><td colspan="8"><div class="rp-empty"><i class="bi bi-inbox"></i>Belum ada transaksi yang cocok dengan filter.</div></td></tr>`;
       const info = document.getElementById('rpHistoryInfo');
       if (info) info.textContent = rows.length ? `Menampilkan ${((page - 1) * perPage) + 1}–${Math.min(page * perPage, rows.length)} dari ${rows.length} transaksi` : 'Menampilkan 0 transaksi';

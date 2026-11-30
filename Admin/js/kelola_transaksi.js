@@ -315,7 +315,7 @@ function handleAction(action) {
       }));
     } catch (error) { console.warn(error); }
     toast('Draft invoice tersimpan.');
-    window.location.href = 'invoice.html';
+    window.location.href = '13.invoice.html';
   }
 }
 
@@ -562,7 +562,7 @@ function bindEvents() {
   });
 
   function logout() {
-    if (window.confirm('Yakin ingin keluar dari halaman admin?')) window.location.href = 'login.html';
+    if (window.confirm('Yakin ingin keluar dari halaman admin?')) window.location.href = '1.login.html';
   }
   $('logoutBtn').addEventListener('click', logout);
   $('profileLogout').addEventListener('click', logout);

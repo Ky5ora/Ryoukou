@@ -18,7 +18,7 @@ document.querySelectorAll('form[data-demo]').forEach((form) => {
         localStorage.setItem('ryokouOtpEmail', email);
         localStorage.setItem('ryokouOtpFlow', 'login');
       } catch (error) { console.warn(error); }
-      window.location.href = 'otp.html?flow=login';
+      window.location.href = '3.otp.html?flow=login';
       return;
     }
 
@@ -33,7 +33,7 @@ document.querySelectorAll('form[data-demo]').forEach((form) => {
       }
       errorEl?.classList.add('d-none');
       const flow = new URLSearchParams(window.location.search).get('flow') || localStorage.getItem('ryokouOtpFlow') || 'login';
-      window.location.href = flow === 'reset' ? 'reset-password.html' : 'dashboard.html';
+      window.location.href = flow === 'reset' ? '4.reset-password.html' : '5.dashboard.html';
       return;
     }
 
@@ -45,7 +45,7 @@ document.querySelectorAll('form[data-demo]').forEach((form) => {
         return;
       }
       alert('Demo: password cocok. Hubungkan backend untuk menyimpan perubahan.');
-      location.href = 'login.html';
+      location.href = '1.login.html';
       return;
     }
 
@@ -57,7 +57,7 @@ document.querySelectorAll('form[data-demo]').forEach((form) => {
         localStorage.setItem('ryokouOtpEmail', email);
         localStorage.setItem('ryokouOtpFlow', 'reset');
       } catch (error) { console.warn(error); }
-      location.href = 'otp.html?flow=reset';
+      location.href = '3.otp.html?flow=reset';
       return;
     }
 
@@ -69,7 +69,7 @@ document.querySelectorAll('form[data-demo]').forEach((form) => {
         return;
       }
       alert('Demo: formulir pendaftaran valid. Hubungkan backend untuk membuat akun.');
-      location.href = 'login.html';
+      location.href = '1.login.html';
     }
   });
 });

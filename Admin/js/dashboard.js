@@ -321,7 +321,7 @@ const navItems = document.querySelectorAll(".nav-item");
 
 function switchNavigation(targetKey) {
   navItems.forEach(btn => {
-    const isTarget = btn.dataset.nav === targetKey || (targetKey === "dashboard" && (btn.getAttribute("href") || "").endsWith("dashboard.html"));
+    const isTarget = btn.dataset.nav === targetKey || (targetKey === "dashboard" && (btn.getAttribute("href") || "").endsWith("5.dashboard.html"));
     if (isTarget) {
       btn.classList.add("bg-white", "text-[#0C4651]", "font-semibold", "shadow-sm");
       btn.classList.remove("text-white/85", "font-medium", "hover:bg-white/10");

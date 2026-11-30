@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="id">
 <head>
@@ -13,27 +12,28 @@
   <link rel="stylesheet" href="../css/admin_pages.css">
   <link rel="stylesheet" href="../css/admin-sidebar.css">
   <link rel="stylesheet" href="../css/workflow-pages.css">
+  <link rel="stylesheet" href="../css/info-penyewaan.css">
 </head>
-<body class="workflow-body">
+<body class="workflow-body info-page" data-active-page="8.Info_penyewaan.html">
 <div class="workflow-layout">
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="dashboard.html">
+    <a class="brand" href="5.dashboard.html" data-nav="5">
       <span class="brand-mark"><img src="../assets/ryokou-logo.png" alt="Logo RYOKOU"></span>
-      <span>RYOKOU</span>
+      <span class="sidebar-label">RYOKOU</span>
     </a>
-    <p class="caption">MENU UTAMA</p>
+    <p class="caption sidebar-label">MENU UTAMA</p>
     <nav>
-      <a class="nav-item" href="dashboard.html"><i class="bi bi-grid"></i><span>Dashboard</span></a>
-      <a class="nav-item" href="Kelola_data_motor.html"><i class="bi bi-bicycle"></i><span>Kelola Data Motor</span></a>
-      <a class="nav-item" href="Kelola_transaksi.html"><i class="bi bi-clipboard-check"></i><span>Kelola Transaksi</span></a>
-      <a class="nav-item active" href="Info_penyewaan.html"><i class="bi bi-calendar2-week"></i><span>Info Penyewaan</span></a>
-      <a class="nav-item" href="Pembayaran.html"><i class="bi bi-cash-stack"></i><span>Pembayaran</span></a>
-      <a class="nav-item" href="Pengembalian.html"><i class="bi bi-arrow-return-left"></i><span>Pengembalian</span></a>
-      <a class="nav-item" href="Riwayat_penyewaan.html"><i class="bi bi-clock-history"></i><span>Riwayat Penyewaan</span></a>
-      <a class="nav-item" href="Laporan_data_motor.html"><i class="bi bi-file-earmark-text"></i><span>Laporan Data Motor</span></a>
-      <a class="nav-item" href="invoice.html"><i class="bi bi-receipt"></i><span>Invoice</span></a>
+      <a class="nav-item" href="5.dashboard.html" data-nav="5"><i class="bi bi-grid"></i><span class="sidebar-label">Dashboard</span></a>
+      <a class="nav-item" href="6.Kelola_data_motor.html" data-nav="6"><i class="bi bi-bicycle"></i><span class="sidebar-label">Kelola Data Motor</span></a>
+      <a class="nav-item" href="7.Kelola_transaksi.html" data-nav="7"><i class="bi bi-clipboard-check"></i><span class="sidebar-label">Kelola Transaksi</span></a>
+      <a class="nav-item active" href="8.Info_penyewaan.html" data-nav="8"><i class="bi bi-calendar2-week"></i><span class="sidebar-label">Info Penyewaan</span></a>
+      <a class="nav-item" href="9.Pembayaran.html" data-nav="9"><i class="bi bi-cash-stack"></i><span class="sidebar-label">Pembayaran</span></a>
+      <a class="nav-item" href="10.Pengembalian.html" data-nav="10"><i class="bi bi-arrow-return-left"></i><span class="sidebar-label">Pengembalian</span></a>
+      <a class="nav-item" href="11.Riwayat_penyewaan.html" data-nav="11"><i class="bi bi-clock-history"></i><span class="sidebar-label">Riwayat Penyewaan</span></a>
+      <a class="nav-item" href="12.Laporan_data_motor.html" data-nav="12"><i class="bi bi-file-earmark-bar-graph"></i><span class="sidebar-label">Laporan Data Motor</span></a>
+      <a class="nav-item" href="13.invoice.html" data-nav="13"><i class="bi bi-receipt"></i><span class="sidebar-label">Invoice</span></a>
     </nav>
-    <a class="logout" href="login.html"><i class="bi bi-box-arrow-right"></i><span>Keluar</span></a>
+    <a class="logout" href="1.login.html" data-nav="1"><i class="bi bi-box-arrow-right"></i><span class="sidebar-label">Keluar</span></a>
   </aside>
 
   <main class="workflow-main">
@@ -69,7 +69,7 @@
             <h3 class="workflow-section-title"><i class="bi bi-person-circle"></i> Data Pelanggan</h3>
             <div class="workflow-data">
               <span class="key">ID Penyewaan</span><span class="value">PSN-001</span>
-              <span class="key">Tanggal Pesan</span><span class="value">26 Apr 2025, 09:12 WIB</span>
+              <span class="key">Tanggal Pesan</span><span class="value">26 Apr 2025, 09.12 WIB</span>
               <span class="key">Nama Pelanggan</span><span class="value">Budi Santoso</span>
               <span class="key">No. HP</span><span class="value">081288887777</span>
               <span class="key">Alamat</span><span class="value">Jl. Melati No. 12, Kota Malang</span>
@@ -111,7 +111,7 @@
             <div class="workflow-side-preview mb-2">
               <img src="../assets/proof-ticket-demo.svg" alt="Contoh bukti pendukung">
               <div class="preview-copy"><strong>tiket_pesawat.jpg</strong><small>JPG · 2,4 MB</small></div>
-              <button class="workflow-btn" data-preview="../assets/proof-ticket-demo.svg" data-title="Bukti Pendukung">Lihat Gambar</button>
+              <button class="workflow-btn" type="button" data-preview="../assets/proof-ticket-demo.svg" data-title="Bukti Pendukung">Lihat Gambar</button>
             </div>
           </article>
 
@@ -125,7 +125,7 @@
             <div class="workflow-side-preview">
               <img src="../assets/user-demo.svg" alt="Contoh foto pengguna">
               <div class="preview-copy"><strong>foto_pengguna.jpg</strong><small>Foto pengguna · JPG</small></div>
-              <button class="workflow-btn" data-preview="../assets/user-demo.svg" data-title="Foto Pengguna">Lihat Foto</button>
+              <button class="workflow-btn" type="button" data-preview="../assets/user-demo.svg" data-title="Foto Pengguna">Lihat Foto</button>
             </div>
           </article>
 
@@ -138,8 +138,8 @@
       </div>
 
       <div class="info-page-actions">
-        <a class="workflow-btn" href="Kelola_transaksi.html"><i class="bi bi-arrow-left"></i> Kembali</a>
-        <a class="workflow-btn primary" href="Kelola_transaksi.html#konfirmasi-motor"><i class="bi bi-check2"></i> Lanjut ke Pengecekan Motor</a>
+        <a class="workflow-btn" href="7.Kelola_transaksi.html" data-nav="7"><i class="bi bi-arrow-left"></i> Kembali</a>
+        <a class="workflow-btn primary" href="7.Kelola_transaksi.html#konfirmasi-motor" data-nav="7"><i class="bi bi-check2"></i> Lanjut ke Pengecekan Motor</a>
       </div>
     </section>
   </main>
@@ -151,7 +151,7 @@
     <div class="modal-content border-0 rounded-4">
       <div class="modal-header">
         <h5 class="modal-title fs-6" id="previewTitle">Pratinjau</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
       </div>
       <div class="modal-body text-center">
         <img id="previewImage" src="" alt="Pratinjau dokumen" class="img-fluid rounded-3">
@@ -164,11 +164,13 @@
 <script src="../js/admin_pages.js"></script>
 <script src="../js/admin-sidebar.js"></script>
 <script>
-document.querySelectorAll('[data-preview]').forEach(button => button.addEventListener('click', () => {
-  document.getElementById('previewImage').src = button.dataset.preview;
-  document.getElementById('previewTitle').textContent = button.dataset.title || 'Pratinjau';
-  bootstrap.Modal.getOrCreateInstance(document.getElementById('previewModal')).show();
-}));
+  document.querySelectorAll('[data-preview]').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.getElementById('previewImage').src = button.dataset.preview;
+      document.getElementById('previewTitle').textContent = button.dataset.title || 'Pratinjau';
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('previewModal')).show();
+    });
+  });
 </script>
 <script src="../js/profile-dropdown-universal.js"></script>
 </body>
