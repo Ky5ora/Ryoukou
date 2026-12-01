@@ -66,21 +66,47 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     };
 
-    // 5. Tombol Bulat "Bayar Nanti" (Pending Payment)
+// 5. Tombol Bulat "Bayar Nanti" (Pending Payment)
     const btnBayarNanti = document.getElementById('btnBayarNanti');
     if (btnBayarNanti) {
         btnBayarNanti.addEventListener('click', function() {
-            alert('Pesanan disimpan ke Pembayaran Tertunda (Pending), Kyuu!');
+            if (dataDraft) {
+                let pesananPending = {
+                    ...dataDraft,
+                    idTransaksi: "RYK-" + Math.floor(100000 + Math.random() * 900000),
+                    platNomor: "N " + Math.floor(1000 + Math.random() * 9000) + " " + ["AB", "XY", "JK", "F"][Math.floor(Math.random() * 4)],
+                    status: "Pending (Menunggu Pembayaran)",
+                    waktuSewa: new Date().toISOString()
+                };
+                localStorage.setItem('ryokou_penyewaan_aktif', JSON.stringify(pesananPending));
+                localStorage.removeItem('ryokou_draft_pesanan');
+            }
             window.location.href = '6.info penyewaan.html';
         });
     }
 
-    // 6. Tombol Konfirmasi Selesaikan Pembayaran
+    // 6. Tombol Konfirmasi Selesaikan Pembayaran -> Masuk ke Info Penyewaan Aktif
     const btnBayar = document.getElementById('btnSelesaikanBayar');
     if (btnBayar) {
         btnBayar.addEventListener('click', function() {
-            alert('Pembayaran berhasil dikonfirmasi! Pesanan rental motor kamu aktif.');
-            localStorage.removeItem('ryokou_draft_pesanan');
+            if (dataDraft) {
+                // Buat data penyewaan aktif lengkap dengan plat nomor dan nomor transaksi acak
+                let penyewaanAktif = {
+                    ...dataDraft,
+                    idTransaksi: "RYK-" + Math.floor(100000 + Math.random() * 900000),
+                    platNomor: "N " + Math.floor(1000 + Math.random() * 9000) + " " + ["AB", "XY", "JK", "F"][Math.floor(Math.random() * 4)],
+                    status: "Aktif",
+                    waktuSewa: new Date().toISOString()
+                };
+
+                // Simpan ke storage info penyewaan
+                localStorage.setItem('ryokou_penyewaan_aktif', JSON.stringify(penyewaanAktif));
+                
+                // Hapus draft
+                localStorage.removeItem('ryokou_draft_pesanan');
+            }
+
+            // Arahkan mulus ke Info Penyewaan tanpa pop-up
             window.location.href = '6.info penyewaan.html';
         });
     }
@@ -89,12 +115,8 @@ document.addEventListener("DOMContentLoaded", function() {
     const btnBatal = document.getElementById('btnBatalkanPesanan');
     if (btnBatal) {
         btnBatal.addEventListener('click', function() {
-            const konfirmasi = confirm('Apakah kamu yakin ingin membatalkan pesanan ini, Kyuu?');
-            if (konfirmasi) {
-                localStorage.removeItem('ryokou_draft_pesanan');
-                alert('Pesanan berhasil dibatalkan.');
-                window.location.href = '5.katalog motor.html';
-            }
+            localStorage.removeItem('ryokou_draft_pesanan');
+            window.location.href = '5.katalog motor.html';
         });
     }
 });

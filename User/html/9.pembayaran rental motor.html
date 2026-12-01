@@ -88,7 +88,7 @@
                 
                 <!-- Tombol Bulat Bayar Nanti -->
                 <button type="button" id="btnBayarNanti" class="btn btn-white rounded-circle p-2 border d-flex align-items-center justify-content-center shadow-sm bg-white" style="width: 38px; height: 38px; min-width: 38px;" title="Bayar Nanti (Pending)">
-                    <span style="font-size: 0.9rem;">⏱️</span>
+                    <img src="../assets/icon-tunda-pembayaran.svg" width="18" alt="Notifikasi">
                 </button>
 
                 <div id="loggedInProfile" class="d-flex align-items-center gap-2">
@@ -173,7 +173,7 @@
                             <div class="col-6">
                                 <div class="card border rounded-3 p-3 text-center payment-card" onclick="pilihMetodeBayar('transfer')" style="cursor: pointer;">
                                     <strong class="small d-block text-dark mb-1">Transfer Bank</strong>
-                                    <small class="text-muted" style="font-size: 0.7rem;">BCA / Mandiri / BNI (VA)</small>
+                                    <small class="text-muted" style="font-size: 0.7rem;">BCA / Mandiri</small>
                                 </div>
                             </div>
                         </div>
@@ -187,7 +187,7 @@
 
                         <!-- Instruksi Transfer Bank menggunakan SVG icon-klip-salin.svg -->
                         <div id="instruksiTransfer" class="bg-light p-3 rounded-3 mb-4 border d-none">
-                            <p class="small text-muted mb-2">Nomor Virtual Account (Otomatis):</p>
+                            <p class="small text-muted mb-2">Nomor Virtual Account:</p>
                             
                             <!-- BCA VA -->
                             <div class="bg-white p-2 rounded-2 border d-flex justify-content-between align-items-center mb-2">
