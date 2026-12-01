@@ -40,16 +40,16 @@
         <div class="offcanvas-body d-flex flex-column justify-content-between p-3">
             <div>
                 <div class="sidebar-menu-label mt-1">Menu Utama</div>
-                <ul class="nav nav-pills flex-column">
+                <ul class="nav nav-pills flex-column gap-1">
                     <li class="nav-item"><a href="4.dashboard utama.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-dashboard.svg" width="18" class="me-3" alt="icon"> Dashboard</a></li> 
                     <li class="nav-item"><a href="5.katalog motor.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-motor.svg" width="18" class="me-3" alt="icon"> Katalog Motor</a></li>
                     <li class="nav-item"><a href="6.info penyewaan.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-kalender.svg" width="18" class="me-3" alt="icon"> Info Penyewaan</a></li>
                     <li class="nav-item"><a href="7.riwayat aktivitas.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-riwayat-aktivitas.svg" width="18" class="me-3" alt="icon"> Riwayat Aktivitas</a></li>
-                    <li class="nav-item"><a href="8.pengaturan.html" class="nav-link d-flex align-items-center"><img src="../assets/icon-setting.svg" width="18" class="me-3" alt="icon"> Pengaturan</a></li>
+                    <li class="nav-item"><a href="8.pengaturan.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-setting.svg" width="18" class="me-3" alt="icon"> Pengaturan</a></li>
                 </ul>
             </div>
             <div class="pt-3 border-top border-light border-opacity-10">
-                <a href="0.halaman login.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-log-out.svg" width="18" class="me-3" alt="icon"> Keluar</a>
+                <a href="0.halaman login.html" id="btnKeluarMobile" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-log-out.svg" width="18" class="me-3" alt="icon"> Keluar</a>
             </div>
         </div>
     </div>
@@ -67,16 +67,16 @@
                 </div>
 
                 <div class="sidebar-menu-label">Navigasi</div>
-                <ul class="nav nav-pills flex-column">
+                <ul class="nav nav-pills flex-column gap-1">
                     <li class="nav-item"><a href="4.dashboard utama.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-dashboard.svg" width="18" class="me-3" alt="icon"> Dashboard</a></li> 
                     <li class="nav-item"><a href="5.katalog motor.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-motor.svg" width="18" class="me-3" alt="icon"> Katalog Motor</a></li>
                     <li class="nav-item"><a href="6.info penyewaan.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-kalender.svg" width="18" class="me-3" alt="icon"> Info Penyewaan</a></li>
                     <li class="nav-item"><a href="7.riwayat aktivitas.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-riwayat-aktivitas.svg" width="18" class="me-3" alt="icon"> Riwayat Aktivitas</a></li>
-                    <li class="nav-item"><a href="8.pengaturan.html" class="nav-link d-flex align-items-center"><img src="../assets/icon-setting.svg" width="18" class="me-3" alt="icon"> Pengaturan</a></li>
+                    <li class="nav-item"><a href="8.pengaturan.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-setting.svg" width="18" class="me-3" alt="icon"> Pengaturan</a></li>
                 </ul>
             </div>
             <div class="pt-3 border-top border-light border-opacity-10">
-                <a href="0.halaman login.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-log-out.svg" width="18" class="me-3" alt="icon"> Keluar</a>
+                <a href="0.halaman login.html" id="btnKeluarDesktop" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-log-out.svg" width="18" class="me-3" alt="icon"> Keluar</a>
             </div>
         </aside>
 
@@ -85,15 +85,13 @@
             
             <!-- Topbar Sticky -->
             <div class="topbar-wrapper mb-4 sticky-top bg-light py-2 px-3 shadow-sm d-flex justify-content-end align-items-center gap-2" style="top: 0; z-index: 1020;">
-                
-                <!-- Tombol Bulat Bayar Nanti -->
-                <button type="button" id="btnBayarNanti" class="btn btn-white rounded-circle p-2 border d-flex align-items-center justify-content-center shadow-sm bg-white" style="width: 38px; height: 38px; min-width: 38px;" title="Bayar Nanti (Pending)">
-                    <span style="font-size: 0.9rem;">⏱️</span>
+                <button type="button" id="btnBayarNanti" class="btn btn-white rounded-circle p-2 border d-flex align-items-center justify-content-center shadow-sm bg-white" style="width: 38px; height: 38px; min-width: 38px;" title="Tunda Pesanan (Pending)">
+                    <img src="../assets/icon-tunda-pembayaran.svg" width="18" alt="Tunda Pesanan">
                 </button>
 
                 <div id="loggedInProfile" class="d-flex align-items-center gap-2">
                     <a href="4.halaman notifikasi.html" id="btnNotifikasi" class="btn btn-white rounded-circle p-2 border d-flex align-items-center justify-content-center shadow-sm bg-white" style="width: 38px; height: 38px; min-width: 38px;" title="Notifikasi">
-                        <img src="../assets/icon-notif.svg" width="18" alt="Notifikasi">
+                        <img src="../assets/icon-notif.svg" width="18" alt="Notifikasi" id="iconNotifImg">
                     </a>
                     <a href="4.halaman profil.html" class="d-flex align-items-center justify-content-center bg-white rounded-circle border p-1 shadow-sm text-decoration-none" style="width: 40px; height: 40px; min-width: 40px;" title="Profil Pengguna">
                         <img src="../assets/icon-profil-user.svg" width="28" height="28" class="rounded-circle object-fit-cover" alt="Profil">
@@ -153,7 +151,7 @@
 
                         <!-- Ringkasan Motor -->
                         <div class="d-flex align-items-center gap-3 p-3 bg-light rounded-3 mb-4 border">
-                            <img src="../assets/3.BeAT Deluxe.png" width="60" class="rounded-2 bg-white p-1 border object-fit-contain" alt="Motor">
+                            <img id="summaryImg" src="../assets/3.BeAT Deluxe.png" width="60" class="rounded-2 bg-white p-1 border object-fit-contain" alt="Motor">
                             <div>
                                 <strong id="summaryMotor" class="d-block text-dark small">Honda BeAT Deluxe</strong>
                                 <span class="text-muted" style="font-size: 0.75rem;" id="summaryDurasi">Durasi: 1 Hari</span>
@@ -173,7 +171,7 @@
                             <div class="col-6">
                                 <div class="card border rounded-3 p-3 text-center payment-card" onclick="pilihMetodeBayar('transfer')" style="cursor: pointer;">
                                     <strong class="small d-block text-dark mb-1">Transfer Bank</strong>
-                                    <small class="text-muted" style="font-size: 0.7rem;">BCA / Mandiri / BNI (VA)</small>
+                                    <small class="text-muted" style="font-size: 0.7rem;">BCA / Mandiri</small>
                                 </div>
                             </div>
                         </div>
@@ -185,11 +183,10 @@
                             <small class="d-block text-muted" style="font-size: 0.7rem;">Mendukung GoPay, OVO, Dana, ShopeePay</small>
                         </div>
 
-                        <!-- Instruksi Transfer Bank menggunakan SVG icon-klip-salin.svg -->
+                        <!-- Instruksi Transfer Bank -->
                         <div id="instruksiTransfer" class="bg-light p-3 rounded-3 mb-4 border d-none">
-                            <p class="small text-muted mb-2">Nomor Virtual Account (Otomatis):</p>
+                            <p class="small text-muted mb-2">Nomor Virtual Account:</p>
                             
-                            <!-- BCA VA -->
                             <div class="bg-white p-2 rounded-2 border d-flex justify-content-between align-items-center mb-2">
                                 <span class="small fw-bold">BCA: <span id="randomBcaVa">8800-7256-9773</span></span>
                                 <button type="button" id="btnSalinBca" class="btn btn-sm btn-light border p-1 rounded-2 shadow-sm d-flex align-items-center justify-content-center" onclick="salinTeks('randomBcaVa', 'btnSalinBca')" title="Salin Kode" style="width: 28px; height: 28px;">
@@ -197,7 +194,6 @@
                                 </button>
                             </div>
 
-                            <!-- Mandiri VA -->
                             <div class="bg-white p-2 rounded-2 border d-flex justify-content-between align-items-center">
                                 <span class="small fw-bold">Mandiri: <span id="randomMandiriVa">1440-8883-9877</span></span>
                                 <button type="button" id="btnSalinMandiri" class="btn btn-sm btn-light border p-1 rounded-2 shadow-sm d-flex align-items-center justify-content-center" onclick="salinTeks('randomMandiriVa', 'btnSalinMandiri')" title="Salin Kode" style="width: 28px; height: 28px;">
@@ -221,14 +217,12 @@
                                 Batalkan Pesanan
                             </button>
                         </div>
-
                     </div>
                 </div>
             </div>
         </main>
     </div>
 
-    <!-- Bootstrap JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/9.pembayaran rental motor.js"></script>
 </body>
