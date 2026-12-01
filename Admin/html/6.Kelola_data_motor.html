@@ -22,118 +22,10 @@
 </head>
 <body data-active-page="6.Kelola_data_motor.html" class="bg-[#F4F7F8] text-[#111827] antialiased selection:bg-[#0C4651] selection:text-white">
 
-  <!-- Mobile Backdrop -->
-  <div id="mobileBackdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-[1px] z-30 hidden lg:hidden transition-opacity"></div>
-
   <div class="flex min-h-screen w-full overflow-x-clip">
 
-    <!-- ==================== SIDEBAR ==================== -->
-    <aside id="sidebar" class="sidebar-expanded fixed lg:sticky top-0 left-0 z-40 h-screen bg-[#0C4651] text-white flex flex-col justify-between shrink-0 select-none shadow-xl lg:shadow-none -translate-x-full lg:translate-x-0">
-      <div>
-        <!-- Brand Header -->
-        <div id="brandHeader" class="flex items-center justify-between px-5 pt-6 pb-5">
-          <div class="flex items-center gap-3.5 min-w-0">
-            <!-- Custom SVG Logo Lencana RYOKOU -->
-            <div class="w-12 h-12 shrink-0 flex items-center justify-center" title="RYOKOU Oto Rent"><img src="../assets/ryokou-logo.png" alt="Logo RYOKOU" class="sidebar-logo-img"></div>
-            <span class="sidebar-label text-[#F4CE5C] font-extrabold text-[20px] tracking-wider uppercase truncate">RYOKOU</span>
-          </div>
-
-          <button id="closeMobileSidebarBtn" type="button" class="lg:hidden p-1.5 rounded-lg text-white/75 hover:text-white hover:bg-white/10 transition" aria-label="Tutup Menu">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-          </button>
-        </div>
-
-        <!-- Section: MENU UTAMA -->
-<div class="px-3.5 mt-2">
-  <p class="sidebar-section-title px-3 mb-2.5 text-[10px] font-bold tracking-[0.12em] text-white/60 uppercase">MENU UTAMA</p>
-  <nav class="space-y-1.5" id="mainNav">
-
-    <!-- Dashboard (aktif) -->
-    <a href="5.dashboard.html" data-tooltip="Dashboard" class="nav-item w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-[13.5px] font-semibold bg-white text-[#0C4651] shadow-sm transition-all" style="text-decoration:none">
-      <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <rect x="3" y="3" width="7" height="7" rx="1.5" />
-        <rect x="14" y="3" width="7" height="7" rx="1.5" /> 
-        <rect x="3" y="14" width="7" height="7" rx="1.5" />
-        <rect x="14" y="14" width="7" height="7" rx="1.5" />
-      </svg>
-      <span class="sidebar-label truncate">Dashboard</span>
-    </a>
-
-    <!-- Kelola Data Motor -->
-    <a href="6.Kelola_data_motor.html" data-tooltip="Kelola Data Motor" class="nav-item active active w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium text-white/85 hover:bg-white/10 hover:text-white transition-all">
-      <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-        <circle cx="5.5" cy="17.5" r="3" />
-        <circle cx="18.5" cy="17.5" r="3" />
-        <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 17.5h5l2.5-6h-5l-2 3.5H5.5M14 11.5l-1.5-3.5H10m6 3.5l2.5 6" />
-      </svg>
-      <span class="sidebar-label truncate">Kelola Data Motor</span>
-    </a>
-
-    <!-- Kelola Transaksi -->
-    <a href="7.Kelola_transaksi.html" data-tooltip="Kelola Transaksi" class="nav-item w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium text-white/85 hover:bg-white/10 hover:text-white transition-all">
-      <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-      </svg>
-      <span class="sidebar-label truncate">Kelola Transaksi</span>
-    </a>
-
-    <!-- Info Penyewaan -->
-    <a href="8.Info_penyewaan.html" data-tooltip="Info Penyewaan" class="nav-item w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium text-white/85 hover:bg-white/10 hover:text-white transition-all">
-      <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-        <rect x="3" y="4" width="18" height="18" rx="2.5" />
-        <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18M9 15h.01M12 15h.01M15 15h.01" />
-      </svg>
-      <span class="sidebar-label truncate">Info Penyewaan</span>
-    </a>
-
-    <!-- Pembayaran -->
-    <a href="9.Pembayaran.html" data-tooltip="Pembayaran" class="nav-item w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium text-white/85 hover:bg-white/10 hover:text-white transition-all">
-      <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-        <rect x="2" y="6" width="20" height="12" rx="2.5" />
-        <circle cx="12" cy="12" r="2.5" />
-        <path stroke-linecap="round" d="M6 12h.01M18 12h.01" />
-      </svg>
-      <span class="sidebar-label truncate">Pembayaran</span>
-    </a>
-
-    <!-- Pengembalian (BARU) -->
-    <a href="10.Pengembalian.html" data-tooltip="Pengembalian" class="nav-item w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium text-white/85 hover:bg-white/10 hover:text-white transition-all">
-      <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M9 14L4 9l5-5" />
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4 9h10.5a5.5 5.5 0 010 11H11" />
-      </svg>
-      <span class="sidebar-label truncate">Pengembalian</span>
-    </a>
-
-    <!-- Riwayat Penyewaan (BARU) -->
-    <a href="11.Riwayat_penyewaan.html" data-tooltip="Riwayat Penyewaan" class="nav-item w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium text-white/85 hover:bg-white/10 hover:text-white transition-all">
-      <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 109-9 9 9 0 00-6.36 2.64L3 8" />
-        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v5h5M12 7v5l3 2" />
-      </svg>
-      <span class="sidebar-label truncate">Riwayat Penyewaan</span>
-    </a>
-
-    <!-- Laporan Data Motor (BARU) -->
-    <a href="12.Laporan_data_motor.html" data-tooltip="Laporan Data Motor" class="nav-item w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium text-white/85 hover:bg-white/10 hover:text-white transition-all">
-      <svg class="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z" />
-        <path stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5M9 13h6M9 17h6" />
-      </svg>
-      <span class="sidebar-label truncate">Laporan Data Motor</span>
-    </a>
-<a class="nav-item" href="13.invoice.html"><i class="bi bi-receipt"></i><span>Invoice</span></a>
-
-  </nav>
-</div>
-
-      <div class="p-3.5">
-        <button id="sidebarLogoutBtn" type="button" data-tooltip="Keluar" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white/90 text-[13.5px] font-medium transition-all">
-          <svg class="w-[18px] h-[18px] shrink-0 text-[#F87171]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-          <span class="sidebar-label truncate">Keluar</span>
-        </button>
-      </div>
-    </aside>
+    <!-- Sidebar dipisah ke file sendiri: js/admin-sidebar-component.js -->
+    <div id="admin-sidebar-root"></div>
 
     <!-- ==================== MAIN CONTENT WRAPPER (100% FULL WIDTH) ==================== -->
     <div class="flex-1 flex flex-col min-w-0 w-full">
@@ -141,9 +33,8 @@
       <!-- Top Header -->
       <header class="bg-white border-b border-gray-100 px-4 sm:px-7 py-3.5 flex items-center justify-between gap-4 sticky top-0 z-20 w-full">
         <div class="flex items-center gap-3 flex-1 max-w-2xl">
-          <button id="toggleSidebarBtn" type="button" title="Buka / Tutup Menu" class="p-2.5 rounded-xl bg-[#F3F2F0] hover:bg-[#E7E5E2] text-[#0C4651] transition-colors shrink-0 flex items-center justify-center">
-            <svg id="toggleIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="9" y1="4" x2="9" y2="20"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l-2 2 2 2"/></svg>
-            <svg id="toggleIconClosed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="9" y1="4" x2="9" y2="20"/><path stroke-linecap="round" stroke-linejoin="round" d="M13 10l2 2-2 2"/></svg>
+          <button id="toggleSidebarBtn" type="button" title="Buka / Tutup Menu" aria-label="Buka menu" class="p-2.5 rounded-xl bg-[#F3F2F0] hover:bg-[#E7E5E2] text-[#0C4651] transition-colors shrink-0 flex items-center justify-center">
+            <i class="bi bi-list" aria-hidden="true"></i>
           </button>
           <div class="relative flex-1">
             <svg class="w-[18px] h-[18px] text-gray-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
@@ -672,8 +563,9 @@
     <span id="toastMsg">Berhasil</span>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../js/Kelola_data_motor.js"></script>
+  <script src="../js/admin-sidebar-component.js"></script>
   <script src="../js/admin-sidebar.js"></script>
-<script src="../js/profile-dropdown-universal.js"></script>
+  <script src="../js/Kelola_data_motor.js"></script>
+  <script src="../js/profile-dropdown-universal.js"></script>
 </body>
 </html>

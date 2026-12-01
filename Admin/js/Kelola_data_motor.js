@@ -513,8 +513,10 @@
       }
 
       if (window.innerWidth < 1024) {
-        sidebar.classList.add("-translate-x-full");
-        mobileBackdrop.classList.add("hidden");
+        const sb = document.getElementById("sidebar");
+        const bd = document.getElementById("mobileBackdrop") || document.getElementById("ryokouSidebarOverlay");
+        if (sb) { sb.classList.add("-translate-x-full"); sb.classList.remove("open", "mobile-open"); }
+        if (bd) { bd.classList.add("hidden"); bd.classList.remove("show"); }
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
@@ -525,32 +527,7 @@
     document.getElementById("openAddMotorBtn").addEventListener("click", () => switchView("add-motor"));
     document.getElementById("backToMotorBtn").addEventListener("click", () => switchView("motor"));
 
-    // Sidebar Toggle
-    const sidebar = document.getElementById("sidebar");
-    const mobileBackdrop = document.getElementById("mobileBackdrop");
-    let isCollapsed = false;
-
-    document.getElementById("toggleSidebarBtn").addEventListener("click", () => {
-      if (window.innerWidth >= 1024) {
-        isCollapsed = !isCollapsed;
-        sidebar.classList.toggle("sidebar-collapsed", isCollapsed);
-        sidebar.classList.toggle("sidebar-expanded", !isCollapsed);
-        document.getElementById("toggleIconOpen").classList.toggle("hidden", isCollapsed);
-        document.getElementById("toggleIconClosed").classList.toggle("hidden", !isCollapsed);
-      } else {
-        sidebar.classList.toggle("-translate-x-full");
-        mobileBackdrop.classList.toggle("hidden");
-      }
-    });
-
-    document.getElementById("closeMobileSidebarBtn").addEventListener("click", () => {
-      sidebar.classList.add("-translate-x-full");
-      mobileBackdrop.classList.add("hidden");
-    });
-    mobileBackdrop.addEventListener("click", () => {
-      sidebar.classList.add("-translate-x-full");
-      mobileBackdrop.classList.add("hidden");
-    });
+    // Sidebar toggle/close ditangani oleh admin-sidebar.js (file sidebar terpisah).
 
     // Profile Dropdown
     const profileTrigger = document.getElementById("profileTrigger");
@@ -569,8 +546,8 @@
     });
 
     const logoutFn = () => showToast("Berhasil keluar dari sistem (Admin_001)");
-    document.getElementById("sidebarLogoutBtn").addEventListener("click", logoutFn);
-    document.getElementById("popoverLogoutBtn").addEventListener("click", logoutFn);
+    document.getElementById("sidebarLogoutBtn")?.addEventListener("click", logoutFn);
+    document.getElementById("popoverLogoutBtn")?.addEventListener("click", logoutFn);
 
     // Inisialisasi Awal
     renderDashboardWidgets();

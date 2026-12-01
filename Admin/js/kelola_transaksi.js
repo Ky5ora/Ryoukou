@@ -564,14 +564,10 @@ function bindEvents() {
   function logout() {
     if (window.confirm('Yakin ingin keluar dari halaman admin?')) window.location.href = '1.login.html';
   }
-  $('logoutBtn').addEventListener('click', logout);
-  $('profileLogout').addEventListener('click', logout);
+  $('sidebarLogoutBtn')?.addEventListener('click', logout);
+  $('profileLogout')?.addEventListener('click', logout);
 
-  $('sidebarToggle').addEventListener('click', () => {
-    if (window.innerWidth <= 991) return;
-    $('sidebar').classList.toggle('collapsed');
-    $('sidebar').classList.toggle('sidebar-collapsed');
-  });
+  // Toggle sidebar ditangani oleh admin-sidebar.js (komponen sidebar terpisah).
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeDrawer();

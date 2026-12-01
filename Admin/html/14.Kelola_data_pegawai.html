@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelola Data Pegawai | RYOKOU Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/admin_pages.css">
+  <link rel="stylesheet" href="../css/admin-sidebar.css">
+  <link rel="stylesheet" href="../css/workflow-pages.css">
+  <link rel="stylesheet" href="../css/kelola_data_pegawai.css">
+</head>
+<body class="workflow-body pegawai-page" data-active-page="14.Kelola_data_pegawai.html">
+
+<div class="workflow-layout">
+  <!-- Sidebar dipisah ke file sendiri: js/admin-sidebar-component.js -->
+  <div id="admin-sidebar-root"></div>
+
+  <main class="workflow-main">
+    <header class="workflow-topbar">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Buka menu">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+      <div class="workflow-search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input id="pegawaiHeaderSearch" type="search" placeholder="Pencaharian" autocomplete="off">
+      </div>
+      <div class="workflow-profile">
+        <span class="avatar">A1</span>
+        <div class="profile-copy">
+          <strong>Admin_001</strong>
+          <small>Admin/Owner</small>
+        </div>
+        <i class="bi bi-chevron-down small" aria-hidden="true"></i>
+      </div>
+    </header>
+
+    <section class="workflow-content pegawai-content">
+      <!-- ==================== HEADING ==================== -->
+      <div class="pegawai-heading">
+        <div>
+          <h1>Kelola Data Pegawai</h1>
+          <p>Atur akun pegawai dan hak akses mereka di sistem.</p>
+        </div>
+      </div>
+
+      <div class="pegawai-workspace">
+        <section class="pegawai-card pegawai-list-card" aria-labelledby="pegawaiListTitle">
+          <div class="pegawai-list-toolbar">
+            <label class="pegawai-search-wrap" for="pegawaiSearch">
+              <i class="bi bi-search" aria-hidden="true"></i>
+              <input id="pegawaiSearch" type="search" placeholder="Cari nama pegawai..." autocomplete="off">
+            </label>
+            <button class="pegawai-btn primary" id="pegawaiAddBtn" type="button">
+              <i class="bi bi-plus-lg" aria-hidden="true"></i> Tambah Akun Pegawai
+            </button>
+          </div>
+          <div class="pegawai-table-wrap">
+            <table class="pegawai-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Lengkap</th>
+                  <th>Email</th>
+                  <th>Peran</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="pegawaiTableBody"></tbody>
+            </table>
+          </div>
+          <div class="pegawai-foot">
+            <span id="pegawaiResultInfo">Menampilkan 0 pegawai</span>
+            <div class="pegawai-pagination" id="pegawaiPagination"></div>
+          </div>
+        </section>
+
+        <aside class="pegawai-form-card" aria-labelledby="pegawaiFormTitle">
+          <form id="pegawaiForm">
+            <div class="pegawai-form-head">
+              <i class="bi bi-person-plus" aria-hidden="true"></i>
+              <h2 id="pegawaiFormTitle">Tambah Akun Pegawai</h2>
+            </div>
+            <div class="pegawai-form-body">
+              <h3 class="pegawai-section-title"><i class="bi bi-person-badge" aria-hidden="true"></i> Data Pegawai</h3>
+              <div class="pegawai-fields">
+                <div class="pegawai-field">
+                  <label for="pegawaiNama">Nama Lengkap <span>*</span></label>
+                  <input id="pegawaiNama" name="nama" type="text" placeholder="Masukkan nama lengkap" required>
+                </div>
+                <div class="pegawai-field">
+                  <label for="pegawaiEmail">Email <span>*</span></label>
+                  <input id="pegawaiEmail" name="email" type="email" placeholder="contoh@email.com" required>
+                </div>
+                <div class="pegawai-field">
+                  <label for="pegawaiTelepon">No. HP <span>*</span></label>
+                  <input id="pegawaiTelepon" name="telepon" type="tel" placeholder="08xxxxxxxxxx" required>
+                </div>
+                <div class="pegawai-field pegawai-password-field" id="pegawaiPasswordField">
+                  <label for="pegawaiPassword">Password Sementara <span>*</span></label>
+                  <div class="pegawai-password-wrap">
+                    <i class="bi bi-lock-fill" aria-hidden="true"></i>
+                    <input id="pegawaiPassword" name="password" type="password" minlength="6" placeholder="Minimal 6 karakter" required autocomplete="new-password">
+                  </div>
+                </div>
+              </div>
+
+              <section class="pegawai-access-section" aria-labelledby="pegawaiAccessTitle">
+                <h3 class="pegawai-section-title" id="pegawaiAccessTitle">
+                  <i class="bi bi-shield-lock" aria-hidden="true"></i> Hak Akses Fitur
+                </h3>
+                <p class="pegawai-access-help">Pilih fitur operasional yang boleh diakses oleh pegawai ini:</p>
+                <div class="pegawai-access-grid">
+                  <label><input type="checkbox" name="akses" value="Transaksi Walk-in"><span>Terima Walk-in</span></label>
+                  <label><input type="checkbox" name="akses" value="Verifikasi Dokumen"><span>Verifikasi Dokumen</span></label>
+                  <label><input type="checkbox" name="akses" value="Foto Serah Terima"><span>Foto Serah Terima</span></label>
+                  <label><input type="checkbox" name="akses" value="Update Status Motor"><span>Update Status Motor</span></label>
+                  <label><input type="checkbox" name="akses" value="Input Denda"><span>Input Denda</span></label>
+                  <label><input type="checkbox" name="akses" value="Terima Pembayaran Tunai"><span>Terima Pembayaran Tunai</span></label>
+                </div>
+                <p class="pegawai-access-error" id="pegawaiAccessError" role="alert" hidden>Pilih minimal satu fitur hak akses.</p>
+                <div class="pegawai-access-note"><i class="bi bi-info-circle-fill" aria-hidden="true"></i> Minimal satu fitur harus dicentang</div>
+              </section>
+            </div>
+            <div class="pegawai-form-foot">
+              <button class="pegawai-btn ghost" id="pegawaiCancelBtn" type="button" hidden>Batal</button>
+              <button class="pegawai-btn primary" type="submit" id="pegawaiSubmitBtn">
+                <i class="bi bi-floppy-fill" aria-hidden="true"></i> Simpan Akun
+              </button>
+            </div>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- ==================== MODAL HAPUS ==================== -->
+<div class="pegawai-modal" id="pegawaiDeleteModal" role="dialog" aria-modal="true" aria-labelledby="pegawaiDeleteTitle">
+  <div class="pegawai-modal-dialog" style="max-width:420px">
+    <div class="pegawai-modal-head">
+      <h2 id="pegawaiDeleteTitle">Hapus Pegawai?</h2>
+      <button class="pegawai-modal-close" id="pegawaiDeleteClose" type="button" aria-label="Tutup">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="pegawai-modal-body">
+      <p style="margin:0;font-size:13px;color:#52657a;line-height:1.6">
+        Data <strong id="pegawaiDeleteName"></strong> akan dihapus permanen dari daftar pegawai.
+      </p>
+    </div>
+    <div class="pegawai-modal-foot">
+      <button class="pegawai-btn ghost" id="pegawaiDeleteCancel" type="button">Batal</button>
+      <button class="pegawai-btn danger" id="pegawaiDeleteConfirm" type="button">Hapus</button>
+    </div>
+  </div>
+</div>
+
+<div class="pegawai-toast" id="pegawaiToast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/admin_pages.js"></script>
+<script src="../js/admin-sidebar-component.js"></script>
+<script src="../js/admin-sidebar.js"></script>
+<script src="../js/Kelola_data_pegawai.js"></script>
+<script src="../js/profile-dropdown-universal.js"></script>
+</body>
+</html>

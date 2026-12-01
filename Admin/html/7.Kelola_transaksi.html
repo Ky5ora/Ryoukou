@@ -15,44 +15,21 @@
   <link rel="stylesheet" href="../css/admin-sidebar.css">
 </head>
 
-<body>
+<body data-active-page="7.Kelola_transaksi.html">
 
 <div class="app-shell">
 
   <!-- SIDEBAR -->
-  <aside class="sidebar" id="sidebar">
-    <a class="brand" href="5.dashboard.html">
-      <span class="brand-mark"><img src="../assets/ryokou-logo.png" alt="Logo RYOKOU"></span>
-      <span>RYOKOU</span>
-    </a>
-
-    <div class="side-caption">MENU UTAMA</div>
-
-    <nav class="side-nav">
-      <a href="5.dashboard.html" class="nav-item"><i class="bi bi-grid"></i><span>Dashboard</span></a>
-      <a href="6.Kelola_data_motor.html" class="nav-item"><i class="bi bi-bicycle"></i><span>Kelola Data Motor</span></a>
-      <a href="7.Kelola_transaksi.html" class="nav-item active"><i class="bi bi-clipboard-check"></i><span>Kelola Transaksi</span></a>
-      <a href="8.Info_penyewaan.html" class="nav-item"><i class="bi bi-calendar2-week"></i><span>Info Penyewaan</span></a>
-      <a href="9.Pembayaran.html" class="nav-item"><i class="bi bi-cash-stack"></i><span>Pembayaran</span></a>
-      <a href="10.Pengembalian.html" class="nav-item"><i class="bi bi-arrow-return-left"></i><span>Pengembalian</span></a>
-      <a href="11.Riwayat_penyewaan.html" class="nav-item"><i class="bi bi-clock-history"></i><span>Riwayat Penyewaan</span></a>
-      <a href="12.Laporan_data_motor.html" class="nav-item"><i class="bi bi-file-earmark-text"></i><span>Laporan Data Motor</span></a>
-      <a href="13.invoice.html" class="nav-item"><i class="bi bi-receipt"></i><span>Invoice</span></a>
-    </nav>
-
-    <button class="logout-btn" id="logoutBtn">
-      <i class="bi bi-box-arrow-left"></i>
-      <span>Keluar</span>
-    </button>
-  </aside>
+  <!-- Sidebar dipisah ke file sendiri: js/admin-sidebar-component.js -->
+  <div id="admin-sidebar-root"></div>
 
 
   <!-- MAIN -->
   <main class="main-area">
 
     <header class="topbar">
-      <button class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Buka / tutup sidebar">
-        <i class="bi bi-layout-sidebar"></i>
+      <button class="icon-btn sidebar-toggle" id="sidebarToggle" type="button" aria-label="Buka menu">
+        <i class="bi bi-list" aria-hidden="true"></i>
       </button>
 
       <div class="top-search">
@@ -422,7 +399,8 @@
 
 <div class="toast-message" id="toastMessage"></div>
 
-<script src="../js/kelola_transaksi.js"></script>
+<script src="../js/admin-sidebar-component.js"></script>
 <script src="../js/admin-sidebar.js"></script>
+<script src="../js/kelola_transaksi.js"></script>
 </body>
 </html>

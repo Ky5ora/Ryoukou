@@ -179,3 +179,57 @@
   }
   .ryokou-sidebar-overlay.show, #overlay.show { display:block !important; }
 }
+
+/* ===== Component sidebar: fallback penuh tanpa Tailwind ===== */
+#mobileBackdrop {
+  position:fixed !important; inset:0 !important; z-index:1190 !important;
+  background:rgba(5,22,27,.42) !important; display:none !important;
+}
+#mobileBackdrop.show { display:block !important; }
+
+#sidebar {
+  display:flex !important; flex-direction:column !important;
+  justify-content:space-between !important; gap:18px !important;
+}
+#sidebar .sidebar-top {
+  display:flex !important; align-items:center !important;
+  justify-content:space-between !important; gap:8px !important;
+}
+#sidebar #brandHeader.brand { margin-bottom:18px !important; }
+#sidebar #brandHeader .brand-text {
+  color:var(--ryokou-gold) !important; font-size:20px !important;
+  font-weight:800 !important; letter-spacing:.12em !important;
+  line-height:1.1 !important; text-transform:uppercase !important;
+}
+#sidebar .sidebar-bottom { margin-top:auto !important; padding-top:12px !important; }
+
+/* Tombol buka menu di header: samakan dengan halaman workflow (.menu-toggle). */
+#toggleSidebarBtn i, #sidebarToggle i, .ryokou-mobile-menu i {
+  font-size:20px !important; line-height:1 !important;
+}
+
+/* Satu ukuran & satu bobot ikon untuk semua ikon di dalam sidebar. */
+#sidebar .nav-item > .sidebar-icon,
+#sidebar #sidebarLogoutBtn > .sidebar-icon,
+#sidebar .sidebar-close-btn > .sidebar-icon,
+#sidebar .ryokou-sidebar-collapse > .sidebar-icon {
+  width:18px !important; height:18px !important;
+  flex:0 0 18px !important; font-size:18px !important;
+  stroke-width:1.9 !important;
+}
+
+#sidebar .sidebar-close-btn {
+  display:none !important; align-items:center !important; justify-content:center !important;
+  width:34px !important; height:34px !important; padding:0 !important;
+  border:0 !important; border-radius:9px !important;
+  background:rgba(255,255,255,.10) !important; color:#fff !important; cursor:pointer !important;
+}
+#sidebar .sidebar-close-btn:hover { background:rgba(255,255,255,.18) !important; }
+
+@media (max-width:991.98px) {
+  #sidebar .sidebar-close-btn { display:inline-flex !important; }
+  #sidebar .ryokou-sidebar-collapse { display:none !important; }
+}
+@media (min-width:992px) {
+  #sidebar .sidebar-close-btn { display:none !important; }
+}
