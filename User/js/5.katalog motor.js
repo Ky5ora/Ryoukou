@@ -1,141 +1,100 @@
-document.addEventListener("DOMContentLoaded", function() {
-    
-    // 1. Sinkronisasi Nama User & Pengondisian Guest Mode
-    let namaUser = localStorage.getItem("namaPengguna") || localStorage.getItem("username");
-    let guestButtons = document.getElementById("guestButtons");
-    let loggedInProfile = document.getElementById("loggedInProfile");
-    let displayElemen = document.getElementById("namaUserDisplay");
-    
-    // Pembungkus Tombol Keluar di Bawah
-    let wrapperKeluarDesktop = document.getElementById("wrapperKeluarDesktop");
-    let wrapperKeluarMobile = document.getElementById("wrapperKeluarMobile");
-    let btnKeluarDesktop = document.getElementById("btnKeluarDesktop");
-    let btnKeluarMobile = document.getElementById("btnKeluarMobile");
+document.addEventListener("DOMContentLoaded", () => {
+    const cards = document.querySelectorAll('.item-motor');
+    const unitDisewa = JSON.parse(localStorage.getItem('ryokou_active_rentals')) || [];
 
-    // Elemen Menu yang disembunyikan saat Guest Mode
-    let menuInfoDesktop = document.getElementById("menuInfoPenyewaanDesktop");
-    let menuRiwayatDesktop = document.getElementById("menuRiwayatDesktop");
-    let menuInfoMobile = document.getElementById("menuInfoPenyewaanMobile");
-    let menuRiwayatMobile = document.getElementById("menuRiwayatMobile");
+    // 1. Sinkronisasi Status Motor (Tersedia -> Disewa dari LocalStorage)
+    const kuotaDisewa = unitDisewa.reduce((acc, u) => {
+        if (u.nama) acc[u.nama] = (acc[u.nama] || 0) + 1;
+        return acc;
+    }, {});
 
-    if (namaUser) {
-        // --- JIKA SUDAH LOGIN ---
-        if (guestButtons) guestButtons.classList.add("d-none");
-        if (loggedInProfile) {
-            loggedInProfile.classList.remove("d-none");
-            loggedInProfile.classList.add("d-flex");
-        }
-        if (displayElemen) {
-            displayElemen.textContent = namaUser.startsWith("@") ? namaUser : "@" + namaUser;
-        }
+    cards.forEach(item => {
+        const nama = item.querySelector('.nama-motor')?.textContent.trim();
+        if (nama && kuotaDisewa[nama] > 0) {
+            kuotaDisewa[nama]--;
+            item.dataset.status = 'disewa';
 
-        // Tampilkan kembali menu terproteksi & tombol Keluar saat sudah login
-        if (menuInfoDesktop) menuInfoDesktop.classList.remove("d-none");
-        if (menuRiwayatDesktop) menuRiwayatDesktop.classList.remove("d-none");
-        if (menuInfoMobile) menuInfoMobile.classList.remove("d-none");
-        if (menuRiwayatMobile) menuRiwayatMobile.classList.remove("d-none");
-        
-        if (wrapperKeluarDesktop) wrapperKeluarDesktop.classList.remove("d-none");
-        if (wrapperKeluarMobile) wrapperKeluarMobile.classList.remove("d-none");
+            const badge = item.querySelector('.status-badge');
+            const btn = item.querySelector('.action-btn');
+            item.querySelector('.card-img-motor')?.classList.add('opacity-75');
 
-        // --- DINAMIS IKON NOTIFIKASI (Merah / Bersih) ---
-        const iconNotifImg = document.getElementById("iconNotifImg");
-        const statusNotifBaru = localStorage.getItem("adaNotifikasiBaru");
-        if (iconNotifImg) {
-            if (statusNotifBaru === "true") {
-                iconNotifImg.src = "../assets/icon-notif-merah.svg";
-            } else {
-                iconNotifImg.src = "../assets/icon-notif.svg";
+            if (badge) { badge.className = 'badge-disewa status-badge'; badge.textContent = 'Disewa'; }
+            if (btn) {
+                btn.className = 'btn btn-disewa-disabled btn-sm action-btn';
+                btn.textContent = 'Disewa';
+                btn.setAttribute('disabled', 'true');
+                btn.removeAttribute('href');
             }
         }
+    });
 
-        // Fungsi Logout (Tetap di halaman saat ini / refresh)
-        const handleLogout = function(e) {
+    // 2. Sesi Login & Guest Mode
+    const namaUser = localStorage.getItem("namaPengguna") || localStorage.getItem("username");
+    const toggleEl = (ids, show) => ids.forEach(id => document.getElementById(id)?.classList.toggle('d-none', !show));
+
+    if (namaUser) {
+        toggleEl(['guestButtons'], false);
+        const profile = document.getElementById('loggedInProfile');
+        profile?.classList.remove('d-none');
+        profile?.classList.add('d-flex');
+        toggleEl(['menuInfoPenyewaanDesktop', 'menuRiwayatDesktop', 'menuInfoPenyewaanMobile', 'menuRiwayatMobile', 'wrapperKeluarDesktop', 'wrapperKeluarMobile'], true);
+
+        const iconNotif = document.getElementById("iconNotifImg");
+        if (iconNotif && localStorage.getItem("adaNotifikasiBaru") === "true") {
+            iconNotif.src = "../assets/icon-notif-merah.svg";
+        }
+
+        const handleLogout = (e) => {
             e.preventDefault();
-            localStorage.removeItem("namaPengguna");
-            localStorage.removeItem("username");
-            localStorage.removeItem("adaNotifikasiBaru");
-            window.location.reload(); // Memperbarui halaman tanpa pindah ke halaman login
+            ["namaPengguna", "username", "adaNotifikasiBaru"].forEach(k => localStorage.removeItem(k));
+            window.location.reload();
         };
-
-        if (btnKeluarDesktop) btnKeluarDesktop.addEventListener("click", handleLogout);
-        if (btnKeluarMobile) btnKeluarMobile.addEventListener("click", handleLogout);
-
+        document.getElementById("btnKeluarDesktop")?.addEventListener("click", handleLogout);
+        document.getElementById("btnKeluarMobile")?.addEventListener("click", handleLogout);
     } else {
-        // --- JIKA BELUM LOGIN (GUEST MODE) ---
-        if (guestButtons) guestButtons.classList.remove("d-none");
-        if (loggedInProfile) loggedInProfile.classList.add("d-none");
-
-        // Sembunyikan pembungkus tombol Keluar di bawah saat Guest
-        if (wrapperKeluarDesktop) wrapperKeluarDesktop.classList.add("d-none");
-        if (wrapperKeluarMobile) wrapperKeluarMobile.classList.add("d-none");
-
-        // Sembunyikan menu Info Penyewaan & Riwayat saat Guest
-        if (menuInfoDesktop) menuInfoDesktop.classList.add("d-none");
-        if (menuRiwayatDesktop) menuRiwayatDesktop.classList.add("d-none");
-        if (menuInfoMobile) menuInfoMobile.classList.add("d-none");
-        if (menuRiwayatMobile) menuRiwayatMobile.classList.add("d-none");
+        toggleEl(['guestButtons'], true);
+        toggleEl(['loggedInProfile', 'menuInfoPenyewaanDesktop', 'menuRiwayatDesktop', 'menuInfoPenyewaanMobile', 'menuRiwayatMobile', 'wrapperKeluarDesktop', 'wrapperKeluarMobile'], false);
 
         const modalEl = document.getElementById('modalWajibLogin');
-        const modalWajibLogin = modalEl ? new bootstrap.Modal(modalEl) : null;
-
-        // Proteksi klik jika mencoba membuka menu terlarang saat guest
-        const linkTerproteksi = document.querySelectorAll(
-            '.sidebar .nav-link:not(.active), .offcanvas .nav-link:not(.active)'
-        );
-
-        linkTerproteksi.forEach(elemen => {
-            if (!elemen.getAttribute('href').includes('5.katalog motor.html') && !elemen.getAttribute('href').includes('4.dashboard utama.html')) {
-                elemen.addEventListener("click", function(e) {
+        const modalLogin = modalEl ? new bootstrap.Modal(modalEl) : null;
+        document.querySelectorAll('.sidebar .nav-link:not(.active), .offcanvas .nav-link:not(.active), a.btn-sewa').forEach(link => {
+            const href = link.getAttribute('href') || '';
+            if (!href.includes('5.katalog motor.html') && !href.includes('4.dashboard utama.html')) {
+                link.addEventListener("click", (e) => {
                     e.preventDefault();
-                    e.stopPropagation();
-                    if (modalWajibLogin) {
-                        modalWajibLogin.show();
-                    }
+                    modalLogin?.show();
                 });
             }
         });
     }
 
-    // 2. Fitur Pencarian Dinamis di Halaman Katalog
+    // 3. Pencarian Dinamis & Filter Merek Motor
+    let activeMerek = 'beat';
     const inputPencarian = document.getElementById('inputPencarian');
-    if (inputPencarian) {
-        inputPencarian.addEventListener('keyup', function() {
-            let keyword = this.value.toLowerCase();
-            let daftarMotor = document.querySelectorAll('.item-motor');
 
-            daftarMotor.forEach(function(item) {
-                let namaMotor = item.querySelector('.nama-motor').textContent.toLowerCase();
-                
-                if (namaMotor.includes(keyword)) {
-                    item.style.display = ""; 
-                } else {
-                    item.style.display = "none"; 
-                }
-            });
+    const renderMerek = (merek) => {
+        cards.forEach(motor => {
+            motor.style.display = (motor.dataset.merek === merek) ? 'block' : 'none';
         });
-    }
-});
+    };
 
-// 3. Fungsi Filter Merek Motor
-function filterMerek(merek, element) {
-    document.querySelectorAll('.brand-card').forEach(card => {
-        card.classList.remove('active');
-    });
-
-    element.classList.add('active');
-
-    const inputPencarian = document.getElementById('inputPencarian');
-    if (inputPencarian) inputPencarian.value = '';
-
-    let daftarMotor = document.querySelectorAll('.item-motor');
-    daftarMotor.forEach(motor => {
-        let kategoriMotor = motor.getAttribute('data-merek');
-        
-        if (kategoriMotor === merek) {
-            motor.style.display = 'block'; 
-        } else {
-            motor.style.display = 'none';  
+    inputPencarian?.addEventListener('keyup', function() {
+        const keyword = this.value.trim().toLowerCase();
+        if (!keyword) {
+            renderMerek(activeMerek);
+            return;
         }
+        cards.forEach(item => {
+            const nama = item.querySelector('.nama-motor').textContent.toLowerCase();
+            item.style.display = nama.includes(keyword) ? 'block' : 'none';
+        });
     });
-}
+
+    window.filterMerek = function(merek, element) {
+        activeMerek = merek;
+        document.querySelectorAll('.brand-card').forEach(card => card.classList.remove('active'));
+        element.classList.add('active');
+        if (inputPencarian) inputPencarian.value = '';
+        renderMerek(merek);
+    };
+});

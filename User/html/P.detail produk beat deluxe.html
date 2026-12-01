@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail Produk - Honda BeAT Deluxe | Ryokou</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../css/P.detail produk beat deluxe.css">
+    <link rel="stylesheet" href="../css/P.detail produk motor.css">
 </head>
 <body>
 
@@ -41,15 +41,15 @@
             <div>
                 <div class="sidebar-menu-label mt-1">Menu Utama</div>
                 <ul class="nav nav-pills flex-column">
-                    <li class="nav-item"><a href="4.dashboard utama.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-dashboard.svg" width="18" class="me-3" alt="icon"> Dashboard</a></li> 
-                    <li class="nav-item"><a href="5.katalog motor.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-motor.svg" width="18" class="me-3" alt="icon"> Katalog Motor</a></li>
+                    <li class="nav-item"><a href="4.dashboard utama.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-dashboard.svg" width="18" class="me-3" alt="icon"> Dashboard</a></li>
+                    <li class="nav-item"><a href="5.katalog motor.html" class="nav-link active d-flex align-items-center"><img src="../assets/icon-motor.svg" width="18" class="me-3" alt="icon"> Katalog Motor</a></li>
                     <li class="nav-item"><a href="6.info penyewaan.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-kalender.svg" width="18" class="me-3" alt="icon"> Info Penyewaan</a></li>
                     <li class="nav-item"><a href="7.riwayat aktivitas.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-riwayat-aktivitas.svg" width="18" class="me-3" alt="icon"> Riwayat Aktivitas</a></li>
-                    <li class="nav-item"><a href="8.pengaturan.html" class="nav-link d-flex align-items-center"><img src="../assets/icon-setting.svg" width="18" class="me-3" alt="icon"> Pengaturan</a></li>
+                    <li class="nav-item"><a href="8.pengaturan.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-setting.svg" width="18" class="me-3" alt="icon"> Pengaturan</a></li>
                 </ul>
             </div>
             <div class="pt-3 border-top border-light border-opacity-10">
-                <a href="0.halaman login.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-log-out.svg" width="18" class="me-3" alt="icon"> Keluar</a>
+                <a href="0.halaman login.html" id="btnKeluarMobile" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-log-out.svg" width="18" class="me-3" alt="icon"> Keluar</a>
             </div>
         </div>
     </div>
@@ -68,23 +68,23 @@
 
                 <div class="sidebar-menu-label">Navigasi</div>
                 <ul class="nav nav-pills flex-column">
-                    <li class="nav-item"><a href="4.dashboard utama.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-dashboard.svg" width="18" class="me-3" alt="icon"> Dashboard</a></li> 
-                    <li class="nav-item"><a href="5.katalog motor.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-motor.svg" width="18" class="me-3" alt="icon"> Katalog Motor</a></li>
+                    <li class="nav-item"><a href="4.dashboard utama.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-dashboard.svg" width="18" class="me-3" alt="icon"> Dashboard</a></li>
+                    <li class="nav-item"><a href="5.katalog motor.html" class="nav-link active d-flex align-items-center"><img src="../assets/icon-motor.svg" width="18" class="me-3" alt="icon"> Katalog Motor</a></li>
                     <li class="nav-item"><a href="6.info penyewaan.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-kalender.svg" width="18" class="me-3" alt="icon"> Info Penyewaan</a></li>
                     <li class="nav-item"><a href="7.riwayat aktivitas.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-riwayat-aktivitas.svg" width="18" class="me-3" alt="icon"> Riwayat Aktivitas</a></li>
-                    <li class="nav-item"><a href="8.pengaturan.html" class="nav-link d-flex align-items-center"><img src="../assets/icon-setting.svg" width="18" class="me-3" alt="icon"> Pengaturan</a></li>
+                    <li class="nav-item"><a href="8.pengaturan.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-setting.svg" width="18" class="me-3" alt="icon"> Pengaturan</a></li>
                 </ul>
             </div>
             <div class="pt-3 border-top border-light border-opacity-10">
-                <a href="0.halaman login.html" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-log-out.svg" width="18" class="me-3" alt="icon"> Keluar</a>
+                <a href="0.halaman login.html" id="btnKeluarDesktop" class="nav-link text-white d-flex align-items-center"><img src="../assets/icon-log-out.svg" width="18" class="me-3" alt="icon"> Keluar</a>
             </div>
         </aside>
 
         <!-- Konten Utama Detail Produk -->
         <main class="main-content flex-grow-1 p-3 p-md-4">
-            
+
             <!-- Topbar Sticky -->
-            <div class="topbar-wrapper mb-4 sticky-top bg-light py-2 px-3 shadow-sm d-flex justify-content-end align-items-center gap-2" style="top: 0; z-index: 1020;">
+            <div class="topbar-wrapper mb-4 sticky-top d-flex justify-content-end align-items-center gap-2" style="top: 0; z-index: 1020;">
                 <div id="loggedInProfile" class="d-flex align-items-center gap-2">
                     <a href="4.halaman notifikasi.html" id="btnNotifikasi" class="btn btn-white rounded-circle p-2 border d-flex align-items-center justify-content-center shadow-sm bg-white" style="width: 38px; height: 38px; min-width: 38px;" title="Notifikasi">
                         <img src="../assets/icon-notif.svg" width="18" alt="Notifikasi" id="iconNotifImg">
@@ -94,58 +94,91 @@
                     </a>
                 </div>
             </div>
-            
+
             <div class="row g-4">
-                <!-- Kolom Kiri: Detail & Spesifikasi Motor -->
+                <!-- Kolom Kiri: Detail & Spesifikasi Honda BeAT Deluxe -->
                 <div class="col-lg-7 ps-md-0">
-                    <div class="position-relative bg-light rounded-4 overflow-hidden mb-3 box-gambar-motor shadow-sm text-center p-4">
-                        <img src="../assets/3.BeAT Deluxe.png" class="gambar-motor-lebar img-fluid" style="max-height: 250px;" alt="Honda BeAT Deluxe">
+                    <div class="box-gambar-motor shadow-sm mb-3">
+                        <img src="../assets/3.BeAT Deluxe.png" class="gambar-motor-lebar img-fluid" alt="Honda BeAT Deluxe">
                     </div>
-                    
-                    <h4 class="fw-bold mb-0 mt-3">Honda BeAT Deluxe</h4>
-                    <small class="text-muted d-block mb-3">Tahun 2024 • Matic 110cc</small>
+
+                    <h4 class="fw-bold mb-0 mt-3" id="namaMotor">Honda BeAT Deluxe</h4>
+                    <small class="text-muted d-block mb-3">Tahun 2024 • Matic Irit BBM • 110cc</small>
 
                     <div class="d-flex gap-4 border-bottom mb-3">
-                        <span id="tabDeskripsi" class="tab-deskripsi active pb-2" style="cursor: pointer;" onclick="switchTab('deskripsi')">Deskripsi</span>
-                        <span id="tabSpesifikasi" class="tab-deskripsi pb-2" style="cursor: pointer;" onclick="switchTab('spesifikasi')">Spesifikasi</span>
+                        <span id="tabDeskripsi" class="tab-deskripsi active pb-2" onclick="switchTab('deskripsi')">Deskripsi</span>
+                        <span id="tabSpesifikasi" class="tab-deskripsi pb-2" onclick="switchTab('spesifikasi')">Spesifikasi</span>
                     </div>
 
                     <!-- Konten Tab 1: Deskripsi -->
                     <div id="kontenDeskripsi" class="d-block">
+                        <p class="text-secondary small mb-3">
+                            Varian tertinggi skutik kompak Honda dengan balutan warna <em>matte</em> elegan dan emblem 3D Deluxe. Dilengkapi teknologi <strong>Idling Stop System (ISS)</strong> yang mematikan mesin otomatis saat berhenti sejenak untuk konsumsi bahan bakar super hemat.
+                        </p>
                         <ul class="list-unstyled d-flex flex-column gap-2 text-secondary small">
                             <li class="d-flex align-items-center gap-2">
                                 <img src="../assets/icon-deskripsi-perisai-centang.svg" width="18" alt="icon">
-                                Motor dalam kondisi prima, dan servis rutin
-                            </li>
-                            <li class="d-flex align-items-center gap-2">
-                                <img src="../assets/icon-deskripsi-perisai-centang.svg" width="18" alt="icon">
-                                Rem CBS, lampu LED terang
+                                Unit prima tahun 2024, servis berkala rutin, &amp; surat kendaraan lengkap
                             </li>
                             <li class="d-flex align-items-center gap-2">
                                 <img src="../assets/icon-deskripsi-mesin.svg" width="18" alt="icon">
-                                Mesin eSP bertenaga, irit bahan bakar
+                                Mesin 109,5 cc eSP PGM-FI bertenaga dengan fitur Idling Stop System (ISS) &amp; ACG Starter
+                            </li>
+                            <li class="d-flex align-items-center gap-2">
+                                <img src="../assets/icon-deskripsi-perisai-centang.svg" width="18" alt="icon">
+                                Rem Combi Brake System (CBS), lampu depan LED, &amp; Secure Key Shutter
                             </li>
                             <li class="d-flex align-items-center gap-2">
                                 <img src="../assets/icon-deskripsi-kursi.svg" width="18" alt="icon">
-                                Jok ergonomis, bagasi luas 12L
+                                Power Charger 12W di konsol depan, bobot ringan 88 kg, &amp; bagasi luas 12 Liter
                             </li>
                         </ul>
                     </div>
 
-                    <!-- Konten Tab 2: Spesifikasi -->
+                    <!-- Konten Tab 2: Spesifikasi Pabrikan -->
                     <div id="kontenSpesifikasi" class="d-none">
                         <div class="row g-3 text-secondary small">
-                            <div class="col-6 d-flex align-items-center gap-2">
-                                <div><small class="d-block text-muted">Tahun</small><strong>Tahun 2024</strong></div>
+                            <div class="col-6 d-flex align-items-start gap-2">
+                                <img src="../assets/icon-spesifikasi-kalender-motor.svg" width="20" class="mt-1 flex-shrink-0" alt="Tahun">
+                                <div>
+                                    <small class="d-block text-muted">Tahun</small>
+                                    <strong>Tahun 2024</strong>
+                                </div>
                             </div>
-                            <div class="col-6 d-flex align-items-center gap-2">
-                                <div><small class="d-block text-muted">Mesin</small><strong>Mesin 110cc eSP</strong></div>
+                            <div class="col-6 d-flex align-items-start gap-2">
+                                <img src="../assets/icon-spesifikasi-mesin.svg" width="20" class="mt-1 flex-shrink-0" alt="Mesin">
+                                <div>
+                                    <small class="d-block text-muted">Mesin</small>
+                                    <strong>109,5 cc SOHC eSP (PGM-FI + ISS)</strong>
+                                </div>
                             </div>
-                            <div class="col-6 d-flex align-items-center gap-2">
-                                <div><small class="d-block text-muted">Bagasi</small><strong>Kapasitas 12 Liter</strong></div>
+                            <div class="col-6 d-flex align-items-start gap-2">
+                                <img src="../assets/icon-spesifikasi-transmisi.svg" width="20" class="mt-1 flex-shrink-0" alt="Transmisi">
+                                <div>
+                                    <small class="d-block text-muted">Transmisi</small>
+                                    <strong>Otomatis V-Matic</strong>
+                                </div>
                             </div>
-                            <div class="col-6 d-flex align-items-center gap-2">
-                                <div><small class="d-block text-muted">Pengereman</small><strong>CBS (Combi Brake System)</strong></div>
+                            <div class="col-6 d-flex align-items-start gap-2">
+                                <img src="../assets/icon-spesifikasi-pengereman.svg" width="20" class="mt-1 flex-shrink-0" alt="Pengereman">
+                                <div>
+                                    <small class="d-block text-muted">Pengereman</small>
+                                    <strong>CBS (Cakram Hidrolik &amp; Tromol)</strong>
+                                </div>
+                            </div>
+                            <div class="col-6 d-flex align-items-start gap-2">
+                                <img src="../assets/icon-spesifikasi-kapasitas-bagasi.svg" width="20" class="mt-1 flex-shrink-0" alt="Bagasi">
+                                <div>
+                                    <small class="d-block text-muted">Bagasi &amp; Tangki</small>
+                                    <strong>Bagasi 12 L • Tangki 4,2 L</strong>
+                                </div>
+                            </div>
+                            <div class="col-6 d-flex align-items-start gap-2">
+                                <img src="../assets/icon-spesifikasi-color.svg" width="20" class="mt-1 flex-shrink-0" alt="Warna">
+                                <div>
+                                    <small class="d-block text-muted">Warna Unit</small>
+                                    <strong>Deluxe Black (Matte)</strong>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -157,10 +190,10 @@
                         <small class="text-muted">Mulai dari</small>
                         <h3 class="fw-bold text-dark mb-4">Rp 83.000 <span class="fs-6 text-muted fw-normal">/ Hari</span></h3>
 
-                        <form id="formPemesanan">
+                        <form id="formPemesanan" action="9.pembayaran rental motor.html" method="GET">
                             <!-- Tanggal Peminjaman -->
                             <div class="mb-3">
-                                <label class="form-label small fw-semibold">Tanggal Peminjaman</label>
+                                <label class="form-label small fw-semibold">Tanggal Pengambilan</label>
                                 <div class="d-flex gap-2 align-items-center">
                                     <input type="date" id="inputTanggalMulai" class="form-control bg-light border-0 small" required>
                                     <span class="text-muted">s/d</span>
@@ -195,17 +228,15 @@
                                     <a href="https://www.google.com/maps/search/?api=1&query=Mall+Dinoyo+City+Malang" target="_blank" id="linkLihatPeta" class="small text-decoration-none">Lihat di Peta</a>
                                 </div>
                                 <div class="d-flex align-items-center justify-content-between gap-2 bg-light p-2 rounded-3 border" data-bs-toggle="modal" data-bs-target="#modalPilihLokasi" style="cursor: pointer;">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="lh-1">
-                                            <strong class="d-block small text-dark" id="displayKotaLokasi">Kota Malang,</strong>
-                                            <small class="text-muted" id="displayDetailLokasi">Mall Dinoyo City</small>
-                                        </div>
+                                    <div class="lh-1">
+                                        <strong class="d-block small text-dark" id="displayKotaLokasi">Kota Malang,</strong>
+                                        <small class="text-muted" id="displayDetailLokasi">Mall Dinoyo City</small>
                                     </div>
                                     <span class="badge bg-white text-dark border shadow-sm px-2 py-1" style="font-size: 0.7rem;">Pilih</span>
                                 </div>
                             </div>
 
-                            <button type="submit" class="btn w-100 py-2 text-white fw-semibold rounded-3 shadow-sm" style="background-color: #085a6b;">
+                            <button type="submit" class="btn btn-sewa w-100 py-2 text-white fw-semibold rounded-3 shadow-sm">
                                 Sewa Sekarang
                             </button>
                         </form>
@@ -240,6 +271,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../js/P.detail produk beat deluxe.js"></script>
+    <script src="../js/P.detail produk motor.js"></script>
 </body>
 </html>

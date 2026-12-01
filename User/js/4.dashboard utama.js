@@ -1,153 +1,103 @@
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", () => {
+    const cards = document.querySelectorAll('.item-motor');
+    const unitDisewa = JSON.parse(localStorage.getItem('ryokou_active_rentals')) || [];
 
-    // 1. Fitur Pencarian Motor
+    // 1. Sinkronisasi Status Motor (Tersedia -> Disewa per unit) & Update Unit Ready
+    const kuotaDisewa = unitDisewa.reduce((acc, u) => {
+        if (u.nama) acc[u.nama] = (acc[u.nama] || 0) + 1;
+        return acc;
+    }, {});
+
+    let totalDisewa = 0;
+    cards.forEach(item => {
+        const nama = item.querySelector('.nama-motor')?.textContent.trim();
+        if (nama && kuotaDisewa[nama] > 0) {
+            kuotaDisewa[nama]--;
+            totalDisewa++;
+            item.dataset.status = 'disewa';
+
+            const badge = item.querySelector('.status-badge');
+            const btn = item.querySelector('.action-btn');
+            item.querySelector('.card-img-motor')?.classList.add('opacity-75');
+
+            if (badge) { badge.className = 'badge-disewa status-badge'; badge.textContent = 'Disewa'; }
+            if (btn) {
+                btn.className = 'btn btn-disewa-disabled btn-sm action-btn';
+                btn.textContent = 'Disewa';
+                btn.setAttribute('disabled', 'true');
+                btn.removeAttribute('href');
+            }
+        }
+    });
+
+    const statReady = document.getElementById('statUnitReady');
+    if (statReady) statReady.textContent = Math.max(0, cards.length - totalDisewa);
+
+    // 2. Pencarian & Filter Kategori Terpadu
     const inputPencarian = document.getElementById('inputPencarian');
-    if (inputPencarian) {
-        inputPencarian.addEventListener('keyup', function() {
-            let keyword = this.value.toLowerCase();
-            let daftarMotor = document.querySelectorAll('.item-motor');
+    const filterBtns = document.querySelectorAll('.filter-pill-btn');
+    let activeFilter = 'all';
 
-            daftarMotor.forEach(function(item) {
-                let namaMotor = item.querySelector('.nama-motor').textContent.toLowerCase();
-                
-                if (namaMotor.includes(keyword)) {
-                    item.style.display = ""; 
-                } else {
-                    item.style.display = "none"; 
-                }
-            });
+    const applyFilter = () => {
+        const keyword = (inputPencarian?.value || '').toLowerCase();
+        cards.forEach(card => {
+            const nama = card.querySelector('.nama-motor').textContent.toLowerCase();
+            const matchKategori = activeFilter === 'all' || card.dataset.status === activeFilter || card.dataset.cc === activeFilter;
+            card.style.display = (nama.includes(keyword) && matchKategori) ? '' : 'none';
         });
-    }
+    };
 
-    // 2. Menampilkan Nama User dari LocalStorage & Pengondisian Guest Mode
+    inputPencarian?.addEventListener('keyup', applyFilter);
+    filterBtns.forEach(btn => btn.addEventListener('click', function() {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        activeFilter = this.dataset.filter;
+        applyFilter();
+    }));
+
+    // 3. Sesi Login & Guest Mode
     const namaUser = localStorage.getItem("namaPengguna") || localStorage.getItem("username");
-    const guestButtons = document.getElementById("guestButtons");
-    const loggedInProfile = document.getElementById("loggedInProfile");
-    const displayElemen = document.getElementById("namaUserDisplay");
-    
-    // Pembungkus Tombol Keluar di Bawah
-    const wrapperKeluarDesktop = document.getElementById("wrapperKeluarDesktop");
-    const wrapperKeluarMobile = document.getElementById("wrapperKeluarMobile");
-    const btnKeluarDesktop = document.getElementById("btnKeluarDesktop");
-    const btnKeluarMobile = document.getElementById("btnKeluarMobile");
-
-    // Elemen Menu yang ingin disembunyikan saat Guest Mode
-    const menuInfoDesktop = document.getElementById("menuInfoPenyewaanDesktop");
-    const menuRiwayatDesktop = document.getElementById("menuRiwayatDesktop");
-    const menuInfoMobile = document.getElementById("menuInfoPenyewaanMobile");
-    const menuRiwayatMobile = document.getElementById("menuRiwayatMobile");
+    const toggleEl = (ids, show) => ids.forEach(id => document.getElementById(id)?.classList.toggle('d-none', !show));
 
     if (namaUser) {
-        // --- JIKA SUDAH LOGIN ---
-        if (guestButtons) guestButtons.classList.add("d-none");
-        if (loggedInProfile) {
-            loggedInProfile.classList.remove("d-none");
-            loggedInProfile.classList.add("d-flex");
-        }
-        if (displayElemen) {
-            displayElemen.textContent = namaUser.startsWith("@") ? namaUser : "@" + namaUser;
-        }
+        toggleEl(['guestButtons'], false);
+        const profile = document.getElementById('loggedInProfile');
+        profile?.classList.remove('d-none');
+        profile?.classList.add('d-flex');
+        toggleEl(['menuInfoPenyewaanDesktop', 'menuRiwayatDesktop', 'menuInfoPenyewaanMobile', 'menuRiwayatMobile', 'wrapperKeluarDesktop', 'wrapperKeluarMobile'], true);
 
-        // Tampilkan menu khusus member & Tampilkan tombol Keluar di bawah
-        if (menuInfoDesktop) menuInfoDesktop.classList.remove("d-none");
-        if (menuRiwayatDesktop) menuRiwayatDesktop.classList.remove("d-none");
-        if (menuInfoMobile) menuInfoMobile.classList.remove("d-none");
-        if (menuRiwayatMobile) menuRiwayatMobile.classList.remove("d-none");
-        
-        if (wrapperKeluarDesktop) wrapperKeluarDesktop.classList.remove("d-none");
-        if (wrapperKeluarMobile) wrapperKeluarMobile.classList.remove("d-none");
-
-        // --- DINAMIS IKON NOTIFIKASI (Merah / Bersih) ---
-        const iconNotifImg = document.getElementById("iconNotifImg");
-        const statusNotifBaru = localStorage.getItem("adaNotifikasiBaru"); // "true" jika ada notif baru
-        if (iconNotifImg) {
-            if (statusNotifBaru === "true") {
-                iconNotifImg.src = "../assets/icon-notif-merah.svg";
-            } else {
-                iconNotifImg.src = "../assets/icon-notif.svg";
-            }
+        const iconNotif = document.getElementById("iconNotifImg");
+        if (iconNotif && localStorage.getItem("adaNotifikasiBaru") === "true") {
+            iconNotif.src = "../assets/icon-notif-merah.svg";
         }
 
-        // Fungsi Logout (Langsung hapus sesi & refresh halaman saat ini tanpa pindah halaman)
-        const handleLogout = function(e) {
+        const handleLogout = (e) => {
             e.preventDefault();
-            localStorage.removeItem("namaPengguna");
-            localStorage.removeItem("username");
-            localStorage.removeItem("adaNotifikasiBaru");
-            window.location.reload(); // Memperbarui halaman saat ini, status berubah jadi guest
+            ["namaPengguna", "username", "adaNotifikasiBaru"].forEach(k => localStorage.removeItem(k));
+            window.location.reload();
         };
-
-        if (btnKeluarDesktop) btnKeluarDesktop.addEventListener("click", handleLogout);
-        if (btnKeluarMobile) btnKeluarMobile.addEventListener("click", handleLogout);
-
+        document.getElementById("btnKeluarDesktop")?.addEventListener("click", handleLogout);
+        document.getElementById("btnKeluarMobile")?.addEventListener("click", handleLogout);
     } else {
-        // --- JIKA BELUM LOGIN (GUEST MODE) ---
-        if (guestButtons) guestButtons.classList.remove("d-none");
-        if (loggedInProfile) loggedInProfile.classList.add("d-none");
-
-        // Sembunyikan pembungkus tombol Keluar di bawah saat masih guest
-        if (wrapperKeluarDesktop) wrapperKeluarDesktop.classList.add("d-none");
-        if (wrapperKeluarMobile) wrapperKeluarMobile.classList.add("d-none");
-
-        // Sembunyikan menu Info Penyewaan & Riwayat Aktivitas saat Guest
-        if (menuInfoDesktop) menuInfoDesktop.classList.add("d-none");
-        if (menuRiwayatDesktop) menuRiwayatDesktop.classList.add("d-none");
-        if (menuInfoMobile) menuInfoMobile.classList.add("d-none");
-        if (menuRiwayatMobile) menuRiwayatMobile.classList.add("d-none");
+        toggleEl(['guestButtons'], true);
+        toggleEl(['loggedInProfile', 'menuInfoPenyewaanDesktop', 'menuRiwayatDesktop', 'menuInfoPenyewaanMobile', 'menuRiwayatMobile', 'wrapperKeluarDesktop', 'wrapperKeluarMobile'], false);
 
         const modalEl = document.getElementById('modalWajibLogin');
-        const modalWajibLogin = modalEl ? new bootstrap.Modal(modalEl) : null;
-
-        // Proteksi menu lain jika diklik saat guest
-        const linkTerproteksi = document.querySelectorAll(
-            '.sidebar .nav-link:not(.active), .offcanvas .nav-link:not(.active)'
-        );
-
-        linkTerproteksi.forEach(elemen => {
-            if (!elemen.getAttribute('href').includes('5.katalog motor.html') && !elemen.getAttribute('href').includes('4.dashboard utama.html')) {
-                elemen.addEventListener("click", function(e) {
+        const modalLogin = modalEl ? new bootstrap.Modal(modalEl) : null;
+        document.querySelectorAll('.sidebar .nav-link:not(.active), .offcanvas .nav-link:not(.active), a.btn-sewa').forEach(link => {
+            const href = link.getAttribute('href') || '';
+            if (!href.includes('5.katalog motor.html') && !href.includes('4.dashboard utama.html')) {
+                link.addEventListener("click", (e) => {
                     e.preventDefault();
-                    e.stopPropagation();
-                    if (modalWajibLogin) {
-                        modalWajibLogin.show();
-                    }
+                    modalLogin?.show();
                 });
             }
         });
     }
 
-    // 3. Tombol "Jelajahi Unit Populer" (Scroll Halus ke Bawah)
-    const btnJelajahi = document.querySelector('.btn-hero-cta');
-    const headerUnitPopuler = document.getElementById('headerUnitPopuler');
-    if (btnJelajahi && headerUnitPopuler) {
-        btnJelajahi.addEventListener('click', function(e) {
-            e.preventDefault();
-            headerUnitPopuler.scrollIntoView({ behavior: 'smooth' });
-        });
-    }
-
-    // 4. Fitur Filter Kategori Unit
-    const filterButtons = document.querySelectorAll('.filter-pill-btn');
-    if (filterButtons.length > 0) {
-        filterButtons.forEach(btn => {
-            btn.addEventListener('click', function() {
-                filterButtons.forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                
-                const filter = this.getAttribute('data-filter');
-                const daftarMotor = document.querySelectorAll('.item-motor');
-
-                daftarMotor.forEach(card => {
-                    const status = card.getAttribute('data-status');
-                    const cc = card.getAttribute('data-cc');
-                    
-                    if (filter === 'all' || status === filter || cc === filter) {
-                        card.style.display = '';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            });
-        });
-    }
+    // 4. Scroll Halus Hero Button
+    document.querySelector('.btn-hero-cta')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('headerUnitPopuler')?.scrollIntoView({ behavior: 'smooth' });
+    });
 });
