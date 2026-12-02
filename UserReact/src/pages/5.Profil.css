@@ -1,0 +1,24 @@
+/* Kartu & Formulir Profil */
+.card-profile {
+    border: 1px solid #E2E8F0;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+}
+
+.card-profile .form-control:focus,
+.card-profile .form-select:focus {
+    border-color: #104652;
+    box-shadow: 0 0 0 3px rgba(16, 70, 82, 0.1);
+}
+
+.btn-teal {
+    background-color: #104652;
+    color: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.btn-teal:hover {
+    background-color: #0E4B5B;
+    color: #ffffff;
+}

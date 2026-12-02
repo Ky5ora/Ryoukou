@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Info Penyewaan - RYOKOU Rental Motor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/user-sidebar.css">
+    <link rel="stylesheet" href="../css/6.info penyewaan.css">
+</head>
+<body>
+
+    <div class="d-flex">
+        <!-- Sidebar otomatis dimuat oleh ../js/user-sidebar.js -->
+
+        <!-- Konten Utama Info Penyewaan -->
+        <main class="main-content flex-grow-1 p-3 p-md-4">
+            
+            <!-- Topbar Sticky -->
+            <div class="topbar-wrapper mb-4 sticky-top bg-light py-2 shadow-sm" style="top: 0; z-index: 1020;">
+                <div class="row align-items-center justify-content-between g-2">
+                    <div class="col-7 col-md-7 col-lg-6">
+                        <div class="input-group style-search rounded-pill px-3 py-1 bg-white border">
+                            <span class="input-group-text bg-transparent border-0 ps-0"><img src="../assets/icon-pencarian.svg" width="16" alt="icon"></span>
+                            <input type="text" id="inputPencarian" class="form-control border-0 bg-transparent shadow-none px-1" style="font-size: 0.85rem;" placeholder="Pencarian Sewaan...">
+                        </div>
+                    </div>
+                    <div class="col-5 col-md-5 col-lg-6 d-flex justify-content-end align-items-center gap-2">
+                        <!-- Guest Mode -->
+                        <div id="guestButtons" class="d-none align-items-center gap-2">
+                            <a href="0.halaman login.html" class="btn btn-outline-teal btn-sm rounded-pill fw-semibold px-3" style="font-size: 0.78rem;">Masuk</a>
+                            <a href="3.halaman daftar.html" class="btn btn-teal btn-sm rounded-pill fw-semibold px-3 text-white" style="font-size: 0.78rem;">Daftar</a>
+                        </div>
+                        <!-- Logged In Mode -->
+                        <div id="loggedInProfile" class="d-flex align-items-center gap-2">
+                            <a href="6.info penyewaan.html" id="btnTundaPesananTop" class="btn btn-white rounded-circle p-2 border d-flex align-items-center justify-content-center shadow-sm bg-white" style="width: 38px; height: 38px; min-width: 38px;" title="Tunda Pesanan (Pending)">
+                                <img src="../assets/icon-tunda-pembayaran.svg" width="18" alt="Tunda Pesanan">
+                            </a>
+                            <a href="4.halaman notifikasi.html" id="btnNotifikasi" class="btn btn-white rounded-circle p-2 border d-flex align-items-center justify-content-center shadow-sm bg-white" style="width: 38px; height: 38px; min-width: 38px;" title="Notifikasi">
+                                <img src="../assets/icon-notif.svg" width="18" alt="Notifikasi" id="iconNotifImg">
+                            </a>
+                            <a href="4.halaman profil.html" class="d-flex align-items-center justify-content-center bg-white rounded-circle border p-1 shadow-sm text-decoration-none" style="width: 40px; height: 40px; min-width: 40px;" title="Profil Pengguna">
+                                <img src="../assets/icon-profil-user.svg" width="28" height="28" class="rounded-circle object-fit-cover" alt="Profil">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Container -->
+            <div class="px-2">
+                <h5 class="fw-bold mb-4">Unit yang Disewa</h5>
+
+                <!-- Grid Item Unit Disewa -->
+                <div class="row g-4" id="containerUnitDisewa">
+                    <!-- Kondisi Default Kosong -->
+                    <div class="col-12" id="emptyStateSewa">
+                        <div class="card border-0 shadow-sm rounded-4 p-5 text-center bg-white">
+                            <div class="mb-3"><img src="../assets/icon-kalender.svg" width="50" class="opacity-25" alt="Kosong"></div>
+                            <h6 class="fw-bold text-dark mb-1">Belum Ada Unit yang Disewa</h6>
+                            <p class="text-muted small mb-3">Kamu belum memiliki penyewaan motor aktif atau tertunda saat ini. Yuk pilih motor impianmu di katalog!</p>
+                            <div><a href="5.katalog motor.html" class="btn btn-sm text-white rounded-pill fw-semibold px-4 py-2" style="background-color: #104652;">Lihat Katalog Motor</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL: RINCIAN SEWA -->
+    <div class="modal fade" id="modalRincian" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4 p-3">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="fw-bold text-dark">Rincian Sewa Unit</h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-2 pb-3">
+                    <div class="text-center mb-3">
+                        <img id="imgModalRincian" src="../assets/3.BeAT Deluxe.png" class="img-fluid" style="max-height: 100px;" alt="Motor">
+                        <h6 class="fw-bold text-dark mt-2 mb-0" id="namaMotorRincian">Honda BeAT Deluxe</h6>
+                        <small class="text-muted">Sewa Aktif (Sedang Berjalan)</small>
+                    </div>
+                    <div class="bg-light p-3 rounded-3 small mb-3">
+                        <div class="d-flex justify-content-between mb-2"><span class="text-muted">Nomor Transaksi:</span><strong class="text-dark" id="transaksiModalRincian">#RYK-000000</strong></div>
+                        <div class="d-flex justify-content-between mb-2"><span class="text-muted">Plat Nomor:</span><strong class="text-dark" id="platMotorRincian">N 1234 AB</strong></div>
+                        <div class="d-flex justify-content-between mb-2"><span class="text-muted">Tanggal Mulai:</span><strong class="text-dark" id="mulaiModalRincian">Hari Ini</strong></div>
+                        <div class="d-flex justify-content-between mb-2"><span class="text-muted">Durasi Sewa:</span><strong class="text-dark" id="durasiModalRincian">1 Hari</strong></div>
+                        <div class="d-flex justify-content-between mb-2"><span class="text-muted">Fasilitas Termasuk:</span><strong class="text-dark">1 Helm Bersih + 1 Set Jas Hujan</strong></div>
+                        <div class="d-flex justify-content-between border-top pt-2 mt-2"><span class="text-muted">Total Biaya:</span><strong style="color: #104652;" id="totalModalRincian">Rp 83.000</strong></div>
+                    </div>
+                    <div class="d-grid"><button type="button" class="btn text-white rounded-pill fw-semibold py-2" data-bs-dismiss="modal" style="background-color: #104652;">Tutup</button></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: PERPANJANG SEWA -->
+    <div class="modal fade" id="modalPerpanjang" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4 p-3">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="fw-bold text-dark">Perpanjang Durasi Sewa</h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-2 pb-3">
+                    <p class="text-muted small mb-3">Atur tambahan durasi waktu untuk unit <strong id="namaMotorPerpanjang" class="text-dark">Honda BeAT Deluxe</strong> (Maks. 30 Hari):</p>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-dark">Jumlah Tambahan Hari</label>
+                        <div class="input-group">
+                            <button class="btn btn-outline-secondary px-3" type="button" id="btnMinus">−</button>
+                            <input type="number" class="form-control text-center fw-bold shadow-none no-spinner" id="inputJumlahHari" value="1" min="1" max="30">
+                            <button class="btn btn-outline-secondary px-3" type="button" id="btnPlus">+</button>
+                        </div>
+                    </div>
+                    <div class="bg-light p-3 rounded-3 small mb-4 position-relative">
+                        <div id="loadingKalkulasi" class="position-absolute top-0 start-0 w-100 h-100 bg-white bg-opacity-75 rounded-3 d-none align-items-center justify-content-center" style="z-index: 5;">
+                            <div class="spinner-border spinner-border-sm me-2" role="status" style="color: #104652;"></div>
+                            <span class="fw-semibold text-dark" style="font-size: 0.8rem;">Menghitung ulang...</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-1"><span class="text-muted">Batas Sewa Saat Ini:</span><span class="fw-semibold text-dark" id="teksBatasLama">-</span></div>
+                        <div class="d-flex justify-content-between mb-1"><span class="text-muted">Estimasi Batas Baru:</span><span class="fw-semibold text-success" id="teksBatasBaru">-</span></div>
+                        <div class="d-flex justify-content-between border-top pt-2 mt-2"><span class="text-muted">Total Biaya Tambahan:</span><strong style="color: #104652;" id="teksTotalBiaya">Rp 0</strong></div>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn text-white rounded-pill fw-semibold py-2" id="btnBukaKonfirmasi" style="background-color: #104652;">Konfirmasi Perpanjang</button>
+                        <button type="button" class="btn btn-outline-secondary rounded-pill fw-semibold py-2" data-bs-dismiss="modal">Batal</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: KONFIRMASI PERPANJANG -->
+    <div class="modal fade" id="modalKonfirmasiFinal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4 p-4 text-center">
+                <div class="modal-header border-0 pb-0 justify-content-end"><button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                <div class="modal-body pt-0 px-3 pb-3">
+                    <div class="mb-3"><img src="../assets/icon-peringatan.svg" width="55" alt="Peringatan" class="mb-2"></div>
+                    <h5 class="fw-bold text-dark mb-2">Yakin Ingin Memperpanjang?</h5>
+                    <p class="text-muted small mb-4">Anda akan memperpanjang sewa <strong id="konfirmasiNamaMotor" class="text-dark">Honda BeAT Deluxe</strong> selama <span id="konfirmasiJumlahHari" class="text-dark fw-bold">1 Hari</span> dengan biaya tambahan <span id="konfirmasiTotalBiaya" class="fw-bold" style="color: #104652;">Rp 0</span>.</p>
+                    <div class="d-grid gap-2">
+                        <button type="button" class="btn text-white rounded-pill fw-semibold py-2" id="btnEksekusiPerpanjang" style="background-color: #104652;">Ya, Lanjutkan</button>
+                        <button type="button" class="btn btn-outline-secondary rounded-pill fw-semibold py-2" data-bs-toggle="modal" data-bs-target="#modalPerpanjang">Kembali Ubah</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/user-sidebar.js"></script>
+    <script src="../js/6.info penyewaan.js"></script>
+</body>
+</html>

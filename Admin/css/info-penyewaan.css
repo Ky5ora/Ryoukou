@@ -1,0 +1,239 @@
+/* RYOKOU - Info Penyewaan (halaman 8)
+   Perbaikan tata letak mengikuti referensi screenshot: sidebar kiri, topbar,
+   kartu Detail Pesanan di kiri, kartu pendukung di kanan, dan bar aksi bawah. */
+
+.info-page {
+  --teal: #104650;
+  --teal-dark: #0b3942;
+  --gold: #f4ce5c;
+  --bg: #f1f5f8;
+  --line: #e6edf1;
+  --muted: #7e8b9c;
+}
+
+.info-page.workflow-body {
+  background: var(--bg);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  color: #182438;
+}
+
+.info-page .workflow-layout { display: flex; min-height: 100vh; width: 100%; }
+.info-page .workflow-main { min-width: 0; flex: 1 1 auto; background: var(--bg); }
+.info-page .workflow-topbar {
+  height: 64px;
+  padding: 0 26px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.info-page .workflow-search {
+  width: 220px;
+  height: 34px;
+  border-radius: 9px;
+  background: #f3f5f7;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  color: #758397;
+}
+.info-page .workflow-search input {
+  border: 0; outline: 0; background: transparent; width: 100%;
+  font: inherit; font-size: 11px; color: #263449;
+}
+.info-page .workflow-profile { margin-left: auto; display: flex; align-items: center; gap: 9px; }
+.info-page .workflow-profile .avatar {
+  width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--teal); color: #fff; font-size: 10px; font-weight: 800;
+}
+.info-page .workflow-profile strong { display: block; font-size: 10px; }
+.info-page .workflow-profile small { display: block; color: #8793a3; font-size: 9px; }
+
+.info-page .workflow-content { width: 100%; max-width: 980px; padding: 24px 28px 30px; margin: 0; }
+.info-page .workflow-heading { margin-bottom: 16px; }
+.info-page .workflow-heading h1 { margin: 0 0 5px; font-size: 20px; font-weight: 800; letter-spacing: -.35px; color: #152238; }
+.info-page .workflow-heading p { margin: 0; color: #8190a3; font-size: 11px; }
+
+.info-page .workflow-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: 0 3px 13px rgba(16, 55, 68, .035);
+  padding: 19px;
+  height: auto;
+}
+.info-page .workflow-card-title {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid #edf1f4;
+}
+.info-page .workflow-card-title h2 { margin: 0; font-size: 13px; font-weight: 800; color: #1b2b3e; }
+.info-page .workflow-card-title p { color: #8a97a8; font-size: 9px; margin: 3px 0 0; }
+.info-page .workflow-card-title i { font-size: 16px; width: 18px; }
+.info-page .workflow-section-title {
+  display: flex; align-items: center; gap: 8px;
+  margin: 12px 0 8px; font-size: 11px; font-weight: 800; color: #23364a;
+}
+.info-page .workflow-section-title i { color: var(--teal); font-size: 15px; width: 17px; }
+.info-page .workflow-data {
+  display: grid; grid-template-columns: 150px minmax(0, 1fr);
+  gap: 8px 12px; font-size: 10px; line-height: 1.55;
+}
+.info-page .workflow-data .key { color: #7b8797; }
+.info-page .workflow-data .value { color: #263449; font-weight: 700; overflow-wrap: anywhere; }
+.info-page .workflow-divider { border: 0; border-top: 1px solid #edf1f4; margin: 13px 0; }
+.info-page .workflow-total {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 12px 13px; background: #e3f4f1; border-radius: 9px;
+  color: #0e645d; font-weight: 800; font-size: 11px;
+}
+.info-page .workflow-total strong { font-size: 17px; color: var(--teal); }
+
+.info-page .workflow-side-preview {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr) auto;
+  gap: 9px;
+  align-items: center;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.info-page .workflow-side-preview img {
+  width: 70px; height: 54px; border-radius: 7px; object-fit: cover; background: #edf2f5;
+}
+.info-page .workflow-side-preview .preview-copy { min-width: 0; flex: 1; }
+.info-page .workflow-side-preview strong { display: block; font-size: 9px; overflow-wrap: anywhere; }
+.info-page .workflow-side-preview small { display: block; color: #8693a3; font-size: 8px; margin-top: 3px; }
+.info-page .workflow-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 8px 11px; border-radius: 8px; border: 1px solid #dce5e9;
+  background: #fff; color: #314155; text-decoration: none;
+  font-size: 10px; font-weight: 700; transition: .18s;
+}
+.info-page .workflow-btn:hover { background: #f4f8f9; color: var(--teal); }
+.info-page .workflow-btn.primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+.info-page .workflow-btn.primary:hover { background: var(--teal-dark); color: #fff; }
+.info-page .workflow-status {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px;
+  border-radius: 30px; color: #b46a12; background: #fff2d6; font-size: 9px; font-weight: 800;
+}
+.info-page .workflow-status i { font-size: 12px; width: auto; }
+.info-page .workflow-note {
+  background: #e8f7f5; border: 1px solid #cce9e4; border-radius: 10px;
+  padding: 12px; color: #23665f; font-size: 9px; line-height: 1.65;
+}
+.info-page .workflow-note i { margin-right: 5px; }
+.info-page .info-page-actions {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin-top: 16px; padding: 12px 14px; background: #e8edf1;
+  border: 1px solid #e1e8ed; border-radius: 12px;
+}
+.info-page .info-page-actions .workflow-btn { min-height: 36px; }
+
+/* Proporsi desktop sesuai referensi: kartu detail lebih luas, panel kanan lebih sempit. */
+@media (min-width: 1200px) {
+  .info-page #sidebar,
+  .info-page #sidebar.sidebar-expanded,
+  .info-page #sidebar:not(.sidebar-collapsed) {
+    width: 160px !important;
+    min-width: 160px !important;
+    flex-basis: 160px !important;
+  }
+  .info-page #sidebar {
+    padding: 16px 10px 12px !important;
+  }
+  .info-page #sidebar #brandHeader {
+    gap: 7px !important;
+    margin: 0 4px 18px !important;
+    padding: 2px 4px 12px !important;
+  }
+  .info-page #sidebar .brand-mark {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+  }
+  .info-page #sidebar .brand-text {
+    font-size: 16px !important;
+  }
+  .info-page #sidebar .sidebar-section-title {
+    margin: 0 8px 8px !important;
+  }
+  .info-page #sidebar nav > a,
+  .info-page #sidebar .nav-item {
+    gap: 8px !important;
+    min-height: 38px;
+    padding: 8px 8px !important;
+    font-size: 10px !important;
+  }
+  .info-page #sidebar nav > a > i,
+  .info-page #sidebar .nav-item > i,
+  .info-page #sidebar .nav-item > svg {
+    width: 16px !important;
+    height: 16px !important;
+    flex-basis: 16px !important;
+  }
+  .info-page #sidebar .logout,
+  .info-page #sidebar .logout-btn {
+    padding: 9px 9px !important;
+    font-size: 10px !important;
+  }
+  .info-page .workflow-content > .row {
+    --bs-gutter-x: 16px;
+  }
+  .info-page .workflow-content > .row > .col-xl-8 {
+    flex: 0 0 72%;
+    max-width: 72%;
+  }
+  .info-page .workflow-content > .row > .col-xl-4 {
+    flex: 0 0 28%;
+    max-width: 28%;
+  }
+  .info-page .workflow-side-preview {
+    grid-template-columns: 58px minmax(0, 1fr) auto;
+  }
+  .info-page .workflow-side-preview img {
+    width: 58px;
+    height: 48px;
+  }
+  .info-page .workflow-card {
+    padding: 16px;
+  }
+  .info-page .workflow-card-title {
+    margin-bottom: 4px;
+  }
+  .info-page .workflow-section-title {
+    margin-top: 10px;
+  }
+  .info-page .workflow-divider {
+    margin: 10px 0;
+  }
+}
+
+/* Sidebar khusus halaman ini mengikuti policy ikon seragam RYOKOU. */
+.info-page #sidebar nav > a > i,
+.info-page #sidebar .nav-item > i,
+.info-page #sidebar .logout > i { width: 20px !important; height: 20px !important; flex: 0 0 20px !important; font-size: 18px !important; line-height: 20px !important; text-align: center !important; }
+.info-page .sidebar .nav-item span,
+.info-page .sidebar .logout span { white-space: nowrap; }
+
+@media (max-width: 991.98px) {
+  .info-page .workflow-topbar { padding: 0 14px; height: 58px; }
+  .info-page .workflow-search { width: auto; flex: 1; }
+  .info-page .workflow-profile .profile-copy { display: none; }
+  .info-page .workflow-content { padding: 18px 14px 24px; }
+  .info-page .workflow-data { grid-template-columns: 120px minmax(0, 1fr); }
+  .info-page .info-page-actions { flex-wrap: wrap; }
+  .info-page .info-page-actions .workflow-btn { flex: 1 1 auto; }
+}
+
+@media (max-width: 575.98px) {
+  .info-page .workflow-data { grid-template-columns: 1fr; gap: 2px; }
+  .info-page .workflow-data .value { margin-bottom: 8px; }
+  .info-page .workflow-heading h1 { font-size: 18px; }
+  .info-page .workflow-card { padding: 15px; }
+}

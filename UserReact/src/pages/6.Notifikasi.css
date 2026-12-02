@@ -1,0 +1,29 @@
+/* Kartu Notifikasi */
+.card-notif {
+    border: 1px solid #E2E8F0;
+    transition: all 0.2s ease;
+    background-color: #ffffff;
+    cursor: pointer;
+}
+
+.card-notif:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+    transform: translateY(-1px);
+}
+
+.card-notif.unread {
+    border-left: 4px solid #104652;
+    background-color: #f8fafc;
+}
+
+/* Tombol Teal Utama */
+.btn-teal {
+    background-color: #104652;
+    color: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.btn-teal:hover {
+    background-color: #0E4B5B;
+    color: #ffffff;
+}
