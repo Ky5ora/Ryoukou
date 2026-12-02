@@ -42,7 +42,7 @@ Ini front-end demo. Data login, akun, email verifikasi, transaksi, dan password 
 ## Revisi lanjutan (22 November 2026)
 - Pengaturan akun dipindahkan dari sidebar ke dropdown profil admin. Halaman akun mengikuti tampilan profil, mendukung ubah foto, nama lengkap, dan email (disimpan lokal di browser).
 - Halaman Pembayaran dirapikan mengikuti screenshot: validasi diterima/ditolak, pilihan alasan penolakan, catatan, modal untuk melihat bukti pembayaran, dan tombol unduh bukti. Invoice hanya ditampilkan setelah pembayaran diterima.
-- Login diarahkan ke halaman OTP. Kode simulasi untuk demo adalah `123456`; alur ini belum mengirim OTP melalui email/SMS karena proyek belum terhubung ke backend.
+- Login diarahkan ke halaman OTP. Kode demo dibuat acak dan ditampilkan di halaman untuk sesi tersebut; kode belum dikirim melalui email/SMS karena proyek belum terhubung ke backend atau layanan email.
 - Empat kartu statistik Dashboard (Total Unit Motor, Tersedia, Disewa, Perbaikan) disamakan tinggi, jarak, ikon, dan tata letaknya.
 - Navigasi profil di halaman admin menyediakan akses ke Pengaturan dan Keluar dari Admin.
 

@@ -26,8 +26,9 @@ body.workflow-body.rp-page { background: var(--rp-bg); }
 .rp-heading-actions .workflow-btn { min-height: 36px; }
 
 /* Stat cards */
-.rp-stat { display: flex; align-items: center; gap: 13px; min-height: 86px; }
-.rp-stat-icon { width: 44px; height: 44px; flex: 0 0 44px; display: grid; place-items: center; border-radius: 12px; font-size: 19px; background: #e6f4f1; color: var(--rp-teal); }
+.rp-stat { display: flex; align-items: center; gap: 14px; min-height: 92px; }
+.rp-stat-icon { width: 52px; height: 52px; flex: 0 0 52px; display: grid; place-items: center; border-radius: 14px; font-size: 24px; line-height: 1; background: #e6f4f1; color: var(--rp-teal); }
+.rp-stat-icon i { display: block; line-height: 1; }
 .rp-stat-icon.gold { background: #fff4d9; color: var(--rp-orange); }
 .rp-stat-icon.blue { background: #e7f1fb; color: var(--rp-blue); }
 .rp-stat-icon.red { background: #fdecec; color: var(--rp-red); }
@@ -35,6 +36,24 @@ body.workflow-body.rp-page { background: var(--rp-bg); }
 .rp-stat strong { display: block; font-size: 20px; line-height: 1.15; font-weight: 800; color: var(--rp-ink); font-variant-numeric: tabular-nums; }
 .rp-stat span { display: block; margin-top: 3px; color: var(--rp-muted); font-size: 10px; }
 .rp-stat small { display: block; margin-top: 3px; font-size: 9px; color: var(--rp-green); font-weight: 700; }
+
+/* Make key icons clearer on the return and rental-history pages. */
+.rp-page[data-page="pengembalian"] .rp-stat-icon,
+.rp-page[data-page="riwayat"] .rp-stat-icon { width: 58px; height: 58px; flex-basis: 58px; font-size: 29px; }
+.rp-page[data-page="pengembalian"] .workflow-heading h1 > i,
+.rp-page[data-page="riwayat"] .workflow-heading h1 > i { font-size: 24px; }
+.rp-page[data-page="pengembalian"] .rp-section-title i,
+.rp-page[data-page="riwayat"] .rp-section-title i,
+.rp-page[data-page="pengembalian"] .workflow-section-title i,
+.rp-page[data-page="riwayat"] .workflow-section-title i { font-size: 15px; }
+.rp-page[data-page="pengembalian"] .workflow-btn i,
+.rp-page[data-page="riwayat"] .workflow-btn i { font-size: 14px; }
+.rp-page[data-page="pengembalian"] .rp-pill i,
+.rp-page[data-page="riwayat"] .rp-pill i { font-size: 12px; }
+.rp-page[data-page="pengembalian"] .rp-inline-alert i,
+.rp-page[data-page="riwayat"] .rp-inline-alert i { font-size: 14px; }
+.rp-page[data-page="pengembalian"] .rp-photo-inner i { font-size: 24px; }
+.rp-page[data-page="laporan-motor"] .rp-stat-icon { width: 58px; height: 58px; flex-basis: 58px; font-size: 29px; }
 
 /* Panels, titles, toolbar */
 .rp-card { padding: 18px; }

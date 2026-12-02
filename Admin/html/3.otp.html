@@ -11,7 +11,15 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../css/auth.css">
 </head>
-<body>
+<body class="otp-page">
+  <aside class="otp-toast-card" id="otpToast" role="status" aria-live="polite">
+    <div class="otp-toast-header">
+      <span class="otp-toast-badge">Kode OTP (Demo)</span>
+      <small class="otp-toast-time">Baru saja</small>
+    </div>
+    <p class="otp-toast-caption">Kode OTP Anda:</p>
+    <strong class="otp-toast-code" id="otpDemoCode">------</strong>
+  </aside>
   <main class="auth-page">
     <section class="auth-brand">
       <div class="circle circle-one"></div><div class="circle circle-two"></div>
@@ -23,12 +31,12 @@
       <div class="auth-form otp-form-wrap">
         <div class="otp-lock-icon"><i class="bi bi-shield-lock"></i></div>
         <h2>Verifikasi Kode OTP</h2>
-        <p class="auth-subtitle">Masukkan 6 digit kode verifikasi untuk melanjutkan. Kode dikirim ke email admin yang terdaftar.</p>
-        <div class="otp-email-display" id="otpEmailDisplay">admin001@gmail.com</div>
+        <p class="auth-subtitle">Masukkan 6 digit kode untuk melanjutkan.</p>
+        <div class="otp-email-display">Akun: <span id="otpEmailDisplay">admin001@gmail.com</span></div>
         <form id="otpForm" data-demo="otp">
           <label class="otp-label" for="otpCode">Kode OTP</label>
           <input id="otpCode" class="otp-code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" required aria-describedby="otpHelp">
-          <small id="otpHelp" class="otp-help">Untuk demo frontend, gunakan kode <strong>246801</strong>.</small>
+          <small id="otpHelp" class="otp-help">Kode demo ditampilkan di notifikasi pojok kanan atas; kode tidak dikirim melalui email.</small>
           <div class="otp-error d-none" id="otpError" role="alert">Kode OTP tidak sesuai. Periksa kembali kode yang dimasukkan.</div>
           <button class="auth-btn" type="submit">VERIFIKASI SEKARANG</button>
         </form>
@@ -37,6 +45,5 @@
     </section>
   </main>
   <script src="../js/auth.js"></script>
-  <script src="../js/otp.js"></script>
 </body>
 </html>

@@ -51,19 +51,19 @@ function statusClass(status) {
 }
 
 const defaultTransactions = [
-  ['TRX-001', 'Valentina Alexsandra', '0811-2345-6789', 'Honda Beat Deluxe', 'N 1234 KZ', '2026-11-18T09:00', 2, 'Menunggu'],
-  ['TRX-002', 'Backwood Chamber', '0812-3344-5566', 'Honda Beat Deluxe', 'N 2234 AB', '2026-11-23T16:00', 2, 'Diproses'],
-  ['TRX-003', 'Jett Oktavia', '0857-9911-2233', 'Honda Beat Deluxe', 'N 3234 CD', '2026-11-02T11:00', 2, 'Terkonfirmasi'],
-  ['TRX-004', 'Phonic Saputra', '0813-2211-8899', 'Honda Beat Deluxe', 'N 4421 MN', '2026-11-08T09:00', 2, 'Selesai'],
-  ['TRX-005', 'Fajar Ramadhan', '0821-4455-6677', 'Honda Beat Deluxe', 'N 5512 KP', '2026-11-12T08:00', 1, 'Dibatalkan'],
-  ['TRX-006', 'Omen Blackwood', '0813-5566-7788', 'Honda Beat Deluxe', 'N 6610 BS', '2026-11-04T10:00', 3, 'Diproses'],
-  ['TRX-007', 'Budi Santoso', '0812-8888-7777', 'Honda Beat Deluxe', 'N 7718 VQ', '2026-11-07T07:00', 2, 'Diproses'],
-  ['TRX-008', 'Chamber Alfariz', '0812-7777-6666', 'Honda Beat Deluxe', 'N 8821 KZ', '2026-11-09T13:00', 2, 'Menunggu'],
-  ['TRX-009', 'Yors Maulana', '0812-7777-6666', 'Honda Beat Deluxe', 'N 9930 AB', '2026-11-08T10:00', 1, 'Selesai'],
-  ['TRX-010', 'Sage Anggraini', '0813-2211-8899', 'Honda Beat Deluxe', 'N 1144 MN', '2026-12-10T08:00', 2, 'Terkonfirmasi'],
-  ['TRX-011', 'Skye Maharani', '0812-1010-2020', 'Honda Beat Deluxe', 'N 2255 AB', '2026-11-18T09:00', 2, 'Menunggu'],
-  ['TRX-012', 'Neon Safira', '0812-3030-4040', 'Honda Beat Deluxe', 'N 3366 CD', '2026-11-18T11:00', 2, 'Diproses'],
-  ['TRX-013', 'Astra Valencia', '0812-5050-6060', 'Honda Beat Deluxe', 'N 4477 MN', '2026-11-18T14:00', 2, 'Terkonfirmasi']
+  ['TRX-001', 'Valentina Alexsandra', 'Honda Beat Deluxe', 'N 1234 KZ', '2026-11-18T09:00', 2, 'Menunggu'],
+  ['TRX-002', 'Backwood Chamber', 'Honda Beat Deluxe', 'N 2234 AB', '2026-11-23T16:00', 2, 'Diproses'],
+  ['TRX-003', 'Jett Oktavia', 'Honda Beat Deluxe', 'N 3234 CD', '2026-11-02T11:00', 2, 'Terkonfirmasi'],
+  ['TRX-004', 'Phonic Saputra','Honda Beat Deluxe', 'N 4421 MN', '2026-11-08T09:00', 2, 'Selesai'],
+  ['TRX-005', 'Fajar Ramadhan', 'Honda Beat Deluxe', 'N 5512 KP', '2026-11-12T08:00', 1, 'Dibatalkan'],
+  ['TRX-006', 'Omen Blackwood', 'Honda Beat Deluxe', 'N 6610 BS', '2026-11-04T10:00', 3, 'Diproses'],
+  ['TRX-007', 'Budi Santoso', 'Honda Beat Deluxe', 'N 7718 VQ', '2026-11-07T07:00', 2, 'Diproses'],
+  ['TRX-008', 'Chamber Alfariz', 'Honda Beat Deluxe', 'N 8821 KZ', '2026-11-09T13:00', 2, 'Menunggu'],
+  ['TRX-009', 'Yors Maulana', 'Honda Beat Deluxe', 'N 9930 AB', '2026-11-08T10:00', 1, 'Selesai'],
+  ['TRX-010', 'Sage Anggraini', 'Honda Beat Deluxe', 'N 1144 MN', '2026-12-10T08:00', 2, 'Terkonfirmasi'],
+  ['TRX-011', 'Skye Maharani', 'Honda Beat Deluxe', 'N 2255 AB', '2026-11-18T09:00', 2, 'Menunggu'],
+  ['TRX-012', 'Neon Safira', 'Honda Beat Deluxe', 'N 3366 CD', '2026-11-18T11:00', 2, 'Diproses'],
+  ['TRX-013', 'Astra Valencia', 'Honda Beat Deluxe', 'N 4477 MN', '2026-11-18T14:00', 2, 'Terkonfirmasi']
 ].map(([id, name, phone, motor, plate, start, days, status]) => {
   const price = (MOTORS.find(m => m.plate === plate)?.price || 83000) * days;
   return {

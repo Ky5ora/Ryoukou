@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const otpBoxes = document.querySelectorAll(".otp-box");
     const resendOtp = document.getElementById("resendOtp");
 
+    
     // Fungsi untuk menghasilkan 6 digit kode OTP acak
     function generateRandomOtp() {
         return Math.floor(100000 + Math.random() * 900000).toString();

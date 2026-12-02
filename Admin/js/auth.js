@@ -5,6 +5,16 @@ document.querySelectorAll('[data-toggle]').forEach((box) => {
   });
 });
 
+const otpInput = document.getElementById('otpCode');
+const otpCodeDisplay = document.getElementById('otpDemoCode');
+let currentOtp = '';
+if (otpInput && otpCodeDisplay) {
+  const randomValue = new Uint32Array(1);
+  window.crypto.getRandomValues(randomValue);
+  currentOtp = String(100000 + (randomValue[0] % 900000));
+  otpCodeDisplay.textContent = currentOtp;
+}
+
 document.querySelectorAll('form[data-demo]').forEach((form) => {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -26,7 +36,7 @@ document.querySelectorAll('form[data-demo]').forEach((form) => {
       const codeInput = document.getElementById('otpCode');
       const errorEl = document.getElementById('otpError');
       const code = (codeInput?.value || '').replace(/\D/g, '');
-      if (code !== '246801') {
+      if (!currentOtp || code !== currentOtp) {
         errorEl?.classList.remove('d-none');
         codeInput?.focus();
         return;
