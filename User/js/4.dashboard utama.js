@@ -2,58 +2,61 @@ document.addEventListener("DOMContentLoaded", () => {
     const cards = document.querySelectorAll('.item-motor');
     const unitDisewa = JSON.parse(localStorage.getItem('ryokou_active_rentals')) || [];
 
-    // 1. Sinkronisasi Status Motor (Tersedia -> Disewa per unit) & Update Unit Ready
+    // Data stok asli seluruh armada (Total = 12 Unit)
+    const stokArmada = {
+        "Honda BeAT Deluxe Hitam": 3,
+        "Honda BeAT Deluxe Hijau": 3,
+        "Honda BeAT Street Hitam": 1,
+        "Honda BeAT Street Cokelat": 1,
+        "Honda Vario 160 Putih": 1,
+        "Honda Vario 125 Putih": 1,
+        "Honda Scoopy Prestige Remote": 1,
+        "Honda CRF 150L": 1
+    };
+
+    const totalArmada = Object.values(stokArmada).reduce((sum, jumlah) => sum + jumlah, 0);
+
+    // 1. Hitung unit aktif yang sedang disewa & sinkronisasi status Leaderboard
     const kuotaDisewa = unitDisewa.reduce((acc, u) => {
         if (u.nama) acc[u.nama] = (acc[u.nama] || 0) + 1;
         return acc;
     }, {});
 
-    let totalDisewa = 0;
     cards.forEach(item => {
         const nama = item.querySelector('.nama-motor')?.textContent.trim();
-        if (nama && kuotaDisewa[nama] > 0) {
-            kuotaDisewa[nama]--;
-            totalDisewa++;
+        const stokAwal = stokArmada[nama] ?? 1;
+        const sedangDisewa = kuotaDisewa[nama] || 0;
+        const sisaUnit = stokAwal - sedangDisewa;
+
+        if (nama && sisaUnit <= 0) {
             item.dataset.status = 'disewa';
-
-            const badge = item.querySelector('.status-badge');
             const btn = item.querySelector('.action-btn');
-            item.querySelector('.card-img-motor')?.classList.add('opacity-75');
+            item.querySelector('.leaderboard-thumb img')?.classList.add('opacity-50');
 
-            if (badge) { badge.className = 'badge-disewa status-badge'; badge.textContent = 'Disewa'; }
             if (btn) {
-                btn.className = 'btn btn-disewa-disabled btn-sm action-btn';
+                btn.className = 'btn btn-secondary btn-sm action-btn disabled';
                 btn.textContent = 'Disewa';
-                btn.setAttribute('disabled', 'true');
+                btn.setAttribute('aria-disabled', 'true');
                 btn.removeAttribute('href');
             }
         }
     });
 
+    // Update angka statistik "Unit Ready" (12 dikurangi total unit aktif yang disewa)
     const statReady = document.getElementById('statUnitReady');
-    if (statReady) statReady.textContent = Math.max(0, cards.length - totalDisewa);
+    if (statReady) {
+        statReady.textContent = Math.max(0, totalArmada - unitDisewa.length);
+    }
 
-    // 2. Pencarian & Filter Kategori Terpadu
+    // 2. Pencarian Cepat pada Daftar Leaderboard
     const inputPencarian = document.getElementById('inputPencarian');
-    const filterBtns = document.querySelectorAll('.filter-pill-btn');
-    let activeFilter = 'all';
-
-    const applyFilter = () => {
-        const keyword = (inputPencarian?.value || '').toLowerCase();
+    inputPencarian?.addEventListener('keyup', () => {
+        const keyword = inputPencarian.value.toLowerCase().trim();
         cards.forEach(card => {
-            const nama = card.querySelector('.nama-motor').textContent.toLowerCase();
-            const matchKategori = activeFilter === 'all' || card.dataset.status === activeFilter || card.dataset.cc === activeFilter;
-            card.style.display = (nama.includes(keyword) && matchKategori) ? '' : 'none';
+            const nama = card.querySelector('.nama-motor')?.textContent.toLowerCase() || '';
+            card.style.display = nama.includes(keyword) ? '' : 'none';
         });
-    };
-
-    inputPencarian?.addEventListener('keyup', applyFilter);
-    filterBtns.forEach(btn => btn.addEventListener('click', function() {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
-        activeFilter = this.dataset.filter;
-        applyFilter();
-    }));
+    });
 
     // 3. Sesi Login & Guest Mode
     const namaUser = localStorage.getItem("namaPengguna") || localStorage.getItem("username");
@@ -64,7 +67,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const profile = document.getElementById('loggedInProfile');
         profile?.classList.remove('d-none');
         profile?.classList.add('d-flex');
-        toggleEl(['menuInfoPenyewaanDesktop', 'menuRiwayatDesktop', 'menuInfoPenyewaanMobile', 'menuRiwayatMobile', 'wrapperKeluarDesktop', 'wrapperKeluarMobile'], true);
+        toggleEl([
+            'menuInfoPenyewaanDesktop', 'menuRiwayatDesktop',
+            'menuInfoPenyewaanMobile', 'menuRiwayatMobile',
+            'wrapperKeluarDesktop', 'wrapperKeluarMobile'
+        ], true);
 
         const iconNotif = document.getElementById("iconNotifImg");
         if (iconNotif && localStorage.getItem("adaNotifikasiBaru") === "true") {
@@ -80,11 +87,15 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("btnKeluarMobile")?.addEventListener("click", handleLogout);
     } else {
         toggleEl(['guestButtons'], true);
-        toggleEl(['loggedInProfile', 'menuInfoPenyewaanDesktop', 'menuRiwayatDesktop', 'menuInfoPenyewaanMobile', 'menuRiwayatMobile', 'wrapperKeluarDesktop', 'wrapperKeluarMobile'], false);
+        toggleEl([
+            'loggedInProfile', 'menuInfoPenyewaanDesktop', 'menuRiwayatDesktop',
+            'menuInfoPenyewaanMobile', 'menuRiwayatMobile',
+            'wrapperKeluarDesktop', 'wrapperKeluarMobile'
+        ], false);
 
         const modalEl = document.getElementById('modalWajibLogin');
         const modalLogin = modalEl ? new bootstrap.Modal(modalEl) : null;
-        document.querySelectorAll('.sidebar .nav-link:not(.active), .offcanvas .nav-link:not(.active), a.btn-sewa').forEach(link => {
+        document.querySelectorAll('.sidebar .nav-link:not(.active), .offcanvas .nav-link:not(.active), a.btn-sewa, a.trip-rec-card').forEach(link => {
             const href = link.getAttribute('href') || '';
             if (!href.includes('5.katalog motor.html') && !href.includes('4.dashboard utama.html')) {
                 link.addEventListener("click", (e) => {

@@ -81,7 +81,7 @@
                     <div class="col-7 col-md-7 col-lg-5">
                         <div class="input-group style-search rounded-pill px-3 py-1 bg-white border">
                             <span class="input-group-text bg-transparent border-0 ps-0"><img src="../assets/icon-pencarian.svg" width="16" alt="icon"></span>
-                            <input type="text" id="inputPencarian" class="form-control border-0 bg-transparent shadow-none" style="font-size: 0.85rem;" placeholder="Pencarian...">
+                            <input type="text" id="inputPencarian" class="form-control border-0 bg-transparent shadow-none" style="font-size: 0.85rem;" placeholder="Cari motor terlaris...">
                         </div>
                     </div>
                     <div class="col-5 col-md-5 col-lg-4 d-flex justify-content-end align-items-center gap-2">
@@ -115,8 +115,8 @@
                         <h2 class="fw-bold mb-2 lh-sm">Rental Motor di <span style="color: #F6D057;">RYOKOU</span> Solusinya</h2>
                         <p class="small text-white-50 mb-4" style="max-width: 480px;">Unit motor tahun terbaru, mesin prima, helm & jas hujan bersih. Proses cepat, amanah, dan terpercaya 100%!</p>
                         <div class="d-flex flex-wrap align-items-center gap-2">
-                            <a href="#headerUnitPopuler" class="btn btn-hero-cta">Jelajahi Unit Populer ↓</a>
-                            <a href="5.katalog motor.html" class="btn btn-outline-light btn-sm rounded-pill px-3 py-2 fw-semibold">Lihat Semua Katalog</a>
+                            <a href="#headerUnitPopuler" class="btn btn-hero-cta">Lihat Peringkat Armada ↓</a>
+                            <a href="5.katalog motor.html" class="btn btn-outline-light btn-sm rounded-pill px-3 py-2 fw-semibold">Buka Katalog (12 Unit)</a>
                         </div>
                     </div>
                     <div class="col-md-5 text-end d-none d-md-block hero-motor-stage">
@@ -127,156 +127,269 @@
 
             <!-- Statistik Singkat -->
             <div class="row g-2 g-md-3 mb-4">
-                <div class="col-6 col-md-3"><div class="stat-mini-card"><div class="stat-icon-box" id="statUnitReady">8</div><div><div class="fw-bold text-dark" style="font-size: 0.88rem;">Unit Ready</div><div class="text-muted" style="font-size: 0.7rem;">Siap jalan hari ini</div></div></div></div>
+                <div class="col-6 col-md-3"><div class="stat-mini-card"><div class="stat-icon-box" id="statUnitReady">12</div><div><div class="fw-bold text-dark" style="font-size: 0.88rem;">Unit Ready</div><div class="text-muted" style="font-size: 0.7rem;">Siap jalan hari ini</div></div></div></div>
                 <div class="col-6 col-md-3"><div class="stat-mini-card"><div class="stat-icon-box gold">Rp</div><div><div class="fw-bold text-dark" style="font-size: 0.88rem;">Mulai 83rb</div><div class="text-muted" style="font-size: 0.7rem;">Tarif hemat /24 jam</div></div></div></div>
-                <div class="col-6 col-md-3"><div class="stat-mini-card"><div class="stat-icon-box">24</div><div><div class="fw-bold text-dark" style="font-size: 0.88rem;">Tahun 2024</div><div class="text-muted" style="font-size: 0.7rem;">Unit terawat & muda</div></div></div></div>
+                <div class="col-6 col-md-3"><div class="stat-mini-card"><div class="stat-icon-box">4</div><div><div class="fw-bold text-dark" style="font-size: 0.88rem;">Seri Honda</div><div class="text-muted" style="font-size: 0.7rem;">BeAT, Vario, Scoopy, CRF</div></div></div></div>
                 <div class="col-6 col-md-3"><div class="stat-mini-card"><div class="stat-icon-box gold">✓</div><div><div class="fw-bold text-dark" style="font-size: 0.88rem;">Free Helm</div><div class="text-muted" style="font-size: 0.7rem;">+ Jas hujan bersih</div></div></div></div>
             </div>
             
-            <!-- Header Filter -->
+            <!-- Header Leaderboard & Laporan Armada -->
             <div id="headerUnitPopuler" class="pt-2 mb-3">
-                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
                     <div>
-                        <h5 class="fw-bold mb-1">Unit Populer Minggu Ini</h5>
-                        <p class="text-muted small mb-0">Pilih motor favoritmu dan cek ketersediaan secara langsung</p>
+                        <h5 class="fw-bold mb-1">Leaderboard &amp; Laporan Armada</h5>
+                        <p class="text-muted small mb-0">Peringkat motor paling sering dipilih penyewa beserta laporan stok aktif</p>
                     </div>
-                    <div class="d-flex align-items-center gap-2 overflow-auto pb-1">
-                        <button type="button" class="filter-pill-btn active" data-filter="all">Semua (8)</button>
-                        <button type="button" class="filter-pill-btn" data-filter="tersedia">Tersedia</button>
-                        <button type="button" class="filter-pill-btn" data-filter="110cc">Matic 110cc</button>
-                        <button type="button" class="filter-pill-btn" data-filter="125cc">Matic 125cc</button>
-                    </div>
+                    <a href="5.katalog motor.html" class="btn btn-outline-teal btn-sm rounded-pill fw-semibold px-3 align-self-start align-self-md-auto">
+                        Semua 12 Unit →
+                    </a>
                 </div>
             </div>
 
-            <!-- Grid Motor Lengkap (Semua Tersedia) -->
-            <div class="row g-2 g-md-3" id="gridMotor">
-                <!-- Card 1 -->
-                <div class="col-6 col-md-3 item-motor" data-status="tersedia" data-cc="110cc">
-                    <div class="card card-unit p-3 h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge-tersedia status-badge">Tersedia</span><span class="spec-chip">110cc</span></div>
-                            <div class="motor-stage-box"><img src="../assets/3.BeAT Deluxe.png" class="card-img-motor img-fluid" alt="BeAT Deluxe"></div>
-                            <h6 class="fw-bold mb-1 nama-motor">Honda BeAT Deluxe</h6>
-                            <small class="text-muted card-specs d-block">Tahun 2024 • Matic Irit BBM</small>
+            <!-- Konten Utama: Kiri Leaderboard Top 5, Kanan Laporan Stok & Rekomendasi -->
+            <div class="row g-3 g-md-4" id="gridMotor">
+                
+                <!-- Kolom Kiri: Leaderboard Top 5 Motor Terlaris -->
+                <div class="col-lg-8">
+                    <div class="dashboard-panel h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge-promo-gold">🏆 TOP 5 TERLARIS</span>
+                                <span class="text-muted small d-none d-sm-inline">Berdasarkan riwayat penyewaan pelanggan</span>
+                            </div>
                         </div>
-                        <div class="pt-2 border-top border-light-subtle d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-                            <div><small class="text-muted d-block price-label">Harga Sewa</small><span class="fw-bold text-dark price-value">Rp 83.000</span><small class="text-muted price-unit">/hari</small></div>
-                            <a href="P.detail produk beat deluxe.html" class="btn btn-sewa btn-sm text-center action-btn">Sewa Unit</a>
+
+                        <div class="d-flex flex-column gap-2" id="leaderboardList">
+                            <!-- Rank #1: Honda BeAT Deluxe Hitam -->
+                            <div class="leaderboard-item top-1 item-motor" data-status="tersedia" data-cc="110cc">
+                                <div class="d-flex align-items-center justify-content-between gap-2 gap-md-3">
+                                    <div class="d-flex align-items-center gap-2 gap-md-3 flex-grow-1 min-w-0">
+                                        <div class="rank-badge rank-1">#1</div>
+                                        <div class="leaderboard-thumb">
+                                            <img src="../assets/3.BeAT Deluxe Hitam.png" alt="Honda BeAT Deluxe Hitam">
+                                        </div>
+                                        <div class="flex-grow-1 min-w-0">
+                                            <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                                                <h6 class="fw-bold mb-0 text-truncate nama-motor" style="font-size: 0.9rem;">Honda BeAT Deluxe Hitam</h6>
+                                                <span class="tag-terlaris">Terfavorit</span>
+                                                <span class="spec-chip">110cc</span>
+                                            </div>
+                                            <div class="d-flex align-items-center gap-3 mb-1">
+                                                <small class="text-muted" style="font-size: 0.74rem;"><strong>142x</strong> disewa</small>
+                                                <small class="fw-semibold text-dark" style="font-size: 0.76rem;">Rp 83.000<span class="text-muted fw-normal">/hari</span></small>
+                                            </div>
+                                            <div class="progress progress-popularity" style="max-width: 240px;">
+                                                <div class="progress-bar bar-gold" style="width: 96%;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <a href="P.detail produk beat deluxe hitam.html" class="btn btn-sewa action-btn">Sewa</a>
+                                </div>
+                            </div>
+
+                            <!-- Rank #2: Honda Vario 160 Putih -->
+                            <div class="leaderboard-item item-motor" data-status="tersedia" data-cc="160cc">
+                                <div class="d-flex align-items-center justify-content-between gap-2 gap-md-3">
+                                    <div class="d-flex align-items-center gap-2 gap-md-3 flex-grow-1 min-w-0">
+                                        <div class="rank-badge rank-2">#2</div>
+                                        <div class="leaderboard-thumb">
+                                            <img src="../assets/4.Vario 160 Putih.png" alt="Honda Vario 160 Putih">
+                                        </div>
+                                        <div class="flex-grow-1 min-w-0">
+                                            <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                                                <h6 class="fw-bold mb-0 text-truncate nama-motor" style="font-size: 0.9rem;">Honda Vario 160 Putih</h6>
+                                                <span class="spec-chip">160cc</span>
+                                            </div>
+                                            <div class="d-flex align-items-center gap-3 mb-1">
+                                                <small class="text-muted" style="font-size: 0.74rem;"><strong>118x</strong> disewa</small>
+                                                <small class="fw-semibold text-dark" style="font-size: 0.76rem;">Rp 135.000<span class="text-muted fw-normal">/hari</span></small>
+                                            </div>
+                                            <div class="progress progress-popularity" style="max-width: 240px;">
+                                                <div class="progress-bar bar-teal" style="width: 82%;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <a href="P.detail produk vario 160 putih.html" class="btn btn-sewa action-btn">Sewa</a>
+                                </div>
+                            </div>
+
+                            <!-- Rank #3: Honda Scoopy Prestige Remote -->
+                            <div class="leaderboard-item item-motor" data-status="tersedia" data-cc="110cc">
+                                <div class="d-flex align-items-center justify-content-between gap-2 gap-md-3">
+                                    <div class="d-flex align-items-center gap-2 gap-md-3 flex-grow-1 min-w-0">
+                                        <div class="rank-badge rank-3">#3</div>
+                                        <div class="leaderboard-thumb">
+                                            <img src="../assets/5.Scoopy Prestige.png" alt="Honda Scoopy Prestige Remote">
+                                        </div>
+                                        <div class="flex-grow-1 min-w-0">
+                                            <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                                                <h6 class="fw-bold mb-0 text-truncate nama-motor" style="font-size: 0.9rem;">Honda Scoopy Prestige Remote</h6>
+                                                <span class="spec-chip">110cc</span>
+                                            </div>
+                                            <div class="d-flex align-items-center gap-3 mb-1">
+                                                <small class="text-muted" style="font-size: 0.74rem;"><strong>96x</strong> disewa</small>
+                                                <small class="fw-semibold text-dark" style="font-size: 0.76rem;">Rp 100.000<span class="text-muted fw-normal">/hari</span></small>
+                                            </div>
+                                            <div class="progress progress-popularity" style="max-width: 240px;">
+                                                <div class="progress-bar bar-teal" style="width: 68%;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <a href="P.detail produk scoopy prestige.html" class="btn btn-sewa action-btn">Sewa</a>
+                                </div>
+                            </div>
+
+                            <!-- Rank #4: Honda BeAT Street Hitam -->
+                            <div class="leaderboard-item item-motor" data-status="tersedia" data-cc="110cc">
+                                <div class="d-flex align-items-center justify-content-between gap-2 gap-md-3">
+                                    <div class="d-flex align-items-center gap-2 gap-md-3 flex-grow-1 min-w-0">
+                                        <div class="rank-badge rank-default">#4</div>
+                                        <div class="leaderboard-thumb">
+                                            <img src="../assets/3.BeAT Street Hitam.png" alt="Honda BeAT Street Hitam">
+                                        </div>
+                                        <div class="flex-grow-1 min-w-0">
+                                            <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                                                <h6 class="fw-bold mb-0 text-truncate nama-motor" style="font-size: 0.9rem;">Honda BeAT Street Hitam</h6>
+                                                <span class="spec-chip">110cc</span>
+                                            </div>
+                                            <div class="d-flex align-items-center gap-3 mb-1">
+                                                <small class="text-muted" style="font-size: 0.74rem;"><strong>84x</strong> disewa</small>
+                                                <small class="fw-semibold text-dark" style="font-size: 0.76rem;">Rp 85.000<span class="text-muted fw-normal">/hari</span></small>
+                                            </div>
+                                            <div class="progress progress-popularity" style="max-width: 240px;">
+                                                <div class="progress-bar bar-teal" style="width: 58%;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <a href="P.detail produk beat street hitam.html" class="btn btn-sewa action-btn">Sewa</a>
+                                </div>
+                            </div>
+
+                            <!-- Rank #5: Honda CRF 150L -->
+                            <div class="leaderboard-item item-motor" data-status="tersedia" data-cc="150cc">
+                                <div class="d-flex align-items-center justify-content-between gap-2 gap-md-3">
+                                    <div class="d-flex align-items-center gap-2 gap-md-3 flex-grow-1 min-w-0">
+                                        <div class="rank-badge rank-default">#5</div>
+                                        <div class="leaderboard-thumb">
+                                            <img src="../assets/6.CRF 150L.png" alt="Honda CRF 150L">
+                                        </div>
+                                        <div class="flex-grow-1 min-w-0">
+                                            <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                                                <h6 class="fw-bold mb-0 text-truncate nama-motor" style="font-size: 0.9rem;">Honda CRF 150L</h6>
+                                                <span class="spec-chip">150cc</span>
+                                            </div>
+                                            <div class="d-flex align-items-center gap-3 mb-1">
+                                                <small class="text-muted" style="font-size: 0.74rem;"><strong>61x</strong> disewa</small>
+                                                <small class="fw-semibold text-dark" style="font-size: 0.76rem;">Rp 215.000<span class="text-muted fw-normal">/hari</span></small>
+                                            </div>
+                                            <div class="progress progress-popularity" style="max-width: 240px;">
+                                                <div class="progress-bar bar-teal" style="width: 44%;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <a href="P.detail produk crf 150L.html" class="btn btn-sewa action-btn">Sewa</a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Card 2 -->
-                <div class="col-6 col-md-3 item-motor" data-status="tersedia" data-cc="110cc">
-                    <div class="card card-unit p-3 h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge-tersedia status-badge">Tersedia</span><span class="spec-chip">110cc</span></div>
-                            <div class="motor-stage-box"><img src="../assets/3.BeAT Deluxe.png" class="card-img-motor img-fluid" alt="BeAT Deluxe"></div>
-                            <h6 class="fw-bold mb-1 nama-motor">Honda BeAT Deluxe</h6>
-                            <small class="text-muted card-specs d-block">Tahun 2024 • Matic Irit BBM</small>
+                <!-- Kolom Kanan: Laporan Distribusi Unit & Rekomendasi Perjalanan -->
+                <div class="col-lg-4 d-flex flex-column gap-3 gap-md-4">
+                    
+                    <!-- Panel Laporan Armada -->
+                    <div class="dashboard-panel">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="fw-bold mb-0">Laporan Ketersediaan Unit</h6>
+                            <span class="badge rounded-pill" style="background-color: #d1e7dd; color: #0f5132; font-size: 0.7rem;">12/12 Ready</span>
                         </div>
-                        <div class="pt-2 border-top border-light-subtle d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-                            <div><small class="text-muted d-block price-label">Harga Sewa</small><span class="fw-bold text-dark price-value">Rp 83.000</span><small class="text-muted price-unit">/hari</small></div>
-                            <a href="P.detail produk beat deluxe.html" class="btn btn-sewa btn-sm text-center action-btn">Sewa Unit</a>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- Card 3 -->
-                <div class="col-6 col-md-3 item-motor" data-status="tersedia" data-cc="110cc">
-                    <div class="card card-unit p-3 h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge-tersedia status-badge">Tersedia</span><span class="spec-chip">110cc</span></div>
-                            <div class="motor-stage-box"><img src="../assets/3.BeAT Deluxe Street.png" class="card-img-motor img-fluid" alt="BeAT Deluxe Street"></div>
-                            <h6 class="fw-bold mb-1 nama-motor">Honda BeAT Deluxe Street</h6>
-                            <small class="text-muted card-specs d-block">Tahun 2024 • Naked Handlebar</small>
-                        </div>
-                        <div class="pt-2 border-top border-light-subtle d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-                            <div><small class="text-muted d-block price-label">Harga Sewa</small><span class="fw-bold text-dark price-value">Rp 85.000</span><small class="text-muted price-unit">/hari</small></div>
-                            <a href="P.detail produk beat deluxe street.html" class="btn btn-sewa btn-sm text-center action-btn">Sewa Unit</a>
-                        </div>
-                    </div>
-                </div>
+                        <div class="d-flex flex-column gap-2">
+                            <div class="fleet-row">
+                                <div class="d-flex justify-content-between small mb-1">
+                                    <span class="fw-semibold">Honda BeAT Series</span>
+                                    <span class="text-muted fw-semibold">8 Unit</span>
+                                </div>
+                                <div class="progress progress-popularity">
+                                    <div class="progress-bar bar-teal" style="width: 67%;"></div>
+                                </div>
+                                <small class="text-muted d-block mt-1" style="font-size: 0.68rem;">6 Deluxe (Hitam/Hijau) • 2 Street (Hitam/Cokelat)</small>
+                            </div>
 
-                <!-- Card 4 -->
-                <div class="col-6 col-md-3 item-motor" data-status="tersedia" data-cc="110cc">
-                    <div class="card card-unit p-3 h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge-tersedia status-badge">Tersedia</span><span class="spec-chip">110cc</span></div>
-                            <div class="motor-stage-box"><img src="../assets/3.BeAT Deluxe Street.png" class="card-img-motor img-fluid" alt="BeAT Deluxe Street"></div>
-                            <h6 class="fw-bold mb-1 nama-motor">Honda BeAT Deluxe Street</h6>
-                            <small class="text-muted card-specs d-block">Tahun 2024 • Naked Handlebar</small>
-                        </div>
-                        <div class="pt-2 border-top border-light-subtle d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-                            <div><small class="text-muted d-block price-label">Harga Sewa</small><span class="fw-bold text-dark price-value">Rp 85.000</span><small class="text-muted price-unit">/hari</small></div>
-                            <a href="P.detail produk beat deluxe street.html" class="btn btn-sewa btn-sm text-center action-btn">Sewa Unit</a>
-                        </div>
-                    </div>
-                </div>
+                            <div class="fleet-row">
+                                <div class="d-flex justify-content-between small mb-1">
+                                    <span class="fw-semibold">Honda Vario Series</span>
+                                    <span class="text-muted fw-semibold">2 Unit</span>
+                                </div>
+                                <div class="progress progress-popularity">
+                                    <div class="progress-bar bar-teal" style="width: 17%;"></div>
+                                </div>
+                                <small class="text-muted d-block mt-1" style="font-size: 0.68rem;">1 Vario 160 Putih • 1 Vario 125 Putih</small>
+                            </div>
 
-                <!-- Card 5 -->
-                <div class="col-6 col-md-3 item-motor" data-status="tersedia" data-cc="125cc">
-                    <div class="card card-unit p-3 h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge-tersedia status-badge">Tersedia</span><span class="spec-chip">125cc</span></div>
-                            <div class="motor-stage-box"><img src="../assets/4.Vario 125.png" class="card-img-motor img-fluid" alt="Vario 125"></div>
-                            <h6 class="fw-bold mb-1 nama-motor">Honda Vario 125</h6>
-                            <small class="text-muted card-specs d-block">Tahun 2024 • Sporty & Bertenaga</small>
-                        </div>
-                        <div class="pt-2 border-top border-light-subtle d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-                            <div><small class="text-muted d-block price-label">Harga Sewa</small><span class="fw-bold text-dark price-value">Rp 115.000</span><small class="text-muted price-unit">/hari</small></div>
-                            <a href="P.detail produk vario 125.html" class="btn btn-sewa btn-sm text-center action-btn">Sewa Unit</a>
-                        </div>
-                    </div>
-                </div>
+                            <div class="fleet-row">
+                                <div class="d-flex justify-content-between small mb-1">
+                                    <span class="fw-semibold">Honda Scoopy Prestige</span>
+                                    <span class="text-muted fw-semibold">1 Unit</span>
+                                </div>
+                                <div class="progress progress-popularity">
+                                    <div class="progress-bar bar-gold" style="width: 8%;"></div>
+                                </div>
+                            </div>
 
-                <!-- Card 6 -->
-                <div class="col-6 col-md-3 item-motor" data-status="tersedia" data-cc="125cc">
-                    <div class="card card-unit p-3 h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge-tersedia status-badge">Tersedia</span><span class="spec-chip">125cc</span></div>
-                            <div class="motor-stage-box"><img src="../assets/4.Vario 125.png" class="card-img-motor img-fluid" alt="Vario 125"></div>
-                            <h6 class="fw-bold mb-1 nama-motor">Honda Vario 125</h6>
-                            <small class="text-muted card-specs d-block">Tahun 2024 • Sporty & Bertenaga</small>
-                        </div>
-                        <div class="pt-2 border-top border-light-subtle d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-                            <div><small class="text-muted d-block price-label">Harga Sewa</small><span class="fw-bold text-dark price-value">Rp 115.000</span><small class="text-muted price-unit">/hari</small></div>
-                            <a href="P.detail produk vario 125.html" class="btn btn-sewa btn-sm text-center action-btn">Sewa Unit</a>
+                            <div class="fleet-row">
+                                <div class="d-flex justify-content-between small mb-1">
+                                    <span class="fw-semibold">Honda CRF 150L</span>
+                                    <span class="text-muted fw-semibold">1 Unit</span>
+                                </div>
+                                <div class="progress progress-popularity">
+                                    <div class="progress-bar bar-gold" style="width: 8%;"></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Card 7 -->
-                <div class="col-6 col-md-3 item-motor" data-status="tersedia" data-cc="125cc">
-                    <div class="card card-unit p-3 h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge-tersedia status-badge">Tersedia</span><span class="spec-chip">125cc</span></div>
-                            <div class="motor-stage-box"><img src="../assets/4.Vario 125 Street.png" class="card-img-motor img-fluid" alt="Vario 125 Street"></div>
-                            <h6 class="fw-bold mb-1 nama-motor">Honda Vario 125 Street</h6>
-                            <small class="text-muted card-specs d-block">Tahun 2024 • Edisi Spesial</small>
-                        </div>
-                        <div class="pt-2 border-top border-light-subtle d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-                            <div><small class="text-muted d-block price-label">Harga Sewa</small><span class="fw-bold text-dark price-value">Rp 120.000</span><small class="text-muted price-unit">/hari</small></div>
-                            <a href="P.detail produk vario 125 street.html" class="btn btn-sewa btn-sm text-center action-btn">Sewa Unit</a>
-                        </div>
-                    </div>
-                </div>
+                    <!-- Panel Rekomendasi Cepat Sesuai Kebutuhan -->
+                    <div class="dashboard-panel flex-grow-1">
+                        <h6 class="fw-bold mb-1">Rekomendasi Sesuai Rute</h6>
+                        <p class="text-muted mb-3" style="font-size: 0.72rem;">Bingung pilih unit? Sesuaikan dengan tujuanmu:</p>
 
-                <!-- Card 8 -->
-                <div class="col-6 col-md-3 item-motor" data-status="tersedia" data-cc="125cc">
-                    <div class="card card-unit p-3 h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex justify-content-between align-items-center mb-2"><span class="badge-tersedia status-badge">Tersedia</span><span class="spec-chip">125cc</span></div>
-                            <div class="motor-stage-box"><img src="../assets/4.Vario 125 Street.png" class="card-img-motor img-fluid" alt="Vario 125 Street"></div>
-                            <h6 class="fw-bold mb-1 nama-motor">Honda Vario 125 Street</h6>
-                            <small class="text-muted card-specs d-block">Tahun 2024 • Edisi Spesial</small>
-                        </div>
-                        <div class="pt-2 border-top border-light-subtle d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-                            <div><small class="text-muted d-block price-label">Harga Sewa</small><span class="fw-bold text-dark price-value">Rp 120.000</span><small class="text-muted price-unit">/hari</small></div>
-                            <a href="P.detail produk vario 125 street.html" class="btn btn-sewa btn-sm text-center action-btn">Sewa Unit</a>
+                        <div class="d-flex flex-column gap-2">
+                            <a href="P.detail produk beat deluxe hijau.html" class="trip-rec-card">
+                                <div class="trip-rec-thumb">
+                                    <img src="../assets/3.BeAT Deluxe Hijau.png" alt="BeAT Deluxe Hijau">
+                                </div>
+                                <div class="flex-grow-1 min-w-0">
+                                    <div class="fw-bold text-dark" style="font-size: 0.78rem;">Hemat Harian &amp; Dalam Kota</div>
+                                    <div class="text-muted text-truncate" style="font-size: 0.7rem;">BeAT Deluxe Hijau • Rp 83.000/hari</div>
+                                </div>
+                                <span class="text-muted fw-bold">›</span>
+                            </a>
+
+                            <a href="P.detail produk vario 125 putih.html" class="trip-rec-card">
+                                <div class="trip-rec-thumb">
+                                    <img src="../assets/4.Vario 125 Putih.png" alt="Vario 125 Putih">
+                                </div>
+                                <div class="flex-grow-1 min-w-0">
+                                    <div class="fw-bold text-dark" style="font-size: 0.78rem;">Boncengan &amp; Bagasi Luas</div>
+                                    <div class="text-muted text-truncate" style="font-size: 0.7rem;">Vario 125 Putih • Rp 115.000/hari</div>
+                                </div>
+                                <span class="text-muted fw-bold">›</span>
+                            </a>
+
+                            <a href="P.detail produk crf 150L.html" class="trip-rec-card">
+                                <div class="trip-rec-thumb">
+                                    <img src="../assets/6.CRF 150L.png" alt="CRF 150L">
+                                </div>
+                                <div class="flex-grow-1 min-w-0">
+                                    <div class="fw-bold text-dark" style="font-size: 0.78rem;">Tanjakan &amp; Wisata Alam</div>
+                                    <div class="text-muted text-truncate" style="font-size: 0.7rem;">Honda CRF 150L • Rp 215.000/hari</div>
+                                </div>
+                                <span class="text-muted fw-bold">›</span>
+                            </a>
                         </div>
                     </div>
+
                 </div>
             </div>
         </main>

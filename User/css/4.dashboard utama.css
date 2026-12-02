@@ -136,10 +136,9 @@ body {
     will-change: transform, opacity;
 }
 
-/* ================= BANNER CONTAINER WRAPPER (ANTI-LONCAT) ================= */
 .banner-container {
     overflow: hidden;
-    max-height: 400px; /* Sesuaikan dengan tinggi maksimal banner */
+    max-height: 400px;
     opacity: 1;
     transition: max-height 0.45s cubic-bezier(0.25, 1, 0.5, 1), 
                 opacity 0.35s ease, 
@@ -153,7 +152,6 @@ body {
     pointer-events: none;
 }
 
-/* Dekorasi Geometri Ala Katalog Otomotif */
 .banner-promo::before {
     content: '';
     position: absolute;
@@ -269,7 +267,7 @@ body {
     color: var(--teal-primary);
 }
 
-/* ================= HEADER UNIT POPULER & FILTER TABS ================= */
+/* ================= HEADER SECTION & COLLAPSIBLE BAR ================= */
 #headerUnitPopuler {
     position: relative;
     transition: padding-top 0.3s ease;
@@ -296,146 +294,191 @@ body {
     background-color: #6B7280; 
 }
 
-.filter-pill-btn {
+/* ================= LEADERBOARD & ANALYTICS PANEL ================= */
+.dashboard-panel {
     background-color: #ffffff;
-    color: var(--text-muted);
     border: 1px solid var(--border-soft);
-    border-radius: 50px;
-    padding: 6px 16px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    transition: all 0.2s ease;
-    white-space: nowrap;
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 6px 24px rgba(16, 70, 82, 0.04);
 }
 
-.filter-pill-btn:hover {
-    border-color: var(--teal-primary);
-    color: var(--teal-primary);
-}
-
-.filter-pill-btn.active {
-    background-color: var(--teal-primary);
-    color: #ffffff;
-    border-color: var(--teal-primary);
-    box-shadow: 0 4px 12px rgba(16, 70, 82, 0.2);
-}
-
-/* ================= SHOWROOM MOTOR CARDS ================= */
-.card-unit {
+.leaderboard-item {
+    background-color: #F8FAFC;
     border: 1px solid var(--border-soft);
-    border-radius: 20px;
-    background-color: #ffffff;
-    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-    overflow: hidden;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
-}
-
-.card-unit:hover {
-    box-shadow: 0 16px 32px rgba(16, 70, 82, 0.1);
-    transform: translateY(-5px);
-    border-color: rgba(16, 70, 82, 0.25);
-}
-
-/* Panggung Latar Foto Motor */
-.motor-stage-box {
-    background: linear-gradient(180deg, #F4F6F8 0%, #ffffff 100%);
-    border-radius: 14px;
-    padding: 14px 10px;
-    margin-bottom: 12px;
+    border-radius: 16px;
+    padding: 14px 16px;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
+}
+
+.leaderboard-item:hover {
+    background-color: #ffffff;
+    border-color: rgba(16, 70, 82, 0.3);
+    box-shadow: 0 10px 24px rgba(16, 70, 82, 0.08);
+    transform: translateY(-2px);
+}
+
+.leaderboard-item.top-1 {
+    background: linear-gradient(90deg, rgba(246, 208, 87, 0.14) 0%, #ffffff 65%);
+    border-color: rgba(246, 208, 87, 0.65);
+}
+
+.rank-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.85rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 135px;
+    flex-shrink: 0;
 }
 
-.card-img-motor {
-    max-height: 115px;
+.rank-1 {
+    background: linear-gradient(135deg, #F6D057 0%, #EAB308 100%);
+    color: var(--teal-primary);
+    box-shadow: 0 4px 10px rgba(234, 179, 8, 0.3);
+}
+
+.rank-2 {
+    background: linear-gradient(135deg, #E2E8F0 0%, #CBD5E1 100%);
+    color: #334155;
+}
+
+.rank-3 {
+    background: linear-gradient(135deg, #FDBA74 0%, #EA580C 100%);
+    color: #ffffff;
+}
+
+.rank-default {
+    background-color: rgba(16, 70, 82, 0.08);
+    color: var(--teal-primary);
+}
+
+.leaderboard-thumb {
+    width: 78px;
+    height: 58px;
+    background-color: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.leaderboard-thumb img {
+    max-height: 46px;
     object-fit: contain;
-    transition: transform 0.3s ease;
+    transition: transform 0.25s ease;
 }
 
-.card-unit:hover .card-img-motor {
-    transform: scale(1.07);
+.leaderboard-item:hover .leaderboard-thumb img {
+    transform: scale(1.08);
 }
 
 .spec-chip {
-    background-color: #F4F6F8;
+    background-color: rgba(16, 70, 82, 0.08);
     color: var(--teal-primary);
     font-size: 0.68rem;
     font-weight: 600;
-    padding: 3px 9px;
+    padding: 2px 8px;
     border-radius: 6px;
     display: inline-block;
 }
 
-/* Badge Status */
-.badge-tersedia {
-    background-color: #d1e7dd;
-    color: #0f5132;
-    font-size: 0.70rem;
-    padding: 4px 11px;
-    border-radius: 50px;
+.tag-terlaris {
+    background-color: #FEF3C7;
+    color: #92400E;
+    font-size: 0.66rem;
     font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.badge-tersedia::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: #0f5132;
-}
-
-.badge-disewa {
-    background-color: #f8d7da;
-    color: #842029;
-    font-size: 0.70rem;
-    padding: 4px 11px;
+    padding: 2px 8px;
     border-radius: 50px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
 }
 
-.badge-disewa::before {
-    content: '';
-    width: 6px;
+.progress-popularity {
     height: 6px;
-    border-radius: 50%;
-    background-color: #842029;
+    background-color: #E2E8F0;
+    border-radius: 50px;
+    overflow: hidden;
 }
 
-/* Tombol Sewa & Auth */
+.progress-popularity .bar-teal {
+    background: linear-gradient(90deg, var(--teal-primary) 0%, #0EA5E9 100%);
+    border-radius: 50px;
+}
+
+.progress-popularity .bar-gold {
+    background: linear-gradient(90deg, #EAB308 0%, #F59E0B 100%);
+    border-radius: 50px;
+}
+
+/* ================= SIDE PANEL: LAPORAN STOK & REKOMENDASI ================= */
+.fleet-row {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background-color: #F8FAFC;
+    border: 1px solid var(--border-soft);
+}
+
+.trip-rec-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background-color: #F8FAFC;
+    border: 1px solid var(--border-soft);
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+}
+
+.trip-rec-card:hover {
+    background-color: #ffffff;
+    border-color: var(--teal-primary);
+    transform: translateX(4px);
+    box-shadow: 0 6px 16px rgba(16, 70, 82, 0.07);
+}
+
+.trip-rec-thumb {
+    width: 54px;
+    height: 44px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    flex-shrink: 0;
+}
+
+.trip-rec-thumb img {
+    max-height: 36px;
+    object-fit: contain;
+}
+
+/* ================= TOMBOL SEWA & AUTH ================= */
 .btn-sewa {
     background-color: var(--teal-btn);
     color: white;
     border-radius: 10px;
     padding: 7px 16px;
     font-weight: 600;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     border: none;
     transition: all 0.2s ease;
+    white-space: nowrap;
 }
 
 .btn-sewa:hover {
     background-color: var(--teal-dark);
     color: white;
     box-shadow: 0 4px 12px rgba(8, 90, 107, 0.25);
-}
-
-.btn-disewa-disabled {
-    background-color: #e2e8f0;
-    color: #64748b;
-    border-radius: 10px;
-    padding: 7px 16px;
-    font-weight: 600;
-    font-size: 0.82rem;
-    border: none;
 }
 
 .btn-teal {
@@ -468,15 +511,6 @@ body {
         border-radius: 14px;
     }
 
-    .username-display {
-        font-size: 0.74rem !important;
-        max-width: 90px !important;
-    }
-
-    .user-role {
-        font-size: 0.62rem !important;
-    }
-
     #guestButtons .btn {
         font-size: 0.74rem;
         padding: 5px 12px !important;
@@ -499,54 +533,27 @@ body {
         font-size: 0.9rem;
     }
 
-    .card-unit {
-        padding: 10px !important;
-        border-radius: 14px;
+    .dashboard-panel {
+        padding: 16px;
+        border-radius: 16px;
     }
 
-    .motor-stage-box {
-        min-height: 92px;
-        padding: 8px;
-        margin-bottom: 8px;
-        border-radius: 10px;
+    .leaderboard-item {
+        padding: 12px;
     }
 
-    .card-img-motor {
-        max-height: 75px !important;
+    .leaderboard-thumb {
+        width: 62px;
+        height: 48px;
     }
 
-    .card-unit .nama-motor {
-        font-size: 0.8rem !important;
-        line-height: 1.25;
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
+    .leaderboard-thumb img {
+        max-height: 38px;
     }
 
-    .card-specs, .spec-chip {
-        font-size: 0.62rem !important;
-    }
-
-    .price-label {
-        font-size: 0.58rem !important;
-    }
-
-    .price-value {
-        font-size: 0.76rem !important;
-    }
-
-    .price-unit {
-        font-size: 0.58rem !important;
-    }
-
-    .badge-tersedia, .badge-disewa {
-        font-size: 0.6rem !important;
-        padding: 3px 8px !important;
-    }
-
-    .btn-sewa, .btn-disewa-disabled {
-        font-size: 0.72rem !important;
-        padding: 6px 10px !important;
+    .btn-sewa {
+        font-size: 0.74rem !important;
+        padding: 6px 12px !important;
         border-radius: 8px;
     }
 }
