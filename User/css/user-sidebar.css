@@ -1,0 +1,142 @@
+/* ================= SIDEBAR & NAVBAR MOBILE ================= */
+.bg-sidebar-mobile, .sidebar {
+    background-color: var(--teal-primary, #104652);
+}
+
+.navbar.sticky-top {
+    z-index: 1030;
+}
+
+.sidebar {
+    width: 265px;
+    min-width: 265px;
+    flex-shrink: 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 1020;
+}
+
+/* Transisi aktif hanya saat tombol diklik agar tidak berkedip saat pindah halaman */
+.sidebar.sidebar-animated {
+    transition: width 0.28s cubic-bezier(0.25, 1, 0.5, 1),
+                min-width 0.28s cubic-bezier(0.25, 1, 0.5, 1),
+                padding 0.28s ease;
+}
+
+.sidebar-brand-box {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 12px 14px;
+}
+
+.btn-sidebar-toggle {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-sidebar-toggle:hover {
+    background: var(--gold-accent, #F6D057);
+    color: var(--teal-primary, #104652);
+    border-color: var(--gold-accent, #F6D057);
+}
+
+.sidebar-menu-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: rgba(255, 255, 255, 0.45);
+    font-weight: 600;
+    padding-left: 14px;
+    margin-bottom: 8px;
+    white-space: nowrap;
+}
+
+.sidebar .nav-link, .offcanvas .nav-link {
+    color: rgba(255, 255, 255, 0.78);
+    background-color: transparent;
+    border-radius: 12px;
+    padding: 11px 16px;
+    transition: all 0.22s ease;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+    white-space: nowrap;
+}
+
+.sidebar .nav-link:hover, .offcanvas .nav-link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.12);
+    transform: translateX(4px);
+}
+
+.sidebar .nav-link.active, .offcanvas .nav-link.active {
+    color: var(--teal-primary, #104652);
+    background-color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+}
+
+.sidebar .nav-link img, .offcanvas .nav-link img {
+    transition: filter 0.2s ease-in-out;
+    flex-shrink: 0;
+}
+
+.sidebar .nav-link.active img, .offcanvas .nav-link.active img {
+    filter: brightness(0) saturate(100%) invert(26%) sepia(43%) saturate(542%) hue-rotate(149deg) brightness(95%) contrast(93%);
+}
+
+/* ================= MODE SIDEBAR TIPIS (COLLAPSED) ================= */
+.sidebar.collapsed {
+    width: 82px;
+    min-width: 82px;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+}
+
+.sidebar.collapsed .sidebar-brand-box {
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 8px;
+}
+
+.sidebar.collapsed .sidebar-brand-logo {
+    margin-right: 0 !important;
+    width: 34px;
+}
+
+.sidebar.collapsed .brand-text,
+.sidebar.collapsed .sidebar-menu-label,
+.sidebar.collapsed .nav-text {
+    display: none !important;
+}
+
+.sidebar.collapsed .nav-link {
+    justify-content: center;
+    padding: 12px;
+    margin-bottom: 8px;
+}
+
+.sidebar.collapsed .nav-link:hover {
+    transform: none;
+}
+
+.sidebar.collapsed .nav-link img {
+    margin-right: 0 !important;
+}
