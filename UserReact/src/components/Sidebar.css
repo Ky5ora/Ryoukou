@@ -1,0 +1,88 @@
+.bg-sidebar-mobile,
+.sidebar {
+  background-color: #104652;
+}
+
+.sidebar {
+  width: 265px;
+  min-width: 265px;
+  flex-shrink: 0;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 1020;
+  transition: width 0.25s ease, min-width 0.25s ease;
+}
+
+.sidebar.collapsed {
+  width: 82px;
+  min-width: 82px;
+  padding-left: 0.75rem !important;
+  padding-right: 0.75rem !important;
+}
+
+.sidebar-brand-box {        
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.sidebar.collapsed .sidebar-brand-box {
+  padding: 10px 6px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-menu-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 600;
+  padding-left: 14px;
+  margin-bottom: 8px;
+}
+
+.sidebar .nav-link,
+.offcanvas .nav-link {
+  color: rgba(255, 255, 255, 0.78);
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  transition: all 0.2s ease;
+}
+
+.sidebar.collapsed .nav-link {
+  padding: 11px 0;
+  justify-content: center;
+}
+
+.sidebar .nav-link:hover,
+.offcanvas .nav-link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+  transform: translateX(4px);
+}
+
+.sidebar.collapsed .nav-link:hover {
+  transform: none;
+}
+
+.sidebar .nav-link.active,
+.offcanvas .nav-link.active {
+  color: #104652 !important;
+  background-color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+}
+
+.sidebar .nav-link.active img,
+.offcanvas .nav-link.active img {
+  filter: brightness(0) saturate(100%) invert(26%) sepia(43%) saturate(542%)
+    hue-rotate(149deg) brightness(95%) contrast(93%);
+}
