@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+.pengaturan-wrapper {
+    --teal-primary: #104652;
+    --teal-secondary: #0E4B5B;
+    --teal-btn: #085a6b;
+    --gold-accent: #F6D057;
+    --bg-canvas: #F4F6F8;
+    --surface-white: #ffffff;
+    --border-soft: #E2E8F0;
+    --text-dark: #1E293B;
+    --text-muted: #64748B;
+
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    width: 100%;
+}
+
+/* Header & Toast Simpan */
+.pengaturan-wrapper .toast-simpan {
+    background-color: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+/* Label Kategori Pengaturan */
+.pengaturan-wrapper .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    padding-left: 4px;
+}
+
+/* Kartu Ringkasan Profil */
+.pengaturan-wrapper .profile-hero-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fbfc 100%);
+    border: 1px solid var(--border-soft);
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(16, 70, 82, 0.04);
+}
+
+.pengaturan-wrapper .badge-member {
+    background-color: rgba(16, 70, 82, 0.1);
+    color: var(--teal-primary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+/* Kartu Grup Menu Pengaturan */
+.pengaturan-wrapper .card-setting {
+    border: 1px solid var(--border-soft);
+    background-color: var(--surface-white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.02);
+}
+
+.pengaturan-wrapper .setting-item {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-decoration: none;
+    color: var(--text-dark);
+    background-color: transparent;
+    width: 100%;
+    text-align: left;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pengaturan-wrapper .setting-item:last-child {
+    border-bottom: none;
+}
+
+.pengaturan-wrapper .setting-item-clickable {
+    cursor: pointer;
+}
+
+.pengaturan-wrapper .setting-item-clickable:hover {
+    background-color: #f8fafc;
+}
+
+.pengaturan-wrapper .setting-item-clickable:hover .setting-title {
+    color: var(--teal-primary);
+}
+
+.pengaturan-wrapper .setting-icon-box {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 12px;
+    background-color: #f1f5f9;
+    color: var(--teal-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Custom Switch warna Teal Ryokou */
+.pengaturan-wrapper .form-switch .form-check-input {
+    width: 2.65rem;
+    height: 1.35rem;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.pengaturan-wrapper .form-switch .form-check-input:checked {
+    background-color: var(--teal-primary);
+    border-color: var(--teal-primary);
+}
+
+/* Item FAQ di Modal Bantuan */
+.pengaturan-wrapper .faq-box {
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    background-color: #f8fafc;
+    overflow: hidden;
+}
+
+.pengaturan-wrapper .faq-question {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.pengaturan-wrapper .faq-answer {
+    padding: 0 14px 12px 14px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}

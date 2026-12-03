@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+.info-penyewaan-wrapper {
+    --teal-primary: #104652;
+    --teal-secondary: #0E4B5B;
+    --teal-btn: #085a6b;
+    --teal-dark: #064552;
+    --gold-accent: #F6D057;
+    --bg-canvas: #F4F6F8;
+    --surface-white: #ffffff;
+    --border-soft: #E2E8F0;
+    --text-dark: #1E293B;
+    --text-muted: #64748B;
+
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+}
+
+/* Card Unit yang Disewa */
+.info-penyewaan-wrapper .card {
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.info-penyewaan-wrapper .card:hover {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05) !important;
+    transform: translateY(-2px);
+}
+
+/* Garis pembatas tipis antar kolom di layar besar */
+@media (min-width: 768px) {
+    .info-penyewaan-wrapper .border-end-md {
+        border-right: 1px solid #E2E8F0;
+    }
+}
+
+/* Tombol Aksi */
+.info-penyewaan-wrapper .btn-outline-secondary {
+    border-color: #ced4da;
+    color: #495057;
+    transition: all 0.2s ease;
+}
+
+.info-penyewaan-wrapper .btn-outline-secondary:hover {
+    background-color: #e9ecef;
+    color: #212529;
+    border-color: #adb5bd;
+}
+
+/* Sembunyikan panah up/down (spinner) */
+.info-penyewaan-wrapper .no-spinner::-webkit-outer-spin-button,
+.info-penyewaan-wrapper .no-spinner::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.info-penyewaan-wrapper .no-spinner {
+    -moz-appearance: textfield;
+}

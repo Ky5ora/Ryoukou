@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { tambahNotifikasi } from '../utils/notifikasiHelper';
 import './1.Masuk.css';
 
 export default function Masuk() {
@@ -36,6 +37,18 @@ export default function Masuk() {
     sessionStorage.setItem('otpFlow', 'login');
     localStorage.setItem('emailPengguna', akunDitemukan.email);
     localStorage.setItem('tujuanSetelahOtp', '/dashboard');
+
+    // Catat notifikasi aktivitas login
+    tambahNotifikasi({
+      judul: 'Login Akun Berhasil',
+      pesan: `Halo ${akunDitemukan.nama || akunDitemukan.email}, aktivitas masuk ke akun RYOKOU Rental Motor berhasil diverifikasi.`,
+      kategori: 'akun',
+      badgeText: 'Keamanan Akun',
+      badgeType: 'info',
+      iconType: 'neutral',
+      actionLabel: 'Lihat Profil →',
+      actionLink: '/profil',
+    });
 
     navigate('/otp');
   };

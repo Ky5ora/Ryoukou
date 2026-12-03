@@ -1,92 +1,135 @@
-import { useState, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
+import { getDaftarNotifikasi, simpanDaftarNotifikasi } from '../utils/notifikasiHelper';
 import './6.Notifikasi.css';
 
-const NOTIFIKASI_AWAL = [
-  {
-    id: 'notif-1',
-    judul: 'Perpanjangan Sewa Berhasil Dikonfirmasi',
+function buatNotifikasiDefaultDariSesi() {
+  const namaUser =
+    localStorage.getItem('namaPengguna') ||
+    localStorage.getItem('username') ||
+    'Pelanggan Ryokou';
+
+  let activeRentals = [];
+  try {
+    activeRentals = JSON.parse(localStorage.getItem('ryokou_active_rentals')) || [];
+  } catch {
+    activeRentals = [];
+  }
+
+  const listAwal = [];
+
+  // Buat notifikasi otomatis dari penyewaan aktif / pending yang sudah ada di akun
+  activeRentals.forEach((sewa, idx) => {
+    const isPending = (sewa.status || '').toLowerCase().includes('pending');
+    const kode = sewa.noTransaksi || sewa.id || `RYK-${idx + 1}`;
+    const namaMotor = sewa.nama || sewa.namaMotor || 'Unit Motor Ryokou';
+
+    listAwal.push({
+      id: `notif-sewa-${kode}-${idx}`,
+      judul: isPending
+        ? 'Menunggu Penyelesaian Pembayaran'
+        : 'Penyewaan Motor Sedang Aktif',
+      pesan: isPending
+        ? `Pesanan ${namaMotor} (${kode}) berstatus Bayar Nanti / Pending. Segera selesaikan pembayaran sebelum waktu pengambilan.`
+        : `Unit ${namaMotor} (${kode}) sedang aktif disewa hingga ${
+            sewa.tanggalSelesai || 'jadwal pengembalian'
+          }. Selamat berkendara!`,
+      waktu: sewa.tanggalMulai || 'Hari ini',
+      kategori: isPending ? 'pembayaran' : 'sewa',
+      badgeText: isPending ? 'Menunggu Pembayaran' : 'Sewa Aktif',
+      badgeType: isPending ? 'pending' : 'aktif',
+      iconType: isPending ? 'warning' : 'success',
+      unread: isPending,
+      actionLabel: isPending ? 'Selesaikan Pembayaran →' : 'Lihat Detail Sewa →',
+      actionLink: '/info-penyewaan',
+    });
+  });
+
+  // Notifikasi sambutan akun
+  listAwal.push({
+    id: 'notif-welcome-akun',
+    judul: `Selamat Datang, ${namaUser}!`,
     pesan:
-      'Unit Honda BeAT Deluxe (#RYK-2026-0891) telah berhasil diperpanjang masa sewanya hingga 24 Nov 2026. Silakan selesaikan pembayaran.',
-    waktu: 'Baru saja',
-    kategori: 'pembayaran',
-    badgeText: 'Menunggu Pembayaran',
-    badgeType: 'pending',
-    iconType: 'warning',
-    unread: true,
-    actionLabel: 'Selesaikan Pembayaran →',
-    actionLink: '/info-penyewaan',
-  },
-  {
-    id: 'notif-2',
-    judul: 'Penyewaan Motor Dimulai',
-    pesan:
-      'Sewa aktif untuk unit Honda BeAT Deluxe dan Honda Vario 125 CBS sudah berjalan. Nikmati perjalanan aman bersama RYOKOU!',
-    waktu: '11 Nov 2026, 09:30',
-    kategori: 'sewa',
-    badgeText: 'Sewa Aktif',
-    badgeType: 'aktif',
-    iconType: 'success',
-    unread: false,
-    actionLabel: 'Lihat Detail Sewa →',
-    actionLink: '/info-penyewaan',
-  },
-  {
-    id: 'notif-3',
-    judul: 'Selamat Datang di RYOKOU!',
-    pesan:
-      'Akun Anda berhasil didaftarkan. Terima kasih telah memilih layanan penyewaan motor terpercaya kami.',
-    waktu: '10 Nov 2026',
+      'Akun RYOKOU Anda siap digunakan. Jelajahi berbagai pilihan motor matic maupun trail dengan tarif harian hemat.',
+    waktu: 'Info Akun',
     kategori: 'akun',
     badgeText: 'Info Akun',
     badgeType: 'info',
     iconType: 'neutral',
-    unread: false,
+    unread: listAwal.length === 0,
     actionLabel: 'Jelajahi Katalog →',
     actionLink: '/katalog',
-  },
-];
+  });
+
+  return listAwal;
+}
 
 export default function Notifikasi() {
   const outletContext = useOutletContext() || {};
   const keyword = outletContext.searchQuery || '';
 
   const [daftarNotif, setDaftarNotif] = useState(() => {
-    const saved = localStorage.getItem('ryokou_notifications');
-    if (saved) {
-      try {
-        return JSON.parse(saved);
-      } catch {
-        return NOTIFIKASI_AWAL;
-      }
-    }
-    return NOTIFIKASI_AWAL;
+    const saved = getDaftarNotifikasi();
+    if (saved !== null) return saved;
+    const generated = buatNotifikasiDefaultDariSesi();
+    simpanDaftarNotifikasi(generated);
+    return generated;
   });
 
   const [filterAktif, setFilterAktif] = useState('semua');
 
-  const simpanKeStorage = (updatedList) => {
+  // Sinkronisasi real-time jika ada notifikasi baru masuk dari halaman lain
+  useEffect(() => {
+    const syncNotifikasi = () => {
+      const latest = getDaftarNotifikasi();
+      if (latest !== null) {
+        setDaftarNotif(latest);
+      }
+    };
+
+    window.addEventListener('notifUpdated', syncNotifikasi);
+    window.addEventListener('storage', syncNotifikasi);
+    return () => {
+      window.removeEventListener('notifUpdated', syncNotifikasi);
+      window.removeEventListener('storage', syncNotifikasi);
+    };
+  }, []);
+
+  const updateNotifikasi = (updatedList) => {
     setDaftarNotif(updatedList);
-    localStorage.setItem('ryokou_notifications', JSON.stringify(updatedList));
-    const masihAdaUnread = updatedList.some((item) => item.unread);
-    localStorage.setItem('adaNotifikasiBaru', masihAdaUnread ? 'true' : 'false');
-    window.dispatchEvent(new Event('notifUpdated'));
+    simpanDaftarNotifikasi(updatedList);
   };
 
   const handleTandaiSatuDibaca = (id) => {
     const updated = daftarNotif.map((item) =>
       item.id === id ? { ...item, unread: false } : item
     );
-    simpanKeStorage(updated);
+    updateNotifikasi(updated);
   };
 
   const handleTandaiSemuaDibaca = () => {
     const updated = daftarNotif.map((item) => ({ ...item, unread: false }));
-    simpanKeStorage(updated);
+    updateNotifikasi(updated);
+  };
+
+  const handleHapusSatu = (e, id) => {
+    e.stopPropagation();
+    const updated = daftarNotif.filter((item) => item.id !== id);
+    updateNotifikasi(updated);
+  };
+
+  const handleHapusSudahDibaca = () => {
+    const updated = daftarNotif.filter((item) => item.unread);
+    updateNotifikasi(updated);
   };
 
   const jumlahUnread = useMemo(
     () => daftarNotif.filter((item) => item.unread).length,
+    [daftarNotif]
+  );
+
+  const jumlahSudahDibaca = useMemo(
+    () => daftarNotif.filter((item) => !item.unread).length,
     [daftarNotif]
   );
 
@@ -98,7 +141,11 @@ export default function Notifikasi() {
           ? true
           : filterAktif === 'unread'
           ? item.unread
-          : item.kategori === 'pembayaran' || item.kategori === 'sewa';
+          : filterAktif === 'transaksi'
+          ? item.kategori === 'pembayaran' ||
+            item.kategori === 'sewa' ||
+            item.kategori === 'pengingat'
+          : item.kategori === 'akun' || item.kategori === 'promo';
 
       const cocokSearch =
         !q ||
@@ -150,20 +197,15 @@ export default function Notifikasi() {
       );
     }
     return (
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-      >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
       </svg>
     );
   };
 
   return (
-    <div className="notifikasi-page">
-      {/* Header Judul & Tombol Tandai Semua Dibaca */}
+    <div className="notifikasi-page pb-4">
+      {/* Header Judul & Aksi */}
       <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <div className="d-flex align-items-center gap-2">
           <h4 className="fw-bold mb-0 text-dark" style={{ fontSize: '1.25rem' }}>
@@ -179,14 +221,25 @@ export default function Notifikasi() {
           )}
         </div>
 
-        <button
-          type="button"
-          className="btn btn-tandai-dibaca"
-          onClick={handleTandaiSemuaDibaca}
-          disabled={jumlahUnread === 0}
-        >
-          Tandai Semua Dibaca
-        </button>
+        <div className="d-flex align-items-center gap-2 flex-wrap">
+          {jumlahSudahDibaca > 0 && (
+            <button
+              type="button"
+              className="btn btn-hapus-dibaca"
+              onClick={handleHapusSudahDibaca}
+            >
+              Bersihkan Dibaca
+            </button>
+          )}
+          <button
+            type="button"
+            className="btn btn-tandai-dibaca"
+            onClick={handleTandaiSemuaDibaca}
+            disabled={jumlahUnread === 0}
+          >
+            Tandai Semua Dibaca
+          </button>
+        </div>
       </div>
 
       {/* Filter Tab Ringkas */}
@@ -212,6 +265,13 @@ export default function Notifikasi() {
         >
           Sewa &amp; Pembayaran
         </button>
+        <button
+          type="button"
+          className={`notif-filter-pill ${filterAktif === 'akun' ? 'active' : ''}`}
+          onClick={() => setFilterAktif('akun')}
+        >
+          Akun &amp; Info
+        </button>
       </div>
 
       {/* Daftar Kartu Notifikasi */}
@@ -229,7 +289,7 @@ export default function Notifikasi() {
                 </div>
 
                 <div className="flex-grow-1 min-w-0">
-                  <div className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-1 mb-1">
+                  <div className="d-flex justify-content-between align-items-start gap-2 mb-1">
                     <div className="d-flex align-items-center gap-2 flex-wrap">
                       <h6 className="fw-bold mb-0 text-dark" style={{ fontSize: '0.94rem' }}>
                         {item.judul}
@@ -242,9 +302,20 @@ export default function Notifikasi() {
                         />
                       )}
                     </div>
-                    <small className="text-muted flex-shrink-0" style={{ fontSize: '0.74rem' }}>
-                      {item.waktu}
-                    </small>
+
+                    <div className="d-flex align-items-center gap-2 flex-shrink-0">
+                      <small className="text-muted" style={{ fontSize: '0.74rem' }}>
+                        {item.waktu}
+                      </small>
+                      <button
+                        type="button"
+                        className="btn-hapus-item"
+                        onClick={(e) => handleHapusSatu(e, item.id)}
+                        title="Hapus notifikasi"
+                      >
+                        ×
+                      </button>
+                    </div>
                   </div>
 
                   <p className="text-muted mb-2" style={{ fontSize: '0.82rem', lineHeight: '1.5' }}>

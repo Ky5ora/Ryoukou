@@ -11,11 +11,24 @@ export default function UserLayout() {
     setSearchQuery('');
   }, [location.pathname]);
 
+  const hideSearch =
+    [
+      '/pengaturan',
+      '/info-penyewaan',
+      '/profil',
+      '/notifikasi',
+      '/pembayaran',
+    ].includes(location.pathname) || location.pathname.startsWith('/motor/');
+
   return (
     <div className="d-flex flex-column flex-md-row min-vh-100">
       <Sidebar />
       <main className="main-content flex-grow-1 p-3 p-md-4">
-        <Topbar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+        <Topbar
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          hideSearch={hideSearch}
+        />
         <Outlet context={{ searchQuery, setSearchQuery }} />
       </main>
     </div>

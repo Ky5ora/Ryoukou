@@ -145,22 +145,6 @@ body {
     will-change: transform, opacity;
 }
 
-.dashboard-page .banner-container {
-    overflow: hidden;
-    max-height: 400px;
-    opacity: 1;
-    transition: max-height 0.45s cubic-bezier(0.25, 1, 0.5, 1), 
-                opacity 0.35s ease, 
-                margin-bottom 0.45s ease;
-}
-
-.dashboard-page .banner-container.banner-closed {
-    max-height: 0;
-    opacity: 0;
-    margin-bottom: 0 !important;
-    pointer-events: none;
-}
-
 .dashboard-page .banner-promo::before {
     content: '';
     position: absolute;
@@ -183,13 +167,6 @@ body {
     border: 36px solid rgba(255, 255, 255, 0.04);
     border-radius: 50%;
     pointer-events: none;
-}
-
-.dashboard-page .banner-promo.banner-closed {
-    transform: translateY(-100%);
-    opacity: 0;
-    pointer-events: none;
-    margin-bottom: 0 !important;
 }
 
 .dashboard-page .badge-promo-gold {
@@ -277,31 +254,10 @@ body {
     color: var(--teal-primary);
 }
 
-/* ================= HEADER SECTION & COLLAPSIBLE BAR ================= */
+/* ================= HEADER SECTION ================= */
 .dashboard-page #headerUnitPopuler {
     position: relative;
     transition: padding-top 0.3s ease;
-}
-
-.dashboard-page #headerUnitPopuler.garis-aktif {
-    cursor: pointer;
-    padding-top: 18px !important;
-}
-
-.dashboard-page #headerUnitPopuler.garis-aktif::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 6px;
-    background-color: #9CA3AF;
-    border-radius: 4px;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.dashboard-page #headerUnitPopuler.garis-aktif:hover::before {
-    background-color: #6B7280;
 }
 
 /* ================= LEADERBOARD & ANALYTICS PANEL ================= */
@@ -409,6 +365,24 @@ body {
     border-radius: 50px;
 }
 
+.dashboard-page .stok-chip-ready {
+    background-color: #DCFCE7;
+    color: #166534;
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 50px;
+}
+
+.dashboard-page .stok-chip-habis {
+    background-color: #FEE2E2;
+    color: #991B1B;
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 50px;
+}
+
 .dashboard-page .progress-popularity {
     height: 6px;
     background-color: #E2E8F0;
@@ -419,11 +393,13 @@ body {
 .dashboard-page .progress-popularity .bar-teal {
     background: linear-gradient(90deg, var(--teal-primary) 0%, #0EA5E9 100%);
     border-radius: 50px;
+    transition: width 0.35s ease;
 }
 
 .dashboard-page .progress-popularity .bar-gold {
     background: linear-gradient(90deg, #EAB308 0%, #F59E0B 100%);
     border-radius: 50px;
+    transition: width 0.35s ease;
 }
 
 /* ================= SIDE PANEL: LAPORAN STOK & REKOMENDASI ================= */

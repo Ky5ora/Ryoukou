@@ -10,6 +10,10 @@ import Profil from './pages/5.Profil';
 import Notifikasi from './pages/6.Notifikasi';
 import Dashboard from './pages/7.Dashboard';
 import KatalogMotor from './pages/8.KatalogMotor';
+import InfoPenyewaan from './pages/9.InfoPenyewaan';
+import Pembayaran from './pages/10.Pembayaran';
+import RiwayatAktivitas from './pages/11.RiwayatAktivitas';
+import Pengaturan from './pages/12.Pengaturan';
 import DetailProduk from './pages/13.DetailProduk';
 
 function ProtectedRoute({ children }) {
@@ -58,6 +62,54 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <Notifikasi />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="info-penyewaan"
+            element={
+              <ProtectedRoute>
+                <InfoPenyewaan />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="pembayaran"
+            element={
+              <ProtectedRoute>
+                <Pembayaran />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="riwayat-aktivitas"
+            element={
+              <ProtectedRoute>
+                <RiwayatAktivitas />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="riwayat"
+            element={
+              <ProtectedRoute>
+                <RiwayatAktivitas />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="riwayat-sewa"
+            element={
+              <ProtectedRoute>
+                <RiwayatAktivitas />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="pengaturan"
+            element={
+              <ProtectedRoute>
+                <Pengaturan />
               </ProtectedRoute>
             }
           />

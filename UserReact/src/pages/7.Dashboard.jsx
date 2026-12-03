@@ -1,107 +1,85 @@
-import { useState, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import './7.Dashboard.css';
 
-const STOK_ARMADA = {
-  'Honda BeAT Deluxe Hitam': 3,
-  'Honda BeAT Deluxe Hijau': 3,
-  'Honda BeAT Street Hitam': 1,
-  'Honda BeAT Street Cokelat': 1,
-  'Honda Vario 160 Putih': 1,
-  'Honda Vario 125 Putih': 1,
-  'Honda Scoopy Prestige Remote': 1,
-  'Honda CRF 150L': 1,
-};
-
-const DATA_LEADERBOARD = [
+const MASTER_ARMADA = [
   {
-    rank: 1,
-    rankClass: 'rank-1',
-    isTop1: true,
     nama: 'Honda BeAT Deluxe Hitam',
-    tag: 'Terfavorit',
+    stok: 3,
+    baseDisewa: 142,
     cc: '110cc',
-    disewaCount: '142x',
     harga: 'Rp 83.000',
-    persen: 96,
-    barClass: 'bar-gold',
     gambar: '/assets/3.BeAT Deluxe Hitam.png',
     link: '/motor/beat-deluxe-hitam',
   },
   {
-    rank: 2,
-    rankClass: 'rank-2',
-    isTop1: false,
     nama: 'Honda Vario 160 Putih',
-    tag: null,
+    stok: 1,
+    baseDisewa: 118,
     cc: '160cc',
-    disewaCount: '118x',
     harga: 'Rp 135.000',
-    persen: 82,
-    barClass: 'bar-teal',
     gambar: '/assets/4.Vario 160 Putih.png',
     link: '/motor/vario-160-putih',
   },
   {
-    rank: 3,
-    rankClass: 'rank-3',
-    isTop1: false,
     nama: 'Honda Scoopy Prestige Remote',
-    tag: null,
+    stok: 1,
+    baseDisewa: 96,
     cc: '110cc',
-    disewaCount: '96x',
     harga: 'Rp 100.000',
-    persen: 68,
-    barClass: 'bar-teal',
     gambar: '/assets/5.Scoopy Prestige.png',
     link: '/motor/scoopy-prestige',
   },
   {
-    rank: 4,
-    rankClass: 'rank-default',
-    isTop1: false,
     nama: 'Honda BeAT Street Hitam',
-    tag: null,
+    stok: 1,
+    baseDisewa: 84,
     cc: '110cc',
-    disewaCount: '84x',
     harga: 'Rp 85.000',
-    persen: 58,
-    barClass: 'bar-teal',
     gambar: '/assets/3.BeAT Street Hitam.png',
     link: '/motor/beat-street-hitam',
   },
   {
-    rank: 5,
-    rankClass: 'rank-default',
-    isTop1: false,
     nama: 'Honda BeAT Deluxe Hijau',
-    tag: null,
+    stok: 3,
+    baseDisewa: 79,
     cc: '110cc',
-    disewaCount: '79x',
     harga: 'Rp 83.000',
-    persen: 54,
-    barClass: 'bar-teal',
     gambar: '/assets/3.BeAT Deluxe Hijau.png',
     link: '/motor/beat-deluxe-hijau',
   },
   {
-    rank: 6,
-    rankClass: 'rank-default',
-    isTop1: false,
     nama: 'Honda CRF 150L',
-    tag: null,
+    stok: 1,
+    baseDisewa: 61,
     cc: '150cc',
-    disewaCount: '61x',
     harga: 'Rp 215.000',
-    persen: 44,
-    barClass: 'bar-teal',
     gambar: '/assets/6.CRF 150L.png',
     link: '/motor/crf-150l',
+  },
+  {
+    nama: 'Honda Vario 125 Putih',
+    stok: 1,
+    baseDisewa: 55,
+    cc: '125cc',
+    harga: 'Rp 115.000',
+    gambar: '/assets/4.Vario 125 Putih.png',
+    link: '/motor/vario-125-putih',
+  },
+  {
+    nama: 'Honda BeAT Street Cokelat',
+    stok: 1,
+    baseDisewa: 48,
+    cc: '110cc',
+    harga: 'Rp 85.000',
+    gambar: '/assets/3.BeAT Street Cokelat.png',
+    link: '/motor/beat-street-cokelat',
   },
 ];
 
 const REKOMENDASI_RUTE = [
   {
+    namaMotor: 'Honda BeAT Deluxe Hijau',
     judul: 'Hemat Harian & Dalam Kota',
     sub: 'BeAT Deluxe Hijau • Rp 83.000/hari',
     gambar: '/assets/3.BeAT Deluxe Hijau.png',
@@ -109,6 +87,7 @@ const REKOMENDASI_RUTE = [
     link: '/motor/beat-deluxe-hijau',
   },
   {
+    namaMotor: 'Honda Vario 125 Putih',
     judul: 'Boncengan & Bagasi Luas',
     sub: 'Vario 125 Putih • Rp 115.000/hari',
     gambar: '/assets/4.Vario 125 Putih.png',
@@ -116,6 +95,7 @@ const REKOMENDASI_RUTE = [
     link: '/motor/vario-125-putih',
   },
   {
+    namaMotor: 'Honda CRF 150L',
     judul: 'Tanjakan & Wisata Alam',
     sub: 'Honda CRF 150L • Rp 215.000/hari',
     gambar: '/assets/6.CRF 150L.png',
@@ -124,6 +104,32 @@ const REKOMENDASI_RUTE = [
   },
 ];
 
+// Normalisasi nama motor agar variasi penulisan tetap cocok dengan stok armada
+function normalizeMotorName(rawName = '') {
+  const lower = rawName.toLowerCase().trim();
+  if (!lower) return '';
+  if (lower.includes('beat deluxe hitam')) return 'Honda BeAT Deluxe Hitam';
+  if (lower.includes('beat deluxe hijau')) return 'Honda BeAT Deluxe Hijau';
+  if (lower.includes('beat street cokelat') || lower.includes('beat street coklat')) {
+    return 'Honda BeAT Street Cokelat';
+  }
+  if (lower.includes('beat street')) return 'Honda BeAT Street Hitam';
+  if (lower.includes('vario 160')) return 'Honda Vario 160 Putih';
+  if (lower.includes('vario 125')) return 'Honda Vario 125 Putih';
+  if (lower.includes('scoopy')) return 'Honda Scoopy Prestige Remote';
+  if (lower.includes('crf')) return 'Honda CRF 150L';
+  return rawName;
+}
+
+function readJsonArray(key) {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 export default function Dashboard() {
   const navigate = useNavigate();
   const leaderboardSectionRef = useRef(null);
@@ -131,33 +137,175 @@ export default function Dashboard() {
   const keyword = outletContext.searchQuery || '';
 
   const [showModalLogin, setShowModalLogin] = useState(false);
+  const [activeRentals, setActiveRentals] = useState(() =>
+    readJsonArray('ryokou_active_rentals')
+  );
+  const [historyRentals, setHistoryRentals] = useState(() => {
+    const h1 = readJsonArray('ryokou_rental_history');
+    const h2 = readJsonArray('ryokou_riwayat');
+    return h1.length > 0 ? h1 : h2;
+  });
 
   const isLoggedIn = Boolean(
     localStorage.getItem('namaPengguna') || localStorage.getItem('username')
   );
-  const unitDisewa = JSON.parse(localStorage.getItem('ryokou_active_rentals')) || [];
 
-  const totalArmada = Object.values(STOK_ARMADA).reduce((sum, jumlah) => sum + jumlah, 0);
-  const unitReadyCount = Math.max(0, totalArmada - unitDisewa.length);
+  // Sinkronisasi otomatis setiap kali ada transaksi sewa baru, perpanjangan, atau pengembalian
+  useEffect(() => {
+    const syncArmadaData = () => {
+      setActiveRentals(readJsonArray('ryokou_active_rentals'));
+      const h1 = readJsonArray('ryokou_rental_history');
+      const h2 = readJsonArray('ryokou_riwayat');
+      setHistoryRentals(h1.length > 0 ? h1 : h2);
+    };
 
-  // 1. Hitung unit aktif yang sedang disewa & sinkronisasi status Leaderboard
-  const kuotaDisewa = unitDisewa.reduce((acc, u) => {
-    if (u.nama) acc[u.nama] = (acc[u.nama] || 0) + 1;
-    return acc;
-  }, {});
+    syncArmadaData();
+    window.addEventListener('storage', syncArmadaData);
+    window.addEventListener('focus', syncArmadaData);
+    window.addEventListener('rentalUpdated', syncArmadaData);
+    return () => {
+      window.removeEventListener('storage', syncArmadaData);
+      window.removeEventListener('focus', syncArmadaData);
+      window.removeEventListener('rentalUpdated', syncArmadaData);
+    };
+  }, []);
 
-  // 2. Filter pencarian cepat pada daftar Leaderboard
-  const filteredLeaderboard = DATA_LEADERBOARD.filter((item) =>
+  // Kalkulasi real-time stok aktif, total sewa historis, laporan seri, dan leaderboard
+  const {
+    totalArmada,
+    unitReadyCount,
+    sisaPerMotor,
+    leaderboardTop6,
+    laporanSeri,
+  } = useMemo(() => {
+    // Hitung unit yang sedang disewa saat ini (mengurangi stok ready)
+    const sedangDisewaMap = {};
+    activeRentals.forEach((item) => {
+      const nama = normalizeMotorName(item.nama || item.namaMotor);
+      if (nama) {
+        sedangDisewaMap[nama] = (sedangDisewaMap[nama] || 0) + 1;
+      }
+    });
+
+    // Hitung total tambahan transaksi (aktif + riwayat selesai) untuk leaderboard
+    const tambahanSewaMap = { ...sedangDisewaMap };
+    historyRentals.forEach((item) => {
+      const nama = normalizeMotorName(item.nama || item.namaMotor);
+      if (nama) {
+        tambahanSewaMap[nama] = (tambahanSewaMap[nama] || 0) + 1;
+      }
+    });
+
+    const sisaMap = {};
+    let totalAll = 0;
+    let totalReady = 0;
+
+    const semuaMotorTerhitung = MASTER_ARMADA.map((m) => {
+      const disewaSekarang = sedangDisewaMap[m.nama] || 0;
+      const sisa = Math.max(0, m.stok - disewaSekarang);
+      const totalDisewa = m.baseDisewa + (tambahanSewaMap[m.nama] || 0);
+
+      sisaMap[m.nama] = sisa;
+      totalAll += m.stok;
+      totalReady += sisa;
+
+      return {
+        ...m,
+        sisaUnit: sisa,
+        isHabis: sisa <= 0,
+        totalDisewa,
+      };
+    });
+
+    // Urutkan peringkat dari total penyewaan terbanyak dan ambil Top 6
+    const urutTerlaris = [...semuaMotorTerhitung].sort(
+      (a, b) => b.totalDisewa - a.totalDisewa
+    );
+    const maxDisewa = urutTerlaris[0]?.totalDisewa || 1;
+
+    const top6 = urutTerlaris.slice(0, 6).map((item, idx) => {
+      const rank = idx + 1;
+      let rankClass = 'rank-default';
+      if (rank === 1) rankClass = 'rank-1';
+      else if (rank === 2) rankClass = 'rank-2';
+      else if (rank === 3) rankClass = 'rank-3';
+
+      const persen =
+        rank === 1
+          ? 96
+          : Math.max(22, Math.min(92, Math.round((item.totalDisewa / maxDisewa) * 96)));
+
+      return {
+        ...item,
+        rank,
+        rankClass,
+        isTop1: rank === 1,
+        tag: rank === 1 ? 'Terfavorit' : null,
+        barClass: rank === 1 ? 'bar-gold' : 'bar-teal',
+        persen,
+      };
+    });
+
+    // Laporan ketersediaan per seri secara dinamis
+    const readyBeatDeluxe =
+      (sisaMap['Honda BeAT Deluxe Hitam'] || 0) +
+      (sisaMap['Honda BeAT Deluxe Hijau'] || 0);
+    const readyBeatStreet =
+      (sisaMap['Honda BeAT Street Hitam'] || 0) +
+      (sisaMap['Honda BeAT Street Cokelat'] || 0);
+    const readyBeatTotal = readyBeatDeluxe + readyBeatStreet;
+
+    const readyVario160 = sisaMap['Honda Vario 160 Putih'] || 0;
+    const readyVario125 = sisaMap['Honda Vario 125 Putih'] || 0;
+    const readyVarioTotal = readyVario160 + readyVario125;
+
+    const readyScoopy = sisaMap['Honda Scoopy Prestige Remote'] || 0;
+    const readyCrf = sisaMap['Honda CRF 150L'] || 0;
+
+    return {
+      totalArmada: totalAll,
+      unitReadyCount: totalReady,
+      sisaPerMotor: sisaMap,
+      leaderboardTop6: top6,
+      laporanSeri: {
+        beat: {
+          ready: readyBeatTotal,
+          total: 8,
+          persen: Math.round((readyBeatTotal / 8) * 100),
+          detail: `${readyBeatDeluxe} Deluxe (Hitam/Hijau) • ${readyBeatStreet} Street (Hitam/Cokelat)`,
+        },
+        vario: {
+          ready: readyVarioTotal,
+          total: 2,
+          persen: Math.round((readyVarioTotal / 2) * 100),
+          detail: `${readyVario160} Vario 160 Putih • ${readyVario125} Vario 125 Putih`,
+        },
+        scoopy: {
+          ready: readyScoopy,
+          total: 1,
+          persen: Math.round((readyScoopy / 1) * 100),
+        },
+        crf: {
+          ready: readyCrf,
+          total: 1,
+          persen: Math.round((readyCrf / 1) * 100),
+        },
+      },
+    };
+  }, [activeRentals, historyRentals]);
+
+  // Filter pencarian cepat pada daftar Leaderboard
+  const filteredLeaderboard = leaderboardTop6.filter((item) =>
     item.nama.toLowerCase().includes(keyword.toLowerCase().trim())
   );
 
-  // 4. Scroll Halus Hero Button
+  // Scroll Halus Hero Button
   const handleScrollToLeaderboard = (e) => {
     e.preventDefault();
     leaderboardSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // 3. Cek Sesi Login & Guest Mode saat klik Sewa atau Rekomendasi Rute
+  // Cek Sesi Login & Guest Mode saat klik Sewa atau Rekomendasi Rute
   const handleProtectedAction = (e, targetPath) => {
     e.preventDefault();
     if (!isLoggedIn) {
@@ -198,7 +346,7 @@ export default function Dashboard() {
                 to="/katalog"
                 className="btn btn-outline-light btn-sm rounded-pill px-3 py-2 fw-semibold"
               >
-                Buka Katalog (12 Unit)
+                Buka Katalog ({unitReadyCount} Ready)
               </Link>
             </div>
           </div>
@@ -224,7 +372,7 @@ export default function Dashboard() {
                 Unit Ready
               </div>
               <div className="text-muted text-truncate" style={{ fontSize: '0.68rem' }}>
-                Siap jalan hari ini
+                Dari {totalArmada} total armada
               </div>
             </div>
           </div>
@@ -285,7 +433,7 @@ export default function Dashboard() {
             to="/katalog"
             className="btn btn-outline-teal btn-sm rounded-pill fw-semibold px-3 align-self-start align-self-sm-auto"
           >
-            Semua 12 Unit →
+            Semua {totalArmada} Unit →
           </Link>
         </div>
       </div>
@@ -308,81 +456,56 @@ export default function Dashboard() {
               id="leaderboardList"
             >
               {filteredLeaderboard.length > 0 ? (
-                filteredLeaderboard.map((motor) => {
-                  const stokAwal = STOK_ARMADA[motor.nama] ?? 1;
-                  const sedangDisewa = kuotaDisewa[motor.nama] || 0;
-                  const sisaUnit = stokAwal - sedangDisewa;
-                  const isHabis = sisaUnit <= 0;
-
-                  return (
-                    <div
-                      key={motor.rank}
-                      className={`leaderboard-item ${motor.isTop1 ? 'top-1' : ''} item-motor`}
-                      data-status={isHabis ? 'disewa' : 'tersedia'}
-                      data-cc={motor.cc}
-                    >
-                      <div className="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-sm-3">
-                        <div className="d-flex align-items-center gap-2 gap-sm-3 flex-grow-1 min-w-0">
-                          <div className={`rank-badge ${motor.rankClass}`}>#{motor.rank}</div>
-                          <div className="leaderboard-thumb">
-                            <img
-                              src={motor.gambar}
-                              alt={motor.nama}
-                              className={isHabis ? 'opacity-50' : ''}
-                            />
-                          </div>
-                          <div className="flex-grow-1 min-w-0">
-                            <div className="d-flex align-items-center gap-1 gap-sm-2 flex-wrap mb-1">
-                              <h6 className="fw-bold mb-0 nama-motor" style={{ fontSize: '0.9rem' }}>
-                                {motor.nama}
-                              </h6>
-                              {motor.tag && <span className="tag-terlaris">{motor.tag}</span>}
-                              <span className="spec-chip">{motor.cc}</span>
-                            </div>
-
-                            {/* Info Desktop */}
-                            <div className="d-none d-sm-block">
-                              <div className="d-flex align-items-center gap-3 mb-1">
-                                <small className="text-muted" style={{ fontSize: '0.74rem' }}>
-                                  <strong>{motor.disewaCount}</strong> disewa
-                                </small>
-                                <small
-                                  className="fw-semibold text-dark"
-                                  style={{ fontSize: '0.76rem' }}
-                                >
-                                  {motor.harga}
-                                  <span className="text-muted fw-normal">/hari</span>
-                                </small>
-                              </div>
-                              <div
-                                className="progress progress-popularity"
-                                style={{ maxWidth: '240px' }}
-                              >
-                                <div
-                                  className={`progress-bar ${motor.barClass}`}
-                                  style={{ width: `${motor.persen}%` }}
-                                ></div>
-                              </div>
-                            </div>
-                          </div>
+                filteredLeaderboard.map((motor) => (
+                  <div
+                    key={motor.nama}
+                    className={`leaderboard-item ${motor.isTop1 ? 'top-1' : ''} item-motor`}
+                    data-status={motor.isHabis ? 'disewa' : 'tersedia'}
+                    data-cc={motor.cc}
+                  >
+                    <div className="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-sm-3">
+                      <div className="d-flex align-items-center gap-2 gap-sm-3 flex-grow-1 min-w-0">
+                        <div className={`rank-badge ${motor.rankClass}`}>#{motor.rank}</div>
+                        <div className="leaderboard-thumb">
+                          <img
+                            src={motor.gambar}
+                            alt={motor.nama}
+                            className={motor.isHabis ? 'opacity-50' : ''}
+                          />
                         </div>
+                        <div className="flex-grow-1 min-w-0">
+                          <div className="d-flex align-items-center gap-1 gap-sm-2 flex-wrap mb-1">
+                            <h6 className="fw-bold mb-0 nama-motor" style={{ fontSize: '0.9rem' }}>
+                              {motor.nama}
+                            </h6>
+                            {motor.tag && <span className="tag-terlaris">{motor.tag}</span>}
+                            <span className="spec-chip">{motor.cc}</span>
+                            {motor.isHabis ? (
+                              <span className="stok-chip-habis">Disewa</span>
+                            ) : (
+                              <span className="stok-chip-ready">
+                                Sisa {motor.sisaUnit}/{motor.stok}
+                              </span>
+                            )}
+                          </div>
 
-                        {/* Footer Mobile + Tombol Sewa */}
-                        <div className="d-flex align-items-center justify-content-between justify-content-sm-end gap-2 leaderboard-footer-mobile">
-                          <div className="d-sm-none flex-grow-1 me-2">
-                            <div className="d-flex align-items-center gap-2 mb-1">
-                              <small className="text-muted" style={{ fontSize: '0.72rem' }}>
-                                <strong>{motor.disewaCount}</strong> disewa
+                          {/* Info Desktop */}
+                          <div className="d-none d-sm-block">
+                            <div className="d-flex align-items-center gap-3 mb-1">
+                              <small className="text-muted" style={{ fontSize: '0.74rem' }}>
+                                <strong>{motor.totalDisewa}x</strong> disewa
                               </small>
-                              <span className="text-muted">•</span>
-                              <small className="fw-bold text-dark" style={{ fontSize: '0.75rem' }}>
+                              <small
+                                className="fw-semibold text-dark"
+                                style={{ fontSize: '0.76rem' }}
+                              >
                                 {motor.harga}
                                 <span className="text-muted fw-normal">/hari</span>
                               </small>
                             </div>
                             <div
                               className="progress progress-popularity"
-                              style={{ maxWidth: '160px' }}
+                              style={{ maxWidth: '240px' }}
                             >
                               <div
                                 className={`progress-bar ${motor.barClass}`}
@@ -390,29 +513,54 @@ export default function Dashboard() {
                               ></div>
                             </div>
                           </div>
-
-                          {isHabis ? (
-                            <button
-                              type="button"
-                              className="btn btn-secondary btn-sm action-btn disabled"
-                              aria-disabled="true"
-                            >
-                              Disewa
-                            </button>
-                          ) : (
-                            <a
-                              href={motor.link}
-                              onClick={(e) => handleProtectedAction(e, motor.link)}
-                              className="btn btn-sewa action-btn"
-                            >
-                              Sewa
-                            </a>
-                          )}
                         </div>
                       </div>
+
+                      {/* Footer Mobile + Tombol Sewa */}
+                      <div className="d-flex align-items-center justify-content-between justify-content-sm-end gap-2 leaderboard-footer-mobile">
+                        <div className="d-sm-none flex-grow-1 me-2">
+                          <div className="d-flex align-items-center gap-2 mb-1">
+                            <small className="text-muted" style={{ fontSize: '0.72rem' }}>
+                              <strong>{motor.totalDisewa}x</strong> disewa
+                            </small>
+                            <span className="text-muted">•</span>
+                            <small className="fw-bold text-dark" style={{ fontSize: '0.75rem' }}>
+                              {motor.harga}
+                              <span className="text-muted fw-normal">/hari</span>
+                            </small>
+                          </div>
+                          <div
+                            className="progress progress-popularity"
+                            style={{ maxWidth: '160px' }}
+                          >
+                            <div
+                              className={`progress-bar ${motor.barClass}`}
+                              style={{ width: `${motor.persen}%` }}
+                            ></div>
+                          </div>
+                        </div>
+
+                        {motor.isHabis ? (
+                          <button
+                            type="button"
+                            className="btn btn-secondary btn-sm action-btn disabled"
+                            aria-disabled="true"
+                          >
+                            Disewa
+                          </button>
+                        ) : (
+                          <a
+                            href={motor.link}
+                            onClick={(e) => handleProtectedAction(e, motor.link)}
+                            className="btn btn-sewa action-btn"
+                          >
+                            Sewa
+                          </a>
+                        )}
+                      </div>
                     </div>
-                  );
-                })
+                  </div>
+                ))
               ) : (
                 <div className="text-center text-muted small py-4">
                   Tidak ada motor terlaris dengan kata kunci &ldquo;{keyword}&rdquo;.
@@ -446,7 +594,11 @@ export default function Dashboard() {
               </h6>
               <span
                 className="badge rounded-pill flex-shrink-0"
-                style={{ backgroundColor: '#d1e7dd', color: '#0f5132', fontSize: '0.7rem' }}
+                style={{
+                  backgroundColor: unitReadyCount > 0 ? '#d1e7dd' : '#f8d7da',
+                  color: unitReadyCount > 0 ? '#0f5132' : '#842029',
+                  fontSize: '0.7rem',
+                }}
               >
                 {unitReadyCount}/{totalArmada} Ready
               </span>
@@ -455,44 +607,73 @@ export default function Dashboard() {
               <div className="fleet-row">
                 <div className="d-flex justify-content-between small mb-1">
                   <span className="fw-semibold">Honda BeAT Series</span>
-                  <span className="text-muted fw-semibold">8 Unit</span>
+                  <span className="text-muted fw-semibold">
+                    {laporanSeri.beat.ready}/{laporanSeri.beat.total} Unit
+                  </span>
                 </div>
                 <div className="progress progress-popularity">
-                  <div className="progress-bar bar-teal" style={{ width: '67%' }}></div>
+                  <div
+                    className="progress-bar bar-teal"
+                    style={{ width: `${laporanSeri.beat.persen}%` }}
+                  ></div>
                 </div>
                 <small className="text-muted d-block mt-1" style={{ fontSize: '0.68rem' }}>
-                  6 Deluxe (Hitam/Hijau) • 2 Street (Hitam/Cokelat)
+                  {laporanSeri.beat.detail}
                 </small>
               </div>
+
               <div className="fleet-row">
                 <div className="d-flex justify-content-between small mb-1">
                   <span className="fw-semibold">Honda Vario Series</span>
-                  <span className="text-muted fw-semibold">2 Unit</span>
+                  <span className="text-muted fw-semibold">
+                    {laporanSeri.vario.ready}/{laporanSeri.vario.total} Unit
+                  </span>
                 </div>
                 <div className="progress progress-popularity">
-                  <div className="progress-bar bar-teal" style={{ width: '17%' }}></div>
+                  <div
+                    className="progress-bar bar-teal"
+                    style={{ width: `${laporanSeri.vario.persen}%` }}
+                  ></div>
                 </div>
                 <small className="text-muted d-block mt-1" style={{ fontSize: '0.68rem' }}>
-                  1 Vario 160 Putih • 1 Vario 125 Putih
+                  {laporanSeri.vario.detail}
                 </small>
               </div>
+
               <div className="fleet-row">
                 <div className="d-flex justify-content-between small mb-1">
                   <span className="fw-semibold">Honda Scoopy Prestige</span>
-                  <span className="text-muted fw-semibold">1 Unit</span>
+                  <span className="text-muted fw-semibold">
+                    {laporanSeri.scoopy.ready}/{laporanSeri.scoopy.total} Unit
+                  </span>
                 </div>
                 <div className="progress progress-popularity">
-                  <div className="progress-bar bar-gold" style={{ width: '8%' }}></div>
+                  <div
+                    className="progress-bar bar-gold"
+                    style={{ width: `${laporanSeri.scoopy.persen}%` }}
+                  ></div>
                 </div>
+                <small className="text-muted d-block mt-1" style={{ fontSize: '0.68rem' }}>
+                  {laporanSeri.scoopy.ready > 0 ? 'Tersedia • Siap jalan' : 'Sedang disewa'}
+                </small>
               </div>
+
               <div className="fleet-row">
                 <div className="d-flex justify-content-between small mb-1">
                   <span className="fw-semibold">Honda CRF 150L</span>
-                  <span className="text-muted fw-semibold">1 Unit</span>
+                  <span className="text-muted fw-semibold">
+                    {laporanSeri.crf.ready}/{laporanSeri.crf.total} Unit
+                  </span>
                 </div>
                 <div className="progress progress-popularity">
-                  <div className="progress-bar bar-gold" style={{ width: '8%' }}></div>
+                  <div
+                    className="progress-bar bar-gold"
+                    style={{ width: `${laporanSeri.crf.persen}%` }}
+                  ></div>
                 </div>
+                <small className="text-muted d-block mt-1" style={{ fontSize: '0.68rem' }}>
+                  {laporanSeri.crf.ready > 0 ? 'Tersedia • Siap jalan' : 'Sedang disewa'}
+                </small>
               </div>
             </div>
           </div>
@@ -505,30 +686,51 @@ export default function Dashboard() {
               Bingung pilih unit? Sesuaikan dengan tujuanmu:
             </p>
             <div className="d-flex flex-column gap-2 flex-grow-1 justify-content-between">
-              {REKOMENDASI_RUTE.map((item, idx) => (
-                <a
-                  key={idx}
-                  href={item.link}
-                  onClick={(e) => handleProtectedAction(e, item.link)}
-                  className="trip-rec-card"
-                >
-                  <div className="trip-rec-thumb">
-                    <img src={item.gambar} alt={item.alt} />
-                  </div>
-                  <div className="flex-grow-1 min-w-0">
-                    <div
-                      className="fw-bold text-dark text-truncate"
-                      style={{ fontSize: '0.78rem' }}
-                    >
-                      {item.judul}
+              {REKOMENDASI_RUTE.map((item, idx) => {
+                const sisa = sisaPerMotor[item.namaMotor] ?? 0;
+                const isReady = sisa > 0;
+
+                return (
+                  <a
+                    key={idx}
+                    href={item.link}
+                    onClick={(e) => {
+                      if (!isReady) {
+                        e.preventDefault();
+                        return;
+                      }
+                      handleProtectedAction(e, item.link);
+                    }}
+                    className={`trip-rec-card ${!isReady ? 'opacity-75' : ''}`}
+                    style={{ cursor: isReady ? 'pointer' : 'not-allowed' }}
+                  >
+                    <div className="trip-rec-thumb">
+                      <img src={item.gambar} alt={item.alt} />
                     </div>
-                    <div className="text-muted text-truncate" style={{ fontSize: '0.7rem' }}>
-                      {item.sub}
+                    <div className="flex-grow-1 min-w-0">
+                      <div className="d-flex align-items-center gap-1 mb-0">
+                        <div
+                          className="fw-bold text-dark text-truncate"
+                          style={{ fontSize: '0.78rem' }}
+                        >
+                          {item.judul}
+                        </div>
+                      </div>
+                      <div className="text-muted text-truncate" style={{ fontSize: '0.7rem' }}>
+                        {item.sub}
+                      </div>
+                      <div className="mt-1">
+                        {isReady ? (
+                          <span className="stok-chip-ready">Ready ({sisa} unit)</span>
+                        ) : (
+                          <span className="stok-chip-habis">Sedang Disewa</span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                  <span className="text-muted fw-bold">›</span>
-                </a>
-              ))}
+                    <span className="text-muted fw-bold">{isReady ? '›' : ''}</span>
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>

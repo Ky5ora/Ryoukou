@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+.pembayaran-wrapper {
+    --teal-primary: #104652;
+    --teal-secondary: #0E4B5B;
+    --teal-btn: #085a6b;
+    --gold-accent: #F6D057;
+    --bg-canvas: #F4F6F8;
+    --surface-white: #ffffff;
+    --border-soft: #E2E8F0;
+    --text-dark: #1E293B;
+    --text-muted: #64748B;
+
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+}
+
+.pembayaran-wrapper .payment-card {
+    transition: all 0.2s ease;
+}
+
+.pembayaran-wrapper .payment-card:hover {
+    border-color: #104652 !important;
+}
+
+.pembayaran-wrapper .payment-card.active-pay {
+    border: 2px solid #104652 !important;
+    background-color: rgba(16, 70, 82, 0.03);
+}
+
+.pembayaran-wrapper .btn-selesaikan-bayar {
+    background-color: #085a6b;
+    transition: background-color 0.2s ease;
+}
+
+.pembayaran-wrapper .btn-selesaikan-bayar:hover {
+    background-color: #0E4B5B !important;
+}

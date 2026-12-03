@@ -15,8 +15,11 @@ export default function Topbar({ searchQuery = '', setSearchQuery = () => {} }) 
 
   const isDashboard = location.pathname === '/dashboard' || location.pathname === '/';
   const isProfil = location.pathname.includes('/profil');
+  const isPengaturan = location.pathname.includes('/pengaturan');
+  const isInfoPenyewaan = location.pathname.includes('/info-penyewaan');
+
   const showWelcome = isDashboard || isProfil;
-  const showSearch = !isProfil;
+  const showSearch = !isProfil && !isPengaturan && !isInfoPenyewaan;
 
   useEffect(() => {
     const syncNotif = () => {
@@ -67,6 +70,8 @@ export default function Topbar({ searchQuery = '', setSearchQuery = () => {} }) 
               ? 'col-6 col-sm-auto col-md-5 col-lg-4 order-2 order-sm-3'
               : isProfil
               ? 'col-5 col-sm-auto order-2'
+              : !showSearch
+              ? 'col-12 order-2'
               : 'col-5 col-md-5 col-lg-6 order-2'
           } d-flex justify-content-end align-items-center gap-2`}
         >

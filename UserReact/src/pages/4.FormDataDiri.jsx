@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { tambahNotifikasi } from '../utils/notifikasiHelper';
 import './4.FormDataDiri.css';
 
 export default function FormDataDiri() {
@@ -41,6 +42,18 @@ export default function FormDataDiri() {
     localStorage.setItem('ryokou_registered_user', JSON.stringify(dataLengkapUser));
     localStorage.setItem('teleponPengguna', noTelepon.trim());
     localStorage.setItem('alamatPengguna', alamat.trim());
+
+    // Catat notifikasi sambutan pendaftaran akun baru
+    tambahNotifikasi({
+      judul: 'Pendaftaran Akun Berhasil!',
+      pesan: `Selamat bergabung, ${namaLengkap.trim()}! Data diri Anda telah tersimpan dan akun siap digunakan untuk menyewa motor.`,
+      kategori: 'akun',
+      badgeText: 'Akun Baru',
+      badgeType: 'aktif',
+      iconType: 'success',
+      actionLabel: 'Jelajahi Katalog →',
+      actionLink: '/katalog',
+    });
 
     // Pastikan tetap belum login agar kembali ke halaman Login -> OTP dulu
     localStorage.removeItem('namaPengguna');

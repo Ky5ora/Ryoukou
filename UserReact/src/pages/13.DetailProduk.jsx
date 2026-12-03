@@ -1,7 +1,47 @@
-import { useState } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
 import { motors, lokasiPertemuan } from '../data/motors';
 import './13.DetailProduk.css';
+
+function formatTanggalLokal(dateObj) {
+  const tahun = dateObj.getFullYear();
+  const bulan = String(dateObj.getMonth() + 1).padStart(2, '0');
+  const tanggal = String(dateObj.getDate()).padStart(2, '0');
+  return `${tahun}-${bulan}-${tanggal}`;
+}
+
+function getBatasTanggalBulanIni(sekarang = new Date()) {
+  const besok = new Date(sekarang.getFullYear(), sekarang.getMonth(), sekarang.getDate() + 1);
+  let akhirBulan = new Date(sekarang.getFullYear(), sekarang.getMonth() + 1, 0);
+
+  // Jika hari ini adalah tanggal terakhir bulan ini, geser batas ke akhir bulan berikutnya
+  if (besok > akhirBulan) {
+    akhirBulan = new Date(besok.getFullYear(), besok.getMonth() + 1, 0);
+  }
+
+  return {
+    min: formatTanggalLokal(besok),
+    max: formatTanggalLokal(akhirBulan),
+  };
+}
+
+function tambahHariKeTanggal(tglStr, jumlahHari) {
+  if (!tglStr) return '';
+  const [y, m, d] = tglStr.split('-').map(Number);
+  const hasil = new Date(y, m - 1, d + jumlahHari);
+  return formatTanggalLokal(hasil);
+}
+
+function getUrlPinGoogleMaps(lokasi) {
+  if (lokasi?.lat && lokasi?.lng) {
+    return `https://www.google.com/maps/search/?api=1&query=${lokasi.lat},${lokasi.lng}`;
+  }
+  if (lokasi?.mapsUrl && lokasi.mapsUrl.includes('query=')) {
+    return lokasi.mapsUrl;
+  }
+  const kataKunci = [lokasi?.nama, lokasi?.alamat, lokasi?.kota].filter(Boolean).join(', ');
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(kataKunci)}`;
+}
 
 export default function DetailProduk() {
   const { id } = useParams();
@@ -13,24 +53,208 @@ export default function DetailProduk() {
   // State tab Deskripsi / Spesifikasi
   const [activeTab, setActiveTab] = useState('deskripsi');
 
-  // State form pemesanan
+  // Batas tanggal pengambilan otomatis terupdate saat hari/bulan berganti
+  const [batasTanggal, setBatasTanggal] = useState(() => getBatasTanggalBulanIni(new Date()));
+
+  // State form pemesanan (wajib isi dari kiri ke kanan)
   const [tanggalMulai, setTanggalMulai] = useState('');
   const [tanggalSelesai, setTanggalSelesai] = useState('');
-  const [jamMulai, setJamMulai] = useState('09:00');
-  const [jamSelesai, setJamSelesai] = useState('10:00');
-  const [jumlahHari, setJumlahHari] = useState(1);
+  const [jamMulai, setJamMulai] = useState('');
+  const [jamSelesai, setJamSelesai] = useState('');
+  const [jumlahHari, setJumlahHari] = useState('1');
   const [lokasi, setLokasi] = useState(lokasiPertemuan[0]);
+  const [pesanError, setPesanError] = useState('');
 
-  const handleKurangHari = () => {
-    setJumlahHari((prev) => (prev > 1 ? prev - 1 : 1));
+  const durasiValid = Math.min(30, Math.max(1, parseInt(jumlahHari, 10) || 1));
+
+  // Pantau pergantian hari & bulan secara otomatis
+  useEffect(() => {
+    const cekPembaruanTanggal = () => {
+      const batasTerbaru = getBatasTanggalBulanIni(new Date());
+      setBatasTanggal((prev) =>
+        prev.min !== batasTerbaru.min || prev.max !== batasTerbaru.max ? batasTerbaru : prev
+      );
+    };
+
+    const interval = setInterval(cekPembaruanTanggal, 30000);
+    window.addEventListener('focus', cekPembaruanTanggal);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('focus', cekPembaruanTanggal);
+    };
+  }, []);
+
+  // Reset tanggal pilihan jika melewati batas saat hari/bulan berganti
+  useEffect(() => {
+    if (tanggalMulai && (tanggalMulai < batasTanggal.min || tanggalMulai > batasTanggal.max)) {
+      setTanggalMulai('');
+      setTanggalSelesai('');
+    }
+  }, [batasTanggal, tanggalMulai]);
+
+  // Handler Tanggal Pengambilan Kiri
+  const handleTanggalMulaiChange = (e) => {
+    let nilai = e.target.value;
+    setPesanError('');
+
+    if (!nilai) {
+      setTanggalMulai('');
+      setTanggalSelesai('');
+      return;
+    }
+
+    if (nilai < batasTanggal.min) nilai = batasTanggal.min;
+    if (nilai > batasTanggal.max) nilai = batasTanggal.max;
+
+    setTanggalMulai(nilai);
+    setTanggalSelesai(tambahHariKeTanggal(nilai, durasiValid));
   };
 
-  const handleTambahHari = () => {
-    setJumlahHari((prev) => prev + 1);
+  // Handler Tanggal Pengembalian Kanan (hanya aktif setelah kiri terisi)
+  const handleTanggalSelesaiChange = (e) => {
+    if (!tanggalMulai) return;
+    let nilai = e.target.value;
+    setPesanError('');
+
+    if (!nilai) {
+      setTanggalSelesai('');
+      return;
+    }
+
+    const batasMaxSelesai = tambahHariKeTanggal(tanggalMulai, 30);
+    if (nilai < tanggalMulai) nilai = tanggalMulai;
+    if (nilai > batasMaxSelesai) nilai = batasMaxSelesai;
+
+    setTanggalSelesai(nilai);
+
+    const [y1, m1, d1] = tanggalMulai.split('-').map(Number);
+    const [y2, m2, d2] = nilai.split('-').map(Number);
+    const selisihHari = Math.round(
+      (new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 86400000
+    );
+    const hariTerhitung = Math.min(30, Math.max(1, selisihHari || 1));
+    setJumlahHari(String(hariTerhitung));
+  };
+
+  // Handler Jam Pertemuan Kiri
+  const handleJamMulaiChange = (e) => {
+    const nilai = e.target.value;
+    setPesanError('');
+
+    if (!nilai) {
+      setJamMulai('');
+      setJamSelesai('');
+      return;
+    }
+
+    setJamMulai(nilai);
+    if (jamSelesai && tanggalMulai && tanggalSelesai === tanggalMulai && jamSelesai < nilai) {
+      setJamSelesai(nilai);
+    }
+  };
+
+  // Handler Jam Pertemuan Kanan (hanya aktif setelah kiri terisi)
+  const handleJamSelesaiChange = (e) => {
+    if (!jamMulai) return;
+    let nilai = e.target.value;
+    setPesanError('');
+
+    if (nilai && tanggalMulai && tanggalSelesai === tanggalMulai && nilai < jamMulai) {
+      nilai = jamMulai;
+    }
+    setJamSelesai(nilai);
+  };
+
+  // Kontrol Tekan & Tahan (Press & Hold) untuk tombol − dan +
+  const holdTimeoutRef = useRef(null);
+  const holdIntervalRef = useRef(null);
+
+  const ubahJumlahHari = (delta) => {
+    setJumlahHari((prev) => {
+      const saatIni = Math.min(30, Math.max(1, parseInt(prev, 10) || 1));
+      const hasilBaru = Math.min(30, Math.max(1, saatIni + delta));
+      if (tanggalMulai) {
+        setTanggalSelesai(tambahHariKeTanggal(tanggalMulai, hasilBaru));
+      }
+      return String(hasilBaru);
+    });
+  };
+
+  const stopHold = () => {
+    if (holdTimeoutRef.current) {
+      clearTimeout(holdTimeoutRef.current);
+      holdTimeoutRef.current = null;
+    }
+    if (holdIntervalRef.current) {
+      clearInterval(holdIntervalRef.current);
+      holdIntervalRef.current = null;
+    }
+  };
+
+  const startHold = (delta) => {
+    stopHold();
+    ubahJumlahHari(delta);
+    holdTimeoutRef.current = setTimeout(() => {
+      holdIntervalRef.current = setInterval(() => {
+        ubahJumlahHari(delta);
+      }, 95);
+    }, 350);
+  };
+
+  useEffect(() => {
+    window.addEventListener('pointerup', stopHold);
+    window.addEventListener('pointercancel', stopHold);
+    return () => {
+      stopHold();
+      window.removeEventListener('pointerup', stopHold);
+      window.removeEventListener('pointercancel', stopHold);
+    };
+  }, [tanggalMulai]);
+
+  // Handler Ketik Manual Jumlah Hari (Hanya Angka & Auto-Lock Maksimal 30)
+  const handleInputHariChange = (e) => {
+    const hanyaAngka = e.target.value.replace(/[^0-9]/g, '');
+
+    if (hanyaAngka === '') {
+      setJumlahHari('');
+      return;
+    }
+
+    const angka = parseInt(hanyaAngka, 10);
+    if (angka > 30) {
+      setJumlahHari('30');
+      if (tanggalMulai) setTanggalSelesai(tambahHariKeTanggal(tanggalMulai, 30));
+    } else if (angka === 0) {
+      setJumlahHari('1');
+      if (tanggalMulai) setTanggalSelesai(tambahHariKeTanggal(tanggalMulai, 1));
+    } else {
+      setJumlahHari(String(angka));
+      if (tanggalMulai) setTanggalSelesai(tambahHariKeTanggal(tanggalMulai, angka));
+    }
+  };
+
+  const handleInputHariBlur = () => {
+    const nilaiFinal = durasiValid;
+    setJumlahHari(String(nilaiFinal));
+    if (tanggalMulai) {
+      setTanggalSelesai(tambahHariKeTanggal(tanggalMulai, nilaiFinal));
+    }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setPesanError('');
+
+    if (!tanggalMulai || !tanggalSelesai) {
+      setPesanError('Silakan isi Tanggal Pengambilan dari kolom sebelah kiri terlebih dahulu.');
+      return;
+    }
+
+    if (!jamMulai || !jamSelesai) {
+      setPesanError('Silakan isi Jam Pertemuan dari kolom sebelah kiri terlebih dahulu.');
+      return;
+    }
+
     navigate('/pembayaran', {
       state: {
         motor,
@@ -38,9 +262,9 @@ export default function DetailProduk() {
         tanggalSelesai,
         jamMulai,
         jamSelesai,
-        jumlahHari,
+        jumlahHari: durasiValid,
         lokasi,
-        totalHarga: motor.harga * jumlahHari,
+        totalHarga: motor.harga * durasiValid,
       },
     });
   };
@@ -119,30 +343,41 @@ export default function DetailProduk() {
               <span className="fs-6 text-muted fw-normal">/ Hari</span>
             </h3>
 
+            {pesanError && (
+              <div className="alert alert-warning py-2 px-3 small rounded-3 mb-3" role="alert">
+                {pesanError}
+              </div>
+            )}
+
             <form onSubmit={handleSubmit}>
-              {/* Tanggal Pengambilan */}
+              {/* Tanggal Pengambilan (Wajib Kiri dulu, min Besok s/d Akhir Bulan Ini) */}
               <div className="mb-3">
                 <label className="form-label small fw-semibold">Tanggal Pengambilan</label>
                 <div className="d-flex gap-2 align-items-center">
                   <input
                     type="date"
                     className="form-control bg-light border-0 small"
+                    min={batasTanggal.min}
+                    max={batasTanggal.max}
                     value={tanggalMulai}
-                    onChange={(e) => setTanggalMulai(e.target.value)}
+                    onChange={handleTanggalMulaiChange}
                     required
                   />
                   <span className="text-muted">s/d</span>
                   <input
                     type="date"
                     className="form-control bg-light border-0 small"
+                    min={tanggalMulai || batasTanggal.min}
+                    max={tanggalMulai ? tambahHariKeTanggal(tanggalMulai, 30) : batasTanggal.max}
                     value={tanggalSelesai}
-                    onChange={(e) => setTanggalSelesai(e.target.value)}
+                    disabled={!tanggalMulai}
+                    onChange={handleTanggalSelesaiChange}
                     required
                   />
                 </div>
               </div>
 
-              {/* Jam Pertemuan */}
+              {/* Jam Pertemuan (Wajib Kiri dulu, baru Kanan terbuka) */}
               <div className="mb-3">
                 <label className="form-label small fw-semibold">Jam Pertemuan</label>
                 <div className="d-flex gap-2 align-items-center">
@@ -150,41 +385,53 @@ export default function DetailProduk() {
                     type="time"
                     className="form-control bg-light border-0 small"
                     value={jamMulai}
-                    onChange={(e) => setJamMulai(e.target.value)}
+                    onChange={handleJamMulaiChange}
                     required
                   />
                   <span className="text-muted">s/d</span>
                   <input
                     type="time"
                     className="form-control bg-light border-0 small"
+                    min={tanggalMulai && tanggalSelesai === tanggalMulai ? jamMulai : undefined}
                     value={jamSelesai}
-                    onChange={(e) => setJamSelesai(e.target.value)}
+                    disabled={!jamMulai}
+                    onChange={handleJamSelesaiChange}
                     required
                   />
                 </div>
               </div>
 
-              {/* Jumlah Hari Peminjaman */}
+              {/* Jumlah Hari Peminjaman (1 - 30, Press & Hold, Ketik Angka Saja, Auto-Lock 30) */}
               <div className="mb-3">
                 <label className="form-label small fw-semibold">Jumlah Hari Peminjaman</label>
                 <div className="input-group">
                   <button
                     className="btn btn-outline-secondary border-0 bg-light"
                     type="button"
-                    onClick={handleKurangHari}
+                    disabled={durasiValid <= 1}
+                    onPointerDown={(e) => {
+                      if (e.button === 0 || e.pointerType === 'touch') startHold(-1);
+                    }}
+                    onPointerLeave={stopHold}
                   >
                     −
                   </button>
                   <input
                     type="text"
+                    inputMode="numeric"
                     className="form-control text-center bg-light border-0 fw-bold"
                     value={jumlahHari}
-                    readOnly
+                    onChange={handleInputHariChange}
+                    onBlur={handleInputHariBlur}
                   />
                   <button
                     className="btn btn-outline-secondary border-0 bg-light"
                     type="button"
-                    onClick={handleTambahHari}
+                    disabled={durasiValid >= 30}
+                    onPointerDown={(e) => {
+                      if (e.button === 0 || e.pointerType === 'touch') startHold(1);
+                    }}
+                    onPointerLeave={stopHold}
                   >
                     +
                   </button>
@@ -196,7 +443,7 @@ export default function DetailProduk() {
                 <div className="d-flex justify-content-between align-items-center mb-2">
                   <label className="form-label small fw-semibold mb-0">Lokasi Pertemuan</label>
                   <a
-                    href={lokasi.mapsUrl}
+                    href={getUrlPinGoogleMaps(lokasi)}
                     target="_blank"
                     rel="noreferrer"
                     className="small text-decoration-none"
