@@ -1,41 +1,93 @@
 (() => {
   'use strict';
 
-  /* ===== DATA – ganti dengan data dari backend/API ===== */
+  /* ===== DATA – diambil dari data kanonik RyokouStore ===== */
   const PAGE_SIZE = 5;
-  const DATA = [
-    { id:'TRX-2025-0426-088', range:'24 Apr – 26 Apr 2025', log:'Log: 24/04 09:12 WIB', logBad:false,
-      name:'Budi Santoso', tier:'MEMBER', phone:'+62 812-8888-7777', verif:'KTP & SIM C Valid',
-      motor:'Honda Vario 125 Street', plate:'N 1234 XXX', color:'Hitam Doff',
-      days:'2 Hari Sewa', back:'26 Apr 16:45 WIB', backNote:'Tepat Waktu (BBM Penuh)', backBad:false,
-      total:80000, method:'QRIS BCA', ref:'INV-888192-BC', extra:'',
-      status:'done', note:'Serah terima oleh Staff M2', month:'2025-04' },
-    { id:'TRX-2025-0425-074', range:'23 Apr – 25 Apr 2025', log:'Log: 23/04 14:00 WIB', logBad:false,
-      name:'Citra Dewi Maharani', tier:'REGULER', phone:'+62 857-3339-9002', verif:'Paspor & Deposit Sah',
-      motor:'Yamaha NMAX 155 Connected', plate:'DK 5679 YZ', color:'Matte Green',
-      days:'2 Hari Sewa', back:'25 Apr 19:15 WIB', backNote:'Terlambat 3 Jam 15 Mnt', backBad:true,
-      total:310000, method:'Mandiri VA', ref:'', extra:'+Denda Rp 60.000 (Lunas)',
-      status:'fine', note:'Inspeksi denda tervalidasi', month:'2025-04' },
-    { id:'TRX-2025-0424-052', range:'21 Apr – 24 Apr 2025', log:'Log: 21/04 08:30 WIB', logBad:false,
-      name:'Rizky Pratama', tier:'MEMBER GOLD', phone:'+62 821-4455-6677', verif:'Terverifikasi Biometrik',
-      motor:'Honda Scoopy Prestige', plate:'W 4000 AB', color:'White Classic',
-      days:'3 Hari Sewa', back:'24 Apr 10:00 WIB', backNote:'Tepat Waktu (Hotel Drop-off)', backBad:false,
-      total:225000, method:'QRIS Gopay', ref:'INV-882621-GP', extra:'',
-      status:'done', note:'Drop-off oleh Rider Ryokou', month:'2025-04' },
-    { id:'TRX-2025-0423-039', range:'23 Apr – 24 Apr 2025', log:'Batal: 22/04 22:10 WIB', logBad:true,
-      name:'Agus Wicaksono', tier:'REGULER', phone:'+62 813-9090-1122', verif:'Batal via Aplikasi Pelanggan',
-      motor:'Yamaha Aerox 155 VVA', plate:'L 6711 QZ', color:'Racing Blue',
-      days:'1 Hari Booking', back:'Tidak Diambil (Cancelled)', backNote:'Alasan: Urusan Mendesak', backBad:true,
-      total:0, method:'Pengembalian Dana Penuh', ref:'REF-993106-DB', extra:'', refund:true,
-      status:'cancel', note:'Refund dana terproses', month:'2025-04' },
-    { id:'TRX-2025-0421-019', range:'18 Apr – 21 Apr 2025', log:'Log: 18/04 10:15 WIB', logBad:false,
-      name:'Maya Anggraini', tier:'REGULER', phone:'+62 878-1122-3344', verif:'Jaminan KTP Fisik',
-      motor:'Honda PCX 160 CBS', plate:'B 3512 SKT', color:'Brilliant Black',
-      days:'3 Hari Sewa', back:'21 Apr 11:30 WIB', backNote:'Inspeksi: Baret Spion Kanan', backBad:true,
-      total:425000, method:'Tunai di Counter', ref:'', extra:'+Denda Penggantian Rp 50.000',
-      status:'fine', note:'Restorasi denda terbit #KWT-019', month:'2025-04' },
+  const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const pad = value => String(value).padStart(2, '0');
+  const fmtShort = value => {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return value || '—';
+    return `${pad(date.getDate())} ${MONTHS_SHORT[date.getMonth()]} ${date.getFullYear()}`;
+  };
+  const fmtClock = value => {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return '—';
+    return `${pad(date.getHours())}:${pad(date.getMinutes())} WIB`;
+  };
+
+  const fallbackTransactions = [
+    { id: 'TRX-001', name: 'Hash Aurelia', phone: '081123456789', motor: 'Honda Vario 125 Street 2024', plate: 'N 4421 MN', start: '2026-10-18T09:00', end: '2026-10-19T09:00', days: 1, price: 83000, status: 'Terkonfirmasi', payment: 'Lunas', method: 'QRIS' },
+    { id: 'TRX-002', name: 'Reyna Putri', phone: '081233445566', motor: 'Honda Beat Deluxe 2023/2024', plate: 'N 2234 AB', start: '2026-10-19T09:00', end: '2026-10-21T09:00', days: 2, price: 130000, status: 'Terkonfirmasi', payment: 'Lunas', method: 'QRIS' }
   ];
+
+  function buildData() {
+    const store = window.RyokouStore;
+    const list = store ? store.getTransactions() : [];
+    const source = list.length ? list : fallbackTransactions;
+    return source.map(item => {
+      const start = new Date(item.start);
+      const end = new Date(item.end);
+      const month = Number.isNaN(start.getTime()) ? '' : `${start.getFullYear()}-${pad(start.getMonth() + 1)}`;
+      const done = item.status === 'Selesai';
+      const paid = item.payment === 'Lunas';
+      const fines = Number(item.fines?.late || 0) + Number(item.fines?.region || 0) + Number(item.fines?.damage || 0);
+      return {
+        id: item.id,
+        range: `${fmtShort(item.start)} – ${fmtShort(item.end)}`,
+        log: `Log: ${pad(start.getDate())}/${pad(start.getMonth() + 1)} ${fmtClock(item.start)}`,
+        logBad: false,
+        name: item.name,
+        tier: 'MEMBER',
+        phone: item.phone,
+        verif: 'KTP & SIM C Valid',
+        motor: item.motor,
+        plate: item.plate,
+        color: 'Unit RYOKOU',
+        days: `${item.days || 1} Hari Sewa`,
+        back: done ? `${fmtShort(item.end)} ${fmtClock(item.end)}` : `Jadwal ${fmtShort(item.end)}`,
+        backNote: done ? 'Tepat Waktu (Selesai)' : (paid ? 'Sedang Berjalan' : 'Menunggu Pembayaran'),
+        backBad: !paid,
+        total: Number(item.price || 0),
+        method: item.method || 'QRIS',
+        ref: `INV-${String(item.id).replace('TRX-', '')}`,
+        extra: fines ? `+Denda Rp ${fines.toLocaleString('id-ID')}` : '',
+        status: fines ? 'fine' : 'done',
+        note: paid ? 'Terverifikasi sistem' : 'Menunggu pembayaran',
+        month
+      };
+    });
+  }
+
+  const DATA = buildData();
   const STATUS = { done:'Selesai / Lunas', fine:'Selesai + Denda Lunas', cancel:'Dibatalkan' };
+
+  function renderKpis() {
+    const total = DATA.length;
+    const revenue = DATA.reduce((sum, item) => sum + item.total, 0);
+    const onTime = DATA.filter(item => !item.backBad).length;
+    const issues = DATA.filter(item => item.backBad).length;
+    const store = window.RyokouStore;
+    const transactions = store ? store.getTransactions() : [];
+    const fines = transactions.reduce((sum, item) => sum
+      + Number(item.fines?.late || 0) + Number(item.fines?.region || 0) + Number(item.fines?.damage || 0), 0);
+
+    const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+    set('kpiTotal', String(total));
+    set('kpiRevenue', revenue.toLocaleString('id-ID'));
+    set('kpiOnTime', String(onTime));
+    set('kpiIssues', String(issues));
+    set('kpiFines', `+Rp ${fines.toLocaleString('id-ID')} denda`);
+
+    const accuracy = total ? (onTime / total) * 100 : 0;
+    set('kpiAccuracy', `${accuracy.toFixed(accuracy === 100 ? 0 : 1)}%`);
+
+    const paid = transactions.filter(item => item.payment === 'Lunas').length;
+    set('kpiDigital', `${paid} / ${transactions.length || total}`);
+
+    const now = new Date();
+    set('kpiSync', `${now.getDate()} ${['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][now.getMonth()]} ${now.getFullYear()}`);
+  }
 
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
@@ -96,7 +148,7 @@
 
   Object.values(f).forEach((el) => el.addEventListener(el === f.q ? 'input' : 'change', () => { page = 1; render(); }));
   $('#fReset').addEventListener('click', () => {
-    f.q.value = ''; f.plat.value = ''; f.status.value = ''; f.metode.value = ''; f.bulan.value = '2025-04';
+    f.q.value = ''; f.plat.value = ''; f.status.value = ''; f.metode.value = ''; f.bulan.value = '2026-10';
     page = 1; render();
   });
   pager.addEventListener('click', (e) => {
@@ -136,5 +188,6 @@
   });
   $('#printBtn').addEventListener('click', () => window.print());
 
+  renderKpis();
   render();
 })();

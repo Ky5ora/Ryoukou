@@ -1,19 +1,50 @@
-// ==================== DATA TRANSAKSI (13 DATA SESUAI DESAIN) ====================
-const transactionsData = [
-  { no: 1,  user: "Hash Aurelia",    motor: "Honda Vario 125", date: "18 Oktober 2026", status: "Aktif",   total: "Rp 83.000" },
-  { no: 2,  user: "Reyna Putri",     motor: "Honda Vario 125", date: "19 Oktober 2026", status: "Aktif",   total: "Rp 130.000" },
-  { no: 3,  user: "Jett Oktavia",    motor: "Honda Vario 125", date: "20 Oktober 2026", status: "Aktif",   total: "Rp 150.000" },
-  { no: 4,  user: "Phoenix Saputra", motor: "Honda Vario 125", date: "21 Oktober 2026", status: "Selesai", total: "Rp 180.000" },
-  { no: 5,  user: "Sova Mahendra",   motor: "Honda Vario 125", date: "22 Oktober 2026", status: "Selesai", total: "Rp 200.000" },
-  { no: 6,  user: "Omen Blackwood",  motor: "Honda Vario 125", date: "18 Oktober 2026", status: "Aktif",   total: "Rp 83.000" },
-  { no: 7,  user: "Raze Oktaviani",  motor: "Honda Vario 125", date: "19 Oktober 2026", status: "Aktif",   total: "Rp 130.000" },
-  { no: 8,  user: "Chamber Alfarizi", motor: "Honda Vario 125", date: "20 Oktober 2026", status: "Aktif",  total: "Rp 150.000" },
-  { no: 9,  user: "Yoru Maulana",    motor: "Honda Vario 125", date: "21 Oktober 2026", status: "Selesai", total: "Rp 180.000" },
-  { no: 10, user: "Sage Anggrain",   motor: "Honda Vario 125", date: "22 Oktober 2026", status: "Selesai", total: "Rp 200.000" },
-  { no: 11, user: "Skye Maharani",   motor: "Honda Vario 125", date: "18 Oktober 2026", status: "Aktif",   total: "Rp 83.000" },
-  { no: 12, user: "Neon Safira",     motor: "Honda Vario 125", date: "19 Oktober 2026", status: "Aktif",   total: "Rp 130.000" },
-  { no: 13, user: "Astra Valencia",  motor: "Honda Vario 125", date: "20 Oktober 2026", status: "Aktif",   total: "Rp 150.000" },
+// ==================== DATA TRANSAKSI (DARI RYOKOU STORE) ====================
+const MONTH_NAMES = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+function formatTanggal(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value || "—";
+  return `${date.getDate()} ${MONTH_NAMES[date.getMonth()]} ${date.getFullYear()}`;
+}
+
+const fallbackTransactions = [
+  ["Hash Aurelia", "Honda Vario 125 Street 2024", "2026-10-18T09:00", "Terkonfirmasi", 83000],
+  ["Reyna Putri", "Honda Beat Deluxe 2023/2024", "2026-10-19T09:00", "Terkonfirmasi", 130000],
+  ["Jett Oktavia", "Honda Beat Deluxe 2026", "2026-10-20T09:00", "Terkonfirmasi", 150000],
+  ["Phoenix Saputra", "Honda Beat Street 2024", "2026-10-21T09:00", "Selesai", 180000],
+  ["Sova Mahendra", "Honda Beat Street 2025", "2026-10-22T09:00", "Selesai", 200000],
+  ["Omen Blackwood", "Honda Scoopy Prestige 2023", "2026-10-23T09:00", "Terkonfirmasi", 83000],
+  ["Raze Oktaviani", "Honda Vario CBS 2023", "2026-10-24T09:00", "Terkonfirmasi", 130000],
+  ["Chamber Alfarizi", "Honda Vario ABS 2022", "2026-10-25T09:00", "Terkonfirmasi", 150000],
+  ["Yoru Maulana", "Honda Trial by CRF 2024", "2026-10-26T09:00", "Selesai", 180000],
+  ["Sage Anggraini", "Honda Beat Deluxe 2021/2022", "2026-10-27T09:00", "Selesai", 200000],
+  ["Skye Maharani", "Honda Vario 125 Street 2024", "2026-10-28T09:00", "Terkonfirmasi", 83000],
+  ["Neon Safira", "Honda Vario 125 Street 2024", "2026-10-19T09:00", "Terkonfirmasi", 130000],
+  ["Astra Valencia", "Honda Vario 125 Street 2024", "2026-10-20T09:00", "Terkonfirmasi", 150000],
 ];
+
+function buildTransactions() {
+  const store = window.RyokouStore;
+  const rows = store ? store.getTransactions() : [];
+  const source = rows.length ? rows.map(item => ({
+    name: item.name,
+    motor: item.motor,
+    start: item.start,
+    status: item.status,
+    price: item.price
+  })) : fallbackTransactions.map(([name, motor, start, status, price]) => ({ name, motor, start, status, price }));
+
+  return source.map((item, index) => ({
+    no: index + 1,
+    user: item.name,
+    motor: item.motor,
+    date: formatTanggal(item.start),
+    status: item.status === "Selesai" ? "Selesai" : "Aktif",
+    total: "Rp " + Number(item.price || 0).toLocaleString("id-ID")
+  }));
+}
+
+const transactionsData = buildTransactions();
 
 // ==================== PAGINASI & PENCARIAN TABEL TRANSAKSI ====================
 let currentPage = 1;
@@ -170,34 +201,80 @@ const toggleSidebarBtn = document.getElementById("toggleSidebarBtn");
 const closeMobileSidebarBtn = document.getElementById("closeMobileSidebarBtn");
 const toggleIconOpen = document.getElementById("toggleIconOpen");
 const toggleIconClosed = document.getElementById("toggleIconClosed");
+const desktopSidebarQuery = window.matchMedia("(min-width: 1024px)");
 
 let isDesktopCollapsed = false;
 
 function isDesktop() {
-  return window.innerWidth >= 1024;
+  return desktopSidebarQuery.matches;
+}
+
+function isMobileSidebarOpen() {
+  return Boolean(sidebar && !sidebar.classList.contains("-translate-x-full"));
 }
 
 function updateToggleIcons() {
   if (!toggleIconOpen || !toggleIconClosed) return;
-  if (isDesktop()) {
-    toggleIconOpen.classList.toggle("hidden", isDesktopCollapsed);
-    toggleIconClosed.classList.toggle("hidden", !isDesktopCollapsed);
-  } else {
-    const isMobileOpen = sidebar && !sidebar.classList.contains("-translate-x-full");
-    toggleIconOpen.classList.toggle("hidden", !isMobileOpen);
-    toggleIconClosed.classList.toggle("hidden", isMobileOpen);
+  const open = isDesktop() ? !isDesktopCollapsed : isMobileSidebarOpen();
+  toggleIconOpen.classList.toggle("hidden", !open);
+  toggleIconClosed.classList.toggle("hidden", open);
+  if (toggleSidebarBtn) {
+    toggleSidebarBtn.setAttribute("aria-expanded", String(open));
+    toggleSidebarBtn.setAttribute("aria-label", open ? "Tutup menu sidebar" : "Buka menu sidebar");
   }
 }
 
+function setBackdropVisible(visible) {
+  if (!mobileBackdrop) return;
+  mobileBackdrop.classList.toggle("hidden", !visible);
+  mobileBackdrop.setAttribute("aria-hidden", String(!visible));
+}
+
+function lockPageScroll(locked) {
+  document.body.classList.toggle("ryokou-sidebar-locked", locked);
+}
+
 function openMobileSidebar() {
-  if (sidebar) sidebar.classList.remove("-translate-x-full");
-  if (mobileBackdrop) mobileBackdrop.classList.remove("hidden");
+  if (!sidebar) return;
+  sidebar.classList.remove("-translate-x-full", "sidebar-collapsed");
+  sidebar.classList.add("sidebar-expanded");
+  sidebar.inert = false;
+  sidebar.removeAttribute("aria-hidden");
+  setBackdropVisible(true);
+  lockPageScroll(true);
   updateToggleIcons();
 }
 
 function closeMobileSidebar() {
-  if (sidebar) sidebar.classList.add("-translate-x-full");
-  if (mobileBackdrop) mobileBackdrop.classList.add("hidden");
+  if (!sidebar) return;
+  sidebar.classList.add("-translate-x-full");
+  setBackdropVisible(false);
+  lockPageScroll(false);
+  if (!isDesktop()) {
+    sidebar.inert = true;
+    sidebar.setAttribute("aria-hidden", "true");
+  }
+  updateToggleIcons();
+}
+
+function syncSidebarForViewport() {
+  if (!sidebar) return;
+  if (isDesktop()) {
+    sidebar.inert = false;
+    sidebar.removeAttribute("aria-hidden");
+    sidebar.classList.remove("-translate-x-full");
+    sidebar.classList.toggle("sidebar-collapsed", isDesktopCollapsed);
+    sidebar.classList.toggle("sidebar-expanded", !isDesktopCollapsed);
+    setBackdropVisible(false);
+    lockPageScroll(false);
+  } else {
+    sidebar.classList.remove("sidebar-collapsed");
+    sidebar.classList.add("sidebar-expanded", "-translate-x-full");
+    sidebar.inert = true;
+    sidebar.setAttribute("aria-hidden", "true");
+    setBackdropVisible(false);
+    lockPageScroll(false);
+  }
   updateToggleIcons();
 }
 
@@ -210,13 +287,10 @@ if (toggleSidebarBtn) {
         sidebar.classList.toggle("sidebar-expanded", !isDesktopCollapsed);
       }
       updateToggleIcons();
+    } else if (isMobileSidebarOpen()) {
+      closeMobileSidebar();
     } else {
-      const isClosed = sidebar && sidebar.classList.contains("-translate-x-full");
-      if (isClosed) {
-        openMobileSidebar();
-      } else {
-        closeMobileSidebar();
-      }
+      openMobileSidebar();
     }
   });
 }
@@ -224,22 +298,26 @@ if (toggleSidebarBtn) {
 if (closeMobileSidebarBtn) closeMobileSidebarBtn.addEventListener("click", closeMobileSidebar);
 if (mobileBackdrop) mobileBackdrop.addEventListener("click", closeMobileSidebar);
 
-window.addEventListener("resize", () => {
-  if (isDesktop()) {
-    if (mobileBackdrop) mobileBackdrop.classList.add("hidden");
-    if (sidebar) {
-      sidebar.classList.remove("-translate-x-full");
-      sidebar.classList.toggle("sidebar-collapsed", isDesktopCollapsed);
-      sidebar.classList.toggle("sidebar-expanded", !isDesktopCollapsed);
-    }
-  } else {
-    if (sidebar) {
-      sidebar.classList.remove("sidebar-collapsed");
-      sidebar.classList.add("sidebar-expanded", "-translate-x-full");
-    }
-  }
-  updateToggleIcons();
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !isDesktop() && isMobileSidebarOpen()) closeMobileSidebar();
 });
+
+if (sidebar) {
+  sidebar.querySelectorAll("a[href]").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (!isDesktop()) closeMobileSidebar();
+    });
+  });
+}
+
+const onSidebarViewportChange = () => syncSidebarForViewport();
+if (typeof desktopSidebarQuery.addEventListener === "function") {
+  desktopSidebarQuery.addEventListener("change", onSidebarViewportChange);
+} else if (typeof desktopSidebarQuery.addListener === "function") {
+  desktopSidebarQuery.addListener(onSidebarViewportChange);
+}
+
+syncSidebarForViewport();
 
 // ==================== NAVIGASI MENU SIDEBAR ====================
 const viewDashboard = document.getElementById("view-dashboard");
@@ -281,9 +359,9 @@ navItems.forEach(btn => {
   btn.addEventListener("click", () => {
     const target = btn.dataset.nav;
     
-    // Jika ingin tetap menggunakan sistem multi-file (pindah halaman HTML terpisah):
+    // Menu memakai sistem multi-file: setiap tautan membuka halaman HTML sebenarnya.
     if (target === "penyewaan") {
-      window.location.href = "info_penyewaan.html"; // Sesuaikan path file HTML-nya
+      window.location.href = "1.info_penyewaan.html";
       return;
     }
     
@@ -292,9 +370,38 @@ navItems.forEach(btn => {
   });
 });
 
+// ==================== PROFIL DARI SESI LOGIN ====================
+function readSession() {
+  try {
+    const raw = localStorage.getItem("ryokouSession");
+    return raw ? JSON.parse(raw) : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+function applySessionProfile() {
+  const session = readSession();
+  if (!session) return;
+  const name = session.name || "Pegawai RYOKOU";
+  const email = session.email || "pegawai001@gmail.com";
+  const roleLabel = session.role === "pegawai" ? "Staff" : "Admin/Owner";
+  const initials = name.trim().split(/\s+/).slice(0, 2).map(part => part.charAt(0).toUpperCase()).join("") || "P1";
+
+  document.querySelectorAll("#profileTrigger .w-10, #profilePopover .w-11").forEach(el => { el.textContent = initials; });
+  document.querySelectorAll("#profileTrigger .text-\\[13px\\]").forEach(el => { el.textContent = name; });
+  document.querySelectorAll("#profileTrigger .text-\\[11px\\]").forEach(el => { el.textContent = roleLabel; });
+  document.querySelectorAll("#profilePopover .text-\\[14px\\]").forEach(el => { el.textContent = name; });
+  document.querySelectorAll("#profilePopover .text-\\[11\\.5px\\]").forEach(el => { el.textContent = email; });
+  document.querySelectorAll("#profilePopover .text-\\[10\\.5px\\]").forEach(el => { el.textContent = roleLabel; });
+}
+
 // ==================== AKSI KELUAR SISTEM ====================
-function handleLogout() {
-  alert("Anda telah keluar dari sistem RYOKOU Oto Rent (Pegawai_001).");
+function handleLogout(event) {
+  if (event) event.preventDefault();
+  if (window.RyokouStore) window.RyokouStore.clearSession();
+  else localStorage.removeItem("ryokouSession");
+  window.location.href = "../../Admin/html/1.login.html";
 }
 const sidebarLogoutBtn = document.getElementById("sidebarLogoutBtn");
 const popoverLogoutBtn = document.getElementById("popoverLogoutBtn");
@@ -302,5 +409,6 @@ if (sidebarLogoutBtn) sidebarLogoutBtn.addEventListener("click", handleLogout);
 if (popoverLogoutBtn) popoverLogoutBtn.addEventListener("click", handleLogout);
 
 // ==================== INISIALISASI AWAL ====================
+applySessionProfile();
 renderTable();
 updateToggleIcons();

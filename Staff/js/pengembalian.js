@@ -1,18 +1,90 @@
 (() => {
   'use strict';
 
-  /* ===== Konfigurasi tarif – sesuaikan dengan aturan rental ===== */
-  const TARIF_TELAT_PER_JAM = 20000; // sesuai desain: Rp 20.000 / jam
-  const DENDA_PER_SISI_RUSAK = 50000; // TODO: nilai contoh, bukan dari desain
+  /* ===== Konfigurasi tarif – mengikuti data pengembalian kanonik ===== */
+  const DENDA_PER_SISI_RUSAK = 50000;
 
   const $  = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const rp = (n) => 'Rp ' + n.toLocaleString('id-ID');
+  const rp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+
+  const store = window.RyokouStore;
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const pad = value => String(value).padStart(2, '0');
+  const fmtDate = value => {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return value || '—';
+    return `${pad(date.getDate())} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+  };
+  const fmtTime = value => {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return '—';
+    return `${pad(date.getHours())}:${pad(date.getMinutes())} WIB`;
+  };
+  const fmtPhone = value => String(value || '—').replace(/^(\d{4})(\d{4})(\d+)$/, '$1-$2-$3');
+
+  const fallbackReturn = {
+    id: 'TRX-001', customer: 'Hash Aurelia', phone: '081123456789',
+    motor: 'Honda Vario 125 Street 2024', plate: 'N 4421 MN', branch: 'Batu · Sarimun',
+    start: '2026-11-23T16:00', deadline: '2026-11-25T16:00', returnAt: '2026-11-25T18:30',
+    status: 'Menunggu Pemeriksaan', lateRate: 10000
+  };
+
+  function loadReturn() {
+    const list = store ? store.getReturns() : [];
+    const requested = new URLSearchParams(window.location.search).get('id');
+    if (requested) {
+      const found = list.find(item => item.id === requested);
+      if (found) return found;
+    }
+    return list[0] || fallbackReturn;
+  }
+
+  const activeReturn = loadReturn();
+  const TARIF_TELAT_PER_JAM = Number(activeReturn.lateRate || 20000);
 
   const lateInput  = $('#lateHours');
   const sides      = $$('.rt-side');
   const fineBox    = $('.rt-fine');
   const toast      = $('#toast');
+
+  /* ---------- Isi data pengembalian dari store ---------- */
+  function fillReturnData() {
+    const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+    const days = Math.max(1, Math.round((new Date(activeReturn.deadline) - new Date(activeReturn.start)) / 86400000));
+    const returnedOnTime = activeReturn.returnAt && new Date(activeReturn.returnAt) <= new Date(activeReturn.deadline);
+
+    set('rtTransactionId', activeReturn.id);
+    set('rtPlate', activeReturn.plate);
+    set('rtMotor', activeReturn.motor);
+    set('rtCustomer', activeReturn.customer);
+    set('rtPhone', fmtPhone(activeReturn.phone));
+    set('rtDuration', `${fmtDate(activeReturn.start)} - ${fmtDate(activeReturn.deadline)} (${days} Hari)`);
+    set('rtTiming', activeReturn.returnAt
+      ? `${returnedOnTime ? 'Tepat Waktu' : 'Terlambat'} (${fmtTime(activeReturn.returnAt)})`
+      : `Jadwal ${fmtTime(activeReturn.deadline)}`);
+    set('rtLateRate', `${rp(TARIF_TELAT_PER_JAM)} / jam`);
+
+    const callLink = document.getElementById('rtCallLink');
+    if (callLink) {
+      const tel = String(activeReturn.phone || '').replace(/[^\d]/g, '').replace(/^0/, '62');
+      callLink.setAttribute('href', `tel:+${tel}`);
+    }
+    const intlPhone = fmtPhone(activeReturn.phone).replace(/^0/, '');
+    set('rtCallText', `Hubungi Penyewa Asli (${activeReturn.customer}: +62 ${intlPhone})`);
+
+    const note = document.getElementById('adminNote');
+    if (note && !note.dataset.touched) {
+      note.value = `Surat kuasa bermaterai telah diverifikasi. Penyewa asli ${activeReturn.customer} telah dikonfirmasi via panggilan video. Identitas pihak perwakilan cocok dengan KTP.`;
+    }
+
+    if (lateInput && activeReturn.returnAt) {
+      const lateMs = new Date(activeReturn.returnAt) - new Date(activeReturn.deadline);
+      lateInput.value = String(Math.max(0, Math.round(lateMs / 3600000)));
+    }
+  }
+
+  fillReturnData();
 
   /* ---------- Kalkulator denda ---------- */
   function recalc() {
@@ -83,9 +155,43 @@
       return;
     }
     clearErr();
-    // TODO: kirim { keputusan, catatan: note.value, denda } ke backend di sini
-    showToast(isReject() ? 'Delegasi ditolak. Jaminan ditahan.' : 'Pengembalian divalidasi. Rental ditutup.');
+
+    const rejected = isReject();
+    const hours = Math.min(99, Math.max(0, parseInt(lateInput.value, 10) || 0));
+    const badSides = sides.filter((s) => s.classList.contains('is-bad')).length;
+    const fine = hours * TARIF_TELAT_PER_JAM + badSides * DENDA_PER_SISI_RUSAK;
+
+    if (store) {
+      const transactions = store.getTransactions();
+      const trx = transactions.find(item => item.id === activeReturn.id);
+      if (trx) {
+        trx.status = rejected ? 'Terkonfirmasi' : 'Selesai';
+        trx.fines = { late: hours * TARIF_TELAT_PER_JAM, region: 0, damage: badSides * DENDA_PER_SISI_RUSAK };
+        store.saveTransactions(transactions);
+      }
+
+      const rentals = store.getRentals();
+      const rental = rentals.find(item => item.id === activeReturn.id);
+      if (rental) {
+        rental.status = rejected ? 'Dalam Penyewaan' : 'Selesai';
+        rental.fine = fine;
+        store.saveRentals(rentals);
+      }
+
+      const returns = store.getReturns();
+      const ret = returns.find(item => item.id === activeReturn.id);
+      if (ret) {
+        ret.status = rejected ? 'Menunggu Pemeriksaan' : 'Selesai';
+        ret.fine = fine;
+        ret.notes = note.value.trim();
+        store.saveReturns(returns);
+      }
+    }
+
+    showToast(rejected ? 'Delegasi ditolak. Jaminan ditahan.' : 'Pengembalian divalidasi. Rental ditutup.');
   });
+
+  note.addEventListener('input', () => { note.dataset.touched = '1'; });
 
   /* ---------- Modal pratinjau ---------- */
   const modal = $('#docModal');

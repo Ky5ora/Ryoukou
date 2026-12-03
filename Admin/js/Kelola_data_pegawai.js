@@ -17,7 +17,7 @@
     {
       id: 'PGW-001',
       nama: 'Nisraz Rizki Ramadhan',
-      email: 'nisraz.rizki@gmail.com',
+      email: 'Pegawai001@gmail.com',
       telepon: '081234567890',
       jabatan: 'Pegawai',
       status: 'Aktif',
@@ -72,12 +72,20 @@
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length) {
-          return parsed.filter((item) => item && typeof item === 'object').map((item) => ({
+          const list = parsed.filter((item) => item && typeof item === 'object').map((item) => ({
             ...item,
             jabatan: item.jabatan || item.Peran || 'Pegawai',
             status: item.status || 'Aktif',
             akses: Array.isArray(item.akses) ? item.akses : [...DEFAULT_ACCESS],
           }));
+          const loginEmail = 'pegawai001@gmail.com';
+          if (!list.some((item) => String(item.email || '').toLowerCase() === loginEmail)) {
+            const primary = list.find((item) => item.id === 'PGW-001');
+            if (primary) primary.email = 'Pegawai001@gmail.com';
+            else list.unshift(seedData[0]);
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+          return list;
         }
       }
     } catch (error) {

@@ -101,7 +101,7 @@
               <p>Validasi status pembayaran dari pelanggan.</p>
             </div>
           </div>
-          <a class="btn btn--outline" href="#"><svg viewBox="0 0 24 24" class="stroke"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Kembali ke Transaksi</a>
+          <a class="btn btn--outline" href="4.riwayat_penyewaan.html"><svg viewBox="0 0 24 24" class="stroke"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Kembali ke Transaksi</a>
         </div>
 
         <div class="pay-grid">
@@ -109,39 +109,39 @@
           <section class="card detail">
             <div class="detail__head">
               <h2>Detail Transaksi</h2>
-              <span class="tag">TRX-001</span>
-              <span class="badge badge--warn"><svg viewBox="0 0 24 24" class="stroke"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Menunggu Pembayaran</span>
+              <span class="tag" id="payTrxId">TRX-001</span>
+              <span class="badge badge--warn" id="payBadge"><svg viewBox="0 0 24 24" class="stroke"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Menunggu Pembayaran</span>
             </div>
 
             <div class="customer">
               <span class="customer__avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7z"/></svg></span>
               <div>
-                <strong>Hash Aurelia</strong>
-                <p><svg viewBox="0 0 24 24" class="stroke"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>0812 8888 7777</p>
-                <p><svg viewBox="0 0 24 24" class="stroke"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Jl. Melati No. 12, Kota Malang</p>
+                <strong id="payCustomerName">Hash Aurelia</strong>
+                <p><svg viewBox="0 0 24 24" class="stroke"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span id="payCustomerPhone">0812 8888 7777</span></p>
+                <p><svg viewBox="0 0 24 24" class="stroke"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="payCustomerAddress">Jl. Melati No. 12, Kota Malang</span></p>
               </div>
             </div>
 
             <div class="motor">
               <div class="motor__thumb" aria-hidden="true"></div>
               <div>
-                <strong>Honda Beat Deluxe 2023/2024 (B 1234 KZ)</strong>
-                <p>Lokasi: Rental Motor Ryokou - Malang</p>
+                <strong id="payMotor">Honda Beat Deluxe 2023/2024 (B 1234 KZ)</strong>
+                <p id="payLocation">Lokasi: Rental Motor RYOKOU - Malang</p>
               </div>
             </div>
 
             <div class="when">
               <span class="when__icon"><svg viewBox="0 0 24 24" class="stroke"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span>
-              <div><small>Tanggal Sewa</small><strong>26 Apr 2025</strong></div>
-              <div><small>Durasi</small><strong>2 Hari</strong></div>
+              <div><small>Tanggal Sewa</small><strong id="payStart">26 Apr 2025</strong></div>
+              <div><small>Durasi</small><strong id="payDuration">2 Hari</strong></div>
             </div>
 
             <h3 class="subtitle"><span class="coin">$</span>Rincian Biaya</h3>
             <dl class="cost">
-              <dt>Harga Sewa (2 hari)</dt><dd>Rp 70.000</dd>
-              <dt>Biaya Layanan</dt><dd>Rp 10.000</dd>
+              <dt id="payRentLabel">Harga Sewa (2 hari)</dt><dd id="payRentValue">Rp 70.000</dd>
+              <dt>Biaya Layanan</dt><dd id="payServiceValue">Rp 10.000</dd>
             </dl>
-            <div class="total"><span>Total Biaya</span><strong>Rp 80.000</strong></div>
+            <div class="total"><span>Total Biaya</span><strong id="payTotal">Rp 80.000</strong></div>
 
             <div class="info">
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7v1" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
@@ -154,7 +154,7 @@
             <h2>Informasi Pembayaran</h2>
 
             <div class="pay__meta">
-              <div><small>Metode Pembayaran</small><span class="method"><b>QRIS</b>QRIS</span></div>
+              <div><small>Metode Pembayaran</small><span class="method" id="payMethod"><b>QRIS</b>QRIS</span></div>
               <div><small>Status Pembayaran</small><span class="badge badge--warn" id="payStatus">Belum Lunas</span></div>
             </div>
 
@@ -227,6 +227,7 @@
 
   <!-- dashboard.js = perilaku layout bersama (toggle sidebar, popover profil).
        Error di sini tidak menghentikan pembayaran.js karena beda file. -->
+  <script src="../../Admin/js/ryokou-store.js"></script>
   <script src="../js/dashboard.js"></script>
   <script src="../js/pembayaran.js"></script>
 </body>

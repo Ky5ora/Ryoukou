@@ -51,28 +51,25 @@ function statusClass(status) {
 }
 
 const defaultTransactions = [
-  ['TRX-001', 'Valentina Alexsandra', 'Honda Beat Deluxe', 'N 1234 KZ', '2026-11-18T09:00', 2, 'Menunggu'],
-  ['TRX-002', 'Backwood Chamber', 'Honda Beat Deluxe', 'N 2234 AB', '2026-11-23T16:00', 2, 'Diproses'],
-  ['TRX-003', 'Jett Oktavia', 'Honda Beat Deluxe', 'N 3234 CD', '2026-11-02T11:00', 2, 'Terkonfirmasi'],
-  ['TRX-004', 'Phonic Saputra','Honda Beat Deluxe', 'N 4421 MN', '2026-11-08T09:00', 2, 'Selesai'],
-  ['TRX-005', 'Fajar Ramadhan', 'Honda Beat Deluxe', 'N 5512 KP', '2026-11-12T08:00', 1, 'Dibatalkan'],
-  ['TRX-006', 'Omen Blackwood', 'Honda Beat Deluxe', 'N 6610 BS', '2026-11-04T10:00', 3, 'Diproses'],
-  ['TRX-007', 'Budi Santoso', 'Honda Beat Deluxe', 'N 7718 VQ', '2026-11-07T07:00', 2, 'Diproses'],
-  ['TRX-008', 'Chamber Alfariz', 'Honda Beat Deluxe', 'N 8821 KZ', '2026-11-09T13:00', 2, 'Menunggu'],
-  ['TRX-009', 'Yors Maulana', 'Honda Beat Deluxe', 'N 9930 AB', '2026-11-08T10:00', 1, 'Selesai'],
-  ['TRX-010', 'Sage Anggraini', 'Honda Beat Deluxe', 'N 1144 MN', '2026-12-10T08:00', 2, 'Terkonfirmasi'],
-  ['TRX-011', 'Skye Maharani', 'Honda Beat Deluxe', 'N 2255 AB', '2026-11-18T09:00', 2, 'Menunggu'],
-  ['TRX-012', 'Neon Safira', 'Honda Beat Deluxe', 'N 3366 CD', '2026-11-18T11:00', 2, 'Diproses'],
-  ['TRX-013', 'Astra Valencia', 'Honda Beat Deluxe', 'N 4477 MN', '2026-11-18T14:00', 2, 'Terkonfirmasi']
-].map(([id, name, phone, motor, plate, start, days, status]) => {
-  const price = (MOTORS.find(m => m.plate === plate)?.price || 83000) * days;
-  return {
-    id, name, phone, motor, plate, start, end: addDays(start, days), days, price,
-    status, payment: ['Selesai', 'Terkonfirmasi'].includes(status) ? 'Lunas' : 'Belum Lunas',
-    method: 'QRIS', address: '', note: '', photos: {}, verification: {}, inspection: {},
-    fines: { late: 0, region: 0, damage: 0 }
-  };
-});
+  ['TRX-001', 'Hash Aurelia', '081123456789', 'Honda Vario 125 Street 2024', 'N 4421 MN', '2026-10-18T09:00', 1, 83000, 'Terkonfirmasi'],
+  ['TRX-002', 'Reyna Putri', '081233445566', 'Honda Beat Deluxe 2023/2024', 'N 2234 AB', '2026-10-19T09:00', 2, 130000, 'Terkonfirmasi'],
+  ['TRX-003', 'Jett Oktavia', '085799112233', 'Honda Beat Deluxe 2026', 'N 1234 KZ', '2026-10-20T09:00', 2, 150000, 'Terkonfirmasi'],
+  ['TRX-004', 'Phoenix Saputra', '082144556677', 'Honda Beat Street 2024', 'N 3234 CD', '2026-10-21T09:00', 2, 180000, 'Selesai'],
+  ['TRX-005', 'Sova Mahendra', '081322118899', 'Honda Beat Street 2025', 'N 5512 KP', '2026-10-22T09:00', 2, 200000, 'Selesai'],
+  ['TRX-006', 'Omen Blackwood', '081288887777', 'Honda Scoopy Prestige 2023', 'N 6610 BS', '2026-10-23T09:00', 1, 83000, 'Terkonfirmasi'],
+  ['TRX-007', 'Raze Oktaviani', '081355667788', 'Honda Vario CBS 2023', 'N 7718 VQ', '2026-10-24T09:00', 2, 130000, 'Terkonfirmasi'],
+  ['TRX-008', 'Chamber Alfarizi', '081977665544', 'Honda Vario ABS 2022', 'N 8821 KZ', '2026-10-25T09:00', 2, 150000, 'Terkonfirmasi'],
+  ['TRX-009', 'Yoru Maulana', '081977665545', 'Honda Trial by CRF 2024', 'N 9930 AB', '2026-10-26T09:00', 2, 180000, 'Selesai'],
+  ['TRX-010', 'Sage Anggraini', '081234567890', 'Honda Beat Deluxe 2021/2022', 'N 1144 MN', '2026-10-27T09:00', 2, 200000, 'Selesai'],
+  ['TRX-011', 'Skye Maharani', '081234567891', 'Honda Vario 125 Street 2024', 'N 2255 AB', '2026-10-28T09:00', 1, 83000, 'Terkonfirmasi'],
+  ['TRX-012', 'Neon Safira', '081234567892', 'Honda Vario 125 Street 2024', 'N 3366 CD', '2026-10-19T09:00', 2, 130000, 'Terkonfirmasi'],
+  ['TRX-013', 'Astra Valencia', '081234567893', 'Honda Vario 125 Street 2024', 'N 4477 MN', '2026-10-20T09:00', 2, 150000, 'Terkonfirmasi']
+].map(([id, name, phone, motor, plate, start, days, price, status]) => ({
+  id, name, phone, motor, plate, start, end: addDays(start, days), days, price,
+  status, payment: ['Selesai', 'Terkonfirmasi'].includes(status) ? 'Lunas' : 'Belum Lunas',
+  method: 'QRIS', address: '', note: '', photos: {}, verification: {}, inspection: {},
+  fines: { late: 0, region: 0, damage: 0 }
+}));
 
 function loadTransactions() {
   try {
@@ -131,8 +128,11 @@ function renderSummary() {
   $('totalCount').textContent = transactions.length;
   $('waitingCount').textContent = transactions
     .filter(t => ['Menunggu', 'Diproses'].includes(t.status)).length;
-  $('rentedCount').textContent = '42';
-  $('fineCount').textContent = money(1250000);
+  $('rentedCount').textContent = transactions
+    .filter(t => t.status === 'Terkonfirmasi').length;
+  $('fineCount').textContent = money(transactions.reduce((sum, t) => (
+    sum + Object.values(t.fines || {}).reduce((a, b) => a + Number(b || 0), 0)
+  ), 0));
 }
 
 function renderPagination(totalPages) {
@@ -271,6 +271,7 @@ function openDrawer(id) {
   } else {
     actions = '<button class="btn-primary" type="button" data-action="invoice"><i class="bi bi-receipt"></i> Lihat Invoice</button>';
   }
+  actions = `<a class="btn-ghost" href="8.Info_penyewaan.html?id=${encodeURIComponent(t.id)}"><i class="bi bi-info-circle"></i> Info</a>` + actions;
   $('drawerActions').innerHTML = actions;
   $('detailDrawer').classList.remove('d-none');
 }
@@ -561,8 +562,11 @@ function bindEvents() {
     }
   });
 
-  function logout() {
-    if (window.confirm('Yakin ingin keluar dari halaman admin?')) window.location.href = '1.login.html';
+  function logout(event) {
+    if (event) event.preventDefault();
+    if (window.RyokouStore) window.RyokouStore.clearSession();
+    else localStorage.removeItem('ryokouSession');
+    window.location.href = '1.login.html';
   }
   $('sidebarLogoutBtn')?.addEventListener('click', logout);
   $('profileLogout')?.addEventListener('click', logout);

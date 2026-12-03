@@ -101,24 +101,24 @@
         <section class="rw-kpis">
           <article class="rw-kpi rw-kpi--teal">
             <div class="rw-kpi__top"><span>TOTAL TRANSAKSI ARSIP</span><i class="rw-kpi__ico"><svg viewBox="0 0 24 24" class="stroke"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg></i></div>
-            <strong>156</strong>
-            <p><b class="rw-up"><svg viewBox="0 0 24 24" class="stroke"><path d="M4 16l6-6 4 4 6-7"/></svg>+18.4%</b><small>dibandingkan Maret 2025</small></p>
+            <strong id="kpiTotal">13</strong>
+            <p><b class="rw-up"><svg viewBox="0 0 24 24" class="stroke"><path d="M4 16l6-6 4 4 6-7"/></svg>Data kanonik</b><small>sinkron dengan Admin</small></p>
           </article>
           <article class="rw-kpi rw-kpi--gold">
             <div class="rw-kpi__top"><span>TOTAL OMZET TERKUMPUL</span><i class="rw-kpi__ico rw-kpi__ico--gold"><svg viewBox="0 0 24 24" class="stroke"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></i></div>
-            <strong class="rw-money"><small>Rp</small>24.850.000</strong>
+            <strong class="rw-money"><small>Rp</small><span id="kpiRevenue">0</span></strong>
             <p><b class="rw-up"><svg viewBox="0 0 24 24" class="stroke"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>100% Terekonsiliasi</b><small>Kas &amp; Gateway</small></p>
           </article>
           <article class="rw-kpi rw-kpi--green">
             <div class="rw-kpi__top"><span>SELESAI TEPAT WAKTU</span><i class="rw-kpi__ico rw-kpi__ico--green"><svg viewBox="0 0 24 24" class="stroke"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></i></div>
-            <strong>142 <em class="rw-chip">91% Rasio Prima</em></strong>
+            <strong><span id="kpiOnTime">0</span> <em class="rw-chip">Rasio Prima</em></strong>
             <div class="rw-meter" role="img" aria-label="91 persen"><i style="width:91%"></i></div>
             <p><small>Tanpa penalti / kerusakan</small><small><b>142 Unit</b></small></p>
           </article>
           <article class="rw-kpi rw-kpi--red">
             <div class="rw-kpi__top"><span>PENGEMBALIAN BERMASALAH</span><i class="rw-kpi__ico rw-kpi__ico--red"><svg viewBox="0 0 24 24" class="stroke"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"/></svg></i></div>
-            <strong class="rw-bad">14 <small>Unit</small></strong>
-            <p><small>11 Telat + 3 Goresan</small><small class="rw-bad">+Rp 640.000 denda</small></p>
+            <strong class="rw-bad"><span id="kpiIssues">0</span> <small>Unit</small></strong>
+            <p><small>Perlu pemeriksaan</small><small class="rw-bad" id="kpiFines">+Rp 0 denda</small></p>
           </article>
         </section>
 
@@ -136,7 +136,7 @@
             </select>
             <select id="fMetode" aria-label="Filter metode pembayaran"><option value="">Semua Metode Pembayaran</option></select>
             <select id="fBulan" aria-label="Filter periode">
-              <option value="2025-04">Bulan Ini (April 2025)</option>
+              <option value="2026-10">Bulan Ini (Oktober 2026)</option>
               <option value="">Semua Periode</option>
             </select>
             <button type="button" class="rw-reset" id="fReset" title="Atur ulang filter" aria-label="Atur ulang filter"><svg viewBox="0 0 24 24" class="stroke"><path d="M4 12a8 8 0 018-8 8 8 0 016 3M20 4v4h-4M20 12a8 8 0 01-14 5M4 20v-4h4"/></svg></button>
@@ -164,11 +164,11 @@
             <div class="rw-card__head"><svg viewBox="0 0 24 24" class="stroke"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h2>Protokol Validasi Pengembalian Digital</h2><span class="rw-sop">SOP Berlaku</span></div>
             <p class="rw-card__txt">Setiap riwayat transaksi yang tersimpan di sistem telah melalui tahap inspeksi 4 titik: kondisi fisik bodi, kilometer akhir, status tangki bensin, dan kelengkapan 2 unit helm standar SNI.</p>
             <div class="rw-stats">
-              <div><small>TINGKAT KETEPATAN</small><strong class="rw-up">98.2%</strong><small>Sesuai jam booking</small></div>
+              <div><small>TINGKAT KETEPATAN</small><strong class="rw-up" id="kpiAccuracy">100%</strong><small>Sesuai jam booking</small></div>
               <div><small>BEBAS INSIDEN BERAT</small><strong>100%</strong><small>No kecelakaan parah</small></div>
-              <div><small>DIGITAL RECEIPT QRIS</small><strong>156 / 156</strong><small>Arsip foto &amp; log rapi</small></div>
+              <div><small>DIGITAL RECEIPT QRIS</small><strong id="kpiDigital">13 / 13</strong><small>Arsip foto &amp; log rapi</small></div>
             </div>
-            <div class="rw-card__foot"><small>Sinkronisasi basis data terakhir: 26 April 2025, 17:00:22 WIB</small><a href="#">Lihat Log Audit Sistem ›</a></div>
+            <div class="rw-card__foot"><small>Sinkronisasi basis data terakhir: <span id="kpiSync">3 Desember 2026</span></small><a href="#">Lihat Log Audit Sistem ›</a></div>
           </article>
 
           <article class="rw-fav">
@@ -177,7 +177,7 @@
             <p>Mencatatkan 64 siklus rental selesai dengan tingkat kepuasan pelanggan 4.9/5.0.</p>
             <div class="rw-fav__img">
               <svg viewBox="0 0 160 70" role="img" aria-label="Honda Vario 125 Street di showroom"><defs><linearGradient id="fv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6a5a43"/><stop offset="1" stop-color="#2d3b3c"/></linearGradient></defs><rect width="160" height="70" fill="url(#fv)"/><rect y="52" width="160" height="18" fill="#1c2a2c"/><circle cx="58" cy="54" r="10" fill="#0f1416"/><circle cx="108" cy="54" r="10" fill="#0f1416"/><path d="M50 46c4-12 14-18 26-18h16c6 0 9 3 11 9l7 12-13 2-5-7H64l-9 7z" fill="#1a2025"/></svg>
-              <span>Plat N 1234 XXX</span>
+              <span>Plat N 4421 MN</span>
             </div>
             <div class="rw-fav__foot"><small>Ketersediaan: Ready Pool A</small><b>Siap Disewa Kembali</b></div>
           </article>
@@ -196,6 +196,7 @@
   </div>
   <div class="rw-toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="../../Admin/js/ryokou-store.js"></script>
   <script src="../js/dashboard.js"></script>
   <script src="../js/riwayat_penyewaan.js"></script>
 </body>

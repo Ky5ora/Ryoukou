@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="../css/dashboard.css" />
   <link rel="stylesheet" href="../css/admin-sidebar.css">
 </head>
-<body data-active-page="5.dashboard.html" class="bg-[#F4F7F8] text-[#111827] antialiased selection:bg-[#0C4651] selection:text-white">
+<body data-active-page="5.dashboard.html" data-sidebar-mode="drawer" class="bg-[#F4F7F8] text-[#111827] antialiased selection:bg-[#0C4651] selection:text-white">
 
   <div class="flex min-h-screen w-full overflow-x-clip">
 
@@ -292,19 +292,9 @@
 
             <!-- Status Unit Motor Donut Card -->
             <div class="bg-white rounded-2xl p-6 card-shadow border border-gray-100/80">
-              <!-- SVG Donut Chart -->
+              <!-- Status Donut Chart -->
               <div class="relative w-48 h-48 mx-auto my-2 flex items-center justify-center">
-                <svg viewBox="0 0 180 180" class="w-full h-full -rotate-90">
-                  <!-- Tersedia: 46% (#0C4651) -->
-                  <circle cx="90" cy="90" r="64" fill="transparent" stroke="#0C4651" stroke-width="26"
-                          stroke-dasharray="185.0 402.12" stroke-dashoffset="0" />
-                  <!-- Disewa: 31% (#E59500) -->
-                  <circle cx="90" cy="90" r="64" fill="transparent" stroke="#E59500" stroke-width="26"
-                          stroke-dasharray="124.7 402.12" stroke-dashoffset="-185.0" />
-                  <!-- Perbaikan: 23% (#FF0000) -->
-                  <circle cx="90" cy="90" r="64" fill="transparent" stroke="#FF0000" stroke-width="26"
-                          stroke-dasharray="92.5 402.12" stroke-dashoffset="-309.7" />
-                </svg>
+                <div class="status-donut w-full h-full" aria-hidden="true"></div>
 
                 <!-- Percentage Labels on Arcs -->
                 <span class="absolute right-[14px] top-[76px] text-[10px] font-bold text-white">46%</span>
@@ -414,6 +404,7 @@
   </div>
 
   <!-- Custom JavaScript -->
+  <script src="../js/ryokou-store.js"></script>
   <script src="../js/admin-sidebar-component.js"></script>
   <script src="../js/dashboard.js"></script>
   <script src="../js/admin-sidebar.js"></script>

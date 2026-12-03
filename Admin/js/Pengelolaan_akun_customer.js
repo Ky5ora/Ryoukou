@@ -16,12 +16,12 @@
     { id: 'CUS-006', nama: 'Omen Blackwood', email: 'omen.blackwood@gmail.com', telepon: '081288887777', tanggalDaftar: '2026-11-06', totalTransaksi: 6, status: 'Diblokir', alasanBlokir: 'Ditemukan kerusakan unit dan menolak tanggung jawab sesuai ketentuan.' },
     { id: 'CUS-007', nama: 'Raze Oktaviani', email: 'raze.oktaviani@gmail.com', telepon: '081355667788', tanggalDaftar: '2026-11-07', totalTransaksi: 2, status: 'Aktif', alasanBlokir: '' },
     { id: 'CUS-008', nama: 'Chamber Alfarizi', email: 'chamber.alfarizi@gmail.com', telepon: '081977665544', tanggalDaftar: '2026-11-08', totalTransaksi: 1, status: 'Aktif', alasanBlokir: '' },
-    { id: 'CUS-009', nama: 'Yoru Maulana', email: 'yoru.maulana@gmail.com', telepon: '081977665544', tanggalDaftar: '2026-11-09', totalTransaksi: 1, status: 'Aktif', alasanBlokir: '' },
+    { id: 'CUS-009', nama: 'Yoru Maulana', email: 'yoru.maulana@gmail.com', telepon: '081977665545', tanggalDaftar: '2026-11-09', totalTransaksi: 1, status: 'Aktif', alasanBlokir: '' },
     { id: 'CUS-010', nama: 'Sage Anggraini', email: 'sage.anggraini@gmail.com', telepon: '081234567890', tanggalDaftar: '2026-11-10', totalTransaksi: 3, status: 'Aktif', alasanBlokir: '' },
-    { id: 'CUS-011', nama: 'Skye Maharani', email: 'skye.maharani@gmail.com', telepon: '081234567890', tanggalDaftar: '2026-11-11', totalTransaksi: 4, status: 'Diblokir', alasanBlokir: 'Ditemukan kerusakan unit dan menolak tanggung jawab sesuai ketentuan.' },
-    { id: 'CUS-012', nama: 'Neon Safira', email: 'neon.safira@gmail.com', telepon: '081234567890', tanggalDaftar: '2026-11-12', totalTransaksi: 4, status: 'Diblokir', alasanBlokir: 'Ditemukan kerusakan unit dan menolak tanggung jawab sesuai ketentuan.' },
-    { id: 'CUS-013', nama: 'Astra Valencia', email: 'astra.valencia@gmail.com', telepon: '081234567890', tanggalDaftar: '2026-11-13', totalTransaksi: 3, status: 'Aktif', alasanBlokir: '' },
-   ];
+    { id: 'CUS-011', nama: 'Skye Maharani', email: 'skye.maharani@gmail.com', telepon: '081234567891', tanggalDaftar: '2026-11-11', totalTransaksi: 4, status: 'Diblokir', alasanBlokir: 'Ditemukan kerusakan unit dan menolak tanggung jawab sesuai ketentuan.' },
+    { id: 'CUS-012', nama: 'Neon Safira', email: 'neon.safira@gmail.com', telepon: '081234567892', tanggalDaftar: '2026-11-12', totalTransaksi: 4, status: 'Diblokir', alasanBlokir: 'Ditemukan kerusakan unit dan menolak tanggung jawab sesuai ketentuan.' },
+    { id: 'CUS-013', nama: 'Astra Valencia', email: 'astra.valencia@gmail.com', telepon: '081234567893', tanggalDaftar: '2026-11-13', totalTransaksi: 3, status: 'Aktif', alasanBlokir: '' },
+  ];
 
   const $ = (id) => document.getElementById(id);
   const el = {

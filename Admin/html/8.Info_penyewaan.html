@@ -46,40 +46,40 @@
                 <h2><i class="bi bi-file-earmark-text me-2 text-success"></i>Detail Pesanan</h2>
                 <p>Informasi lengkap mengenai pesanan penyewaan</p>
               </div>
-              <span class="workflow-status"><i class="bi bi-clock-history"></i> Menunggu Verifikasi</span>
+              <span class="workflow-status" id="infoStatus"><i class="bi bi-clock-history"></i> Menunggu Verifikasi</span>
             </div>
 
             <h3 class="workflow-section-title"><i class="bi bi-person-circle"></i> Data Pelanggan</h3>
             <div class="workflow-data">
-              <span class="key">ID Penyewaan</span><span class="value">PSN-001</span>
-              <span class="key">Tanggal Pesan</span><span class="value">26 Apr 2025, 09.12 WIB</span>
-              <span class="key">Nama Pelanggan</span><span class="value">Budi Santoso</span>
-              <span class="key">No. HP</span><span class="value">081288887777</span>
-              <span class="key">Alamat</span><span class="value">Jl. Melati No. 12, Kota Malang</span>
+              <span class="key">ID Penyewaan</span><span class="value" data-info="id">PSN-001</span>
+              <span class="key">Tanggal Pesan</span><span class="value" data-info="date">26 Apr 2025, 09.12 WIB</span>
+              <span class="key">Nama Pelanggan</span><span class="value" data-info="name">Hash Aurelia</span>
+              <span class="key">No. HP</span><span class="value" data-info="phone">081123456789</span>
+              <span class="key">Alamat</span><span class="value" data-info="address">Jl. Melati No. 12, Kota Malang</span>
             </div>
 
             <hr class="workflow-divider">
             <h3 class="workflow-section-title"><i class="bi bi-scooter"></i> Unit Motor</h3>
             <div class="workflow-data">
-              <span class="key">Motor</span><span class="value">Honda Beat (B1234 KZ)</span>
+              <span class="key">Motor</span><span class="value" data-info="motor">Honda Vario 125 Street 2024 (N 4421 MN)</span>
               <span class="key">Lokasi Pengambilan</span><span class="value">Rental Motor Ryokou - Malang</span>
             </div>
 
             <hr class="workflow-divider">
             <h3 class="workflow-section-title"><i class="bi bi-calendar-week"></i> Waktu Penyewaan</h3>
             <div class="workflow-data">
-              <span class="key">Tanggal Mulai</span><span class="value">26 Apr 2025</span>
-              <span class="key">Tanggal Selesai</span><span class="value">27 Apr 2025</span>
-              <span class="key">Durasi</span><span class="value">2 Hari</span>
+              <span class="key">Tanggal Mulai</span><span class="value" data-info="start">18 Oktober 2026</span>
+              <span class="key">Tanggal Selesai</span><span class="value" data-info="end">19 Oktober 2026</span>
+              <span class="key">Durasi</span><span class="value" data-info="days">1 Hari</span>
             </div>
 
             <hr class="workflow-divider">
             <h3 class="workflow-section-title"><i class="bi bi-cash-coin"></i> Rincian Biaya</h3>
             <div class="workflow-data mb-3">
-              <span class="key">Harga Sewa (per hari)</span><span class="value">Rp 70.000</span>
+              <span class="key">Harga Sewa (per hari)</span><span class="value" data-info="rate">Rp 83.000</span>
               <span class="key">Biaya Layanan</span><span class="value">Rp 10.000</span>
             </div>
-            <div class="workflow-total"><span>Total Biaya</span><strong>Rp 150.000</strong></div>
+            <div class="workflow-total"><span>Total Biaya</span><strong data-info="total">Rp 93.000</strong></div>
           </article>
         </div>
 
@@ -122,7 +122,7 @@
 
       <div class="info-page-actions">
         <a class="workflow-btn" href="7.Kelola_transaksi.html" data-nav="7"><i class="bi bi-arrow-left"></i> Kembali</a>
-        <a class="workflow-btn primary" href="7.Kelola_transaksi.html#konfirmasi-motor" data-nav="7"><i class="bi bi-check2"></i> Lanjut ke Pengecekan Motor</a>
+        <a class="workflow-btn primary" id="infoNextPayment" href="9.Pembayaran.html"><i class="bi bi-credit-card"></i> Lanjut ke Pembayaran</a>
       </div>
     </section>
   </main>
@@ -144,7 +144,8 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="../js/admin_pages.js"></script>
+<script src="../js/ryokou-store.js"></script>
+  <script src="../js/admin_pages.js"></script>
 <script src="../js/admin-sidebar-component.js"></script>
 <script src="../js/admin-sidebar.js"></script>
 <script>
@@ -156,6 +157,7 @@
     });
   });
 </script>
+<script src="../js/info-penyewaan.js"></script>
 <script src="../js/profile-dropdown-universal.js"></script>
 </body>
 </html>

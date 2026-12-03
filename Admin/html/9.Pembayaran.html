@@ -32,22 +32,22 @@
       <div class="row g-3 align-items-stretch">
         <div class="col-xl-6">
           <article class="workflow-card payment-detail-card">
-            <div class="workflow-card-title"><div><h2>Detail Transaksi</h2></div><span class="payment-id-badge">TRX-001</span><span class="workflow-status ms-auto"> <i class="bi bi-clock"></i> Menunggu Pembayaran</span></div>
+            <div class="workflow-card-title"><div><h2>Detail Transaksi</h2></div><span class="payment-id-badge" id="paymentTransactionId">TRX-001</span><span class="workflow-status ms-auto" id="paymentStateLabel"> <i class="bi bi-clock"></i> Menunggu Pembayaran</span></div>
             <div class="payment-customer-row">
               <div class="payment-person-icon"><i class="bi bi-person-fill"></i></div>
-              <div><strong>Hash Aurelia</strong><small>0812 8888 7777<br>Jl. Melati No. 12, Kota Malang</small></div>
+              <div><strong id="paymentCustomerName">Hash Aurelia</strong><small id="paymentCustomerMeta">0812 8888 7777<br>Jl. Melati No. 12, Kota Malang</small></div>
             </div>
             <div class="payment-motor-row">
               <div class="payment-motor-icon"><i class="bi bi-bicycle"></i></div>
-              <div><strong>Honda Beat Deluxe 2023/2024 (B 1234 KZ)</strong><small>Lokasi: Rental Motor RYOKOU - Malang</small></div>
+              <div><strong id="paymentMotorName">Honda Beat Deluxe 2023/2024 (B 1234 KZ)</strong><small id="paymentMotorMeta">Lokasi: Rental Motor RYOKOU - Malang</small></div>
             </div>
             <div class="payment-rental-meta">
-              <div><i class="bi bi-calendar-event"></i><span><small>Tanggal Sewa</small><strong>26 Apr 2025</strong></span></div>
-              <div><i class="bi bi-hourglass-split"></i><span><small>Durasi</small><strong>2 Hari</strong></span></div>
+              <div><i class="bi bi-calendar-event"></i><span><small>Tanggal Sewa</small><strong id="paymentStartDate">26 Apr 2025</strong></span></div>
+              <div><i class="bi bi-hourglass-split"></i><span><small>Durasi</small><strong id="paymentDuration">2 Hari</strong></span></div>
             </div>
             <h3 class="workflow-section-title"><i class="bi bi-receipt"></i> Rincian Biaya</h3>
-            <div class="payment-price-line"><span>Harga Sewa (2 hari)</span><strong>Rp 70.000</strong></div>
-            <div class="payment-price-line"><span>Biaya Layanan</span><strong>Rp 10.000</strong></div>
+            <div class="payment-price-line"><span id="paymentRentLabel">Harga Sewa (2 hari)</span><strong id="paymentRentValue">Rp 70.000</strong></div>
+            <div class="payment-price-line"><span>Biaya Layanan</span><strong id="paymentServiceValue">Rp 10.000</strong></div>
             <div class="workflow-total"><span>Total Biaya</span><strong id="paymentTotal">Rp 80.000</strong></div>
             <div class="payment-tip"><i class="bi bi-info-circle-fill"></i>Silakan validasi pembayaran pelanggan sebelum melanjutkan proses transaksi.</div>
           </article>
@@ -56,7 +56,7 @@
           <article class="workflow-card payment-validation-card">
             <div class="workflow-card-title"><div><h2>Informasi Pembayaran</h2><p>Periksa bukti sebelum menyimpan hasil validasi</p></div></div>
             <div class="payment-info-grid">
-              <div><span class="workflow-form-label">Metode Pembayaran</span><strong class="payment-method"><i class="bi bi-qr-code"></i> QRIS</strong></div>
+              <div><span class="workflow-form-label">Metode Pembayaran</span><strong class="payment-method" id="paymentMethodLabel"><i class="bi bi-qr-code"></i> QRIS</strong></div>
               <div><span class="workflow-form-label">Status Pembayaran</span><span class="payment-status-pill" id="paymentStatus"><i class="bi bi-clock"></i> Belum Lunas</span></div>
             </div>
             <span class="workflow-form-label">Bukti Pembayaran</span>
@@ -99,17 +99,18 @@
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <div class="d-flex align-items-center gap-2"><span class="proof-modal-icon"><i class="bi bi-qr-code"></i></span><div><h5 class="modal-title" id="paymentPreviewTitle">Bukti Pembayaran QRIS</h5><small>Transaksi #TRX-001</small></div></div>
+        <div class="d-flex align-items-center gap-2"><span class="proof-modal-icon"><i class="bi bi-qr-code"></i></span><div><h5 class="modal-title" id="paymentPreviewTitle">Bukti Pembayaran QRIS</h5><small id="paymentModalTransaction">Transaksi #TRX-001</small></div></div>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
       </div>
-      <div class="proof-modal-meta"><strong>TRX-001 · Rp 80.000 · Hash Aurelia</strong><span>26 Apr 2025, 09:15 WIB</span></div>
+      <div class="proof-modal-meta"><strong id="paymentProofMeta">TRX-001 · Rp 80.000 · Hash Aurelia</strong><span id="paymentProofTime">26 Apr 2025, 09:15 WIB</span></div>
       <div class="modal-body"><div class="proof-image-wrap"><img src="../assets/payment-proof-demo.jpg" alt="Tampilan bukti pembayaran QRIS" id="paymentProofLarge"></div><p class="proof-caption">Ryokou Rental Motor · Bukti pembayaran pelanggan</p></div>
-      <div class="modal-footer"><button type="button" class="workflow-btn" data-bs-dismiss="modal">Tutup</button><a class="workflow-btn primary" href="../assets/payment-proof-demo.jpg" download="Bukti-Pembayaran-TRX-001.jpg"><i class="bi bi-download"></i> Unduh Bukti Bayar</a></div>
+      <div class="modal-footer"><button type="button" class="workflow-btn" data-bs-dismiss="modal">Tutup</button><a class="workflow-btn primary" id="paymentProofDownload" href="../assets/payment-proof-demo.jpg" download="Bukti-Pembayaran-TRX-001.jpg"><i class="bi bi-download"></i> Unduh Bukti Bayar</a></div>
     </div>
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="../js/admin_pages.js"></script>
+<script src="../js/ryokou-store.js"></script>
+  <script src="../js/admin_pages.js"></script>
 <script src="../js/admin-sidebar-component.js"></script>
 <script src="../js/admin-sidebar.js"></script>
 <script src="../js/Pembayaran.js"></script>

@@ -18,7 +18,7 @@
     pembayaran:   '2.pembayaran.html',
     pengembalian: '3.pengembalian.html',
     riwayat:      '4.riwayat_penyewaan.html',
-    laporan:      'Laporan_data_motor.html',
+    laporan:      '../../Admin/html/12.Laporan_data_motor.html',
     pengaturan:   '5.pengaturan.html',
   };
 
@@ -98,6 +98,9 @@
   const active = script.dataset.active || '';
   const menu   = MENUS[role] || MENUS.staff;
 
+  // Hindari backdrop ganda kalau halaman lama masih menyisakan markup-nya.
+  document.querySelectorAll('#mobileBackdrop').forEach((el) => el.remove());
+
   const BASE   = 'nav-item w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-[13.5px] text-left transition-all';
   const ON     = 'active font-semibold bg-white text-[#0C4651] shadow-sm';
   const OFF    = 'font-medium text-white/85 hover:bg-white/10 hover:text-white';
@@ -122,7 +125,7 @@
         <div class="w-12 h-12 shrink-0 flex items-center justify-center" title="RYOKOU Oto Rent">${LOGO}</div>
         <span class="sidebar-label text-[#F4CE5C] font-extrabold text-[20px] tracking-wider uppercase truncate">RYOKOU</span>
       </div>
-      <button id="closeMobileSidebarBtn" class="lg:hidden p-1.5 rounded-lg text-white/75 hover:text-white hover:bg-white/10 transition" aria-label="Tutup Menu">
+      <button id="closeMobileSidebarBtn" type="button" class="lg:hidden p-1.5 rounded-lg text-white/75 hover:text-white hover:bg-white/10 transition" aria-label="Tutup Menu">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
@@ -140,10 +143,10 @@
   </div>
 
   <div class="p-3.5">
-    <button id="sidebarLogoutBtn" data-tooltip="Keluar" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white/90 text-[13.5px] font-medium transition-all">
+    <a id="sidebarLogoutBtn" href="../../Admin/html/1.login.html" data-tooltip="Keluar" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white/90 text-[13.5px] font-medium transition-all">
       <svg class="w-[18px] h-[18px] shrink-0 text-[#F87171]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
       <span class="sidebar-label truncate">Keluar</span>
-    </button>
+    </a>
   </div>
 </aside>`;
 

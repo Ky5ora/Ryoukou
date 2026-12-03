@@ -1,19 +1,43 @@
 // ==================== DATA TRANSAKSI (13 DATA SESUAI DESAIN) ====================
-const transactionsData = [
+const dashboardFallbackTransactions = [
   { no: 1,  user: "Hash Aurelia",     motor: "Honda Vario 125 Street 2024", date: "18 Oktober 2026", status: "Aktif",   total: "Rp 83.000" },
   { no: 2,  user: "Reyna Putri",      motor: "Honda Beat Deluxe 2023/2024", date: "19 Oktober 2026", status: "Aktif",   total: "Rp 130.000" },
-  { no: 3,  user: "Jett Oktavia",     motor: "Honda Honda Beat Deluxe 2026", date: "20 Oktober 2026", status: "Aktif",   total: "Rp 150.000" },
-  { no: 4,  user: "Phoenix Saputra",  motor: "Honda Honda Beat Street 2024", date: "21 Oktober 2026", status: "Selesai", total: "Rp 180.000" },
-  { no: 5,  user: "Sova Mahendra",    motor: "Honda Honda Beat Street 2025", date: "22 Oktober 2026", status: "Selesai", total: "Rp 200.000" },
-  { no: 6,  user: "Omen Blackwood",   motor: "Honda Honda Scoopy Prestige 2023", date: "23 Oktober 2026", status: "Aktif",   total: "Rp 83.000" },
+  { no: 3,  user: "Jett Oktavia",     motor: "Honda Beat Deluxe 2026", date: "20 Oktober 2026", status: "Aktif",   total: "Rp 150.000" },
+  { no: 4,  user: "Phoenix Saputra",  motor: "Honda Beat Street 2024", date: "21 Oktober 2026", status: "Selesai", total: "Rp 180.000" },
+  { no: 5,  user: "Sova Mahendra",    motor: "Honda Beat Street 2025", date: "22 Oktober 2026", status: "Selesai", total: "Rp 200.000" },
+  { no: 6,  user: "Omen Blackwood",   motor: "Honda Scoopy Prestige 2023", date: "23 Oktober 2026", status: "Aktif",   total: "Rp 83.000" },
   { no: 7,  user: "Raze Oktaviani",   motor: "Honda Vario CBS 2023", date: "24 Oktober 2026", status: "Aktif",   total: "Rp 130.000" },
   { no: 8,  user: "Chamber Alfarizi", motor: "Honda Vario ABS 2022", date: "25 Oktober 2026", status: "Aktif",   total: "Rp 150.000" },
   { no: 9,  user: "Yoru Maulana",     motor: "Honda Trial by CRF 2024", date: "26 Oktober 2026", status: "Selesai", total: "Rp 180.000" },
-  { no: 10, user: "Sage Anggrain",    motor: "Honda Beat Deluxe 2021/2022", date: "27 Oktober 2026", status: "Selesai", total: "Rp 200.000" },
+  { no: 10, user: "Sage Anggraini",   motor: "Honda Beat Deluxe 2021/2022", date: "27 Oktober 2026", status: "Selesai", total: "Rp 200.000" },
   { no: 11, user: "Skye Maharani",    motor: "Honda Vario 125 Street 2024", date: "28 Oktober 2026", status: "Aktif",   total: "Rp 83.000" },
   { no: 12, user: "Neon Safira",      motor: "Honda Vario 125 Street 2024", date: "19 Oktober 2026", status: "Aktif",   total: "Rp 130.000" },
   { no: 13, user: "Astra Valencia",   motor: "Honda Vario 125 Street 2024", date: "20 Oktober 2026", status: "Aktif",   total: "Rp 150.000" },
 ];
+
+const DASHBOARD_MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+function dashboardDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return `${date.getDate()} ${DASHBOARD_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+}
+
+function buildDashboardTransactions() {
+  const store = window.RyokouStore;
+  const list = store ? store.getTransactions() : [];
+  if (!Array.isArray(list) || !list.length) return dashboardFallbackTransactions;
+  return list.map((item, index) => ({
+    no: index + 1,
+    user: item.name,
+    motor: item.motor,
+    date: dashboardDate(item.start),
+    status: item.status === "Selesai" ? "Selesai" : "Aktif",
+    total: "Rp " + Number(item.price || 0).toLocaleString("id-ID")
+  }));
+}
+
+const transactionsData = buildDashboardTransactions();
 
 // ==================== DATA STATISTIK PENDAPATAN 9 HARI ====================
 const revenueData = [
@@ -309,7 +333,9 @@ document.getElementById("backToDashboardBtn").addEventListener("click", () => {
 
 // ==================== AKSI KELUAR SISTEM ====================
 function handleLogout() {
-  alert("Anda telah keluar dari sistem RYOKOU Oto Rent (Admin_001).");
+  if (window.RyokouStore) window.RyokouStore.clearSession();
+  else localStorage.removeItem("ryokouSession");
+  window.location.href = "1.login.html";
 }
 document.getElementById("sidebarLogoutBtn")?.addEventListener("click", handleLogout);
 document.getElementById("popoverLogoutBtn")?.addEventListener("click", handleLogout);

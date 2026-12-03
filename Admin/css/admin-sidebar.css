@@ -233,3 +233,38 @@
 @media (min-width:992px) {
   #sidebar .sidebar-close-btn { display:none !important; }
 }
+
+/* These pages use the header hamburger as the single entry point to navigation. */
+@media (max-width: 991.98px) {
+  body[data-sidebar-mode="drawer"] #sidebar {
+    position:fixed !important; top:0 !important; bottom:0 !important; left:0 !important;
+    height:100vh !important; max-height:100vh !important; z-index:1200 !important;
+    overflow-y:auto !important; transform:translateX(-110%) !important;
+  }
+  body[data-sidebar-mode="drawer"] #sidebar.open,
+  body[data-sidebar-mode="drawer"] #sidebar.mobile-open { transform:translateX(0) !important; }
+  body[data-sidebar-mode="drawer"] #sidebar .sidebar-close-btn { display:inline-flex !important; }
+  body[data-sidebar-mode="drawer"] #sidebar .ryokou-sidebar-collapse { display:none !important; }
+  body[data-sidebar-mode="drawer"] #mobileBackdrop {
+    position:fixed !important; inset:0 !important; z-index:1190 !important;
+    background:rgba(5,22,27,.42) !important;
+  }
+  body[data-sidebar-mode="drawer"] #mobileBackdrop.show { display:block !important; }
+}
+
+/* Saat collapsed, logo diganti tombol expand supaya tidak saling menimpa. */
+#sidebar.sidebar-collapsed #brandHeader .brand-mark,
+#sidebar.sidebar-collapsed #brandHeader .sidebar-label {
+  display:none !important;
+}
+#sidebar.sidebar-collapsed #brandHeader {
+  min-height:46px !important;
+  margin-left:0 !important;
+  margin-right:0 !important;
+  justify-content:center !important;
+}
+#sidebar.sidebar-collapsed .ryokou-sidebar-collapse {
+  position:static !important;
+  right:auto !important;
+  margin:0 auto !important;
+}

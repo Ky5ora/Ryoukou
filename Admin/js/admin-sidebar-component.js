@@ -171,10 +171,10 @@
       </div>
 
       <div class="sidebar-bottom">
-        <button id="sidebarLogoutBtn" class="logout-btn" type="button" data-tooltip="Keluar">
+        <a href="1.login.html" id="sidebarLogoutBtn" class="logout-btn" data-tooltip="Keluar">
           ${icon('<path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />')}
           <span class="sidebar-label">Keluar</span>
-        </button>
+        </a>
       </div>
     </aside>
   `;

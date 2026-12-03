@@ -5,6 +5,7 @@
   sidebar.dataset.ryokouSidebarReady = '1';
 
   const mobile = () => window.matchMedia('(max-width: 991.98px)').matches;
+  const drawerMode = document.body.dataset.sidebarMode === 'drawer';
   const brand = sidebar.querySelector('#brandHeader, .brand, .side-brand') || sidebar;
   const main = document.querySelector('.main-area, .workflow-main, .main-content, .main-content-wrapper, main');
 
@@ -75,7 +76,10 @@
     const trigger = event.target.closest('#menuToggle, #mobileMenu, #mobileMenuBtn, #openMobileSidebarBtn, #closeMobileSidebarBtn, #toggleSidebarBtn, .mobile-menu, .menu-toggle, .sidebar-toggle, .add-mobile-menu');
     if (trigger) {
       event.preventDefault();
-      if (mobile()) {
+      if (drawerMode && mobile()) {
+        if (trigger.id === 'closeMobileSidebarBtn' || sidebar.classList.contains('mobile-open') || sidebar.classList.contains('open')) closeMobile();
+        else openMobile();
+      } else if (mobile()) {
         if (sidebar.classList.contains('mobile-open') || sidebar.classList.contains('open')) closeMobile();
         else openMobile();
       } else if (
@@ -91,9 +95,29 @@
   });
 
   window.addEventListener('resize', () => {
-    if (!mobile()) closeMobile();
+    if (mobile()) {
+      closeMobile();
+    } else {
+      sidebar.classList.remove('open', 'mobile-open', '-translate-x-full');
+      overlay.classList.remove('show');
+      overlay.classList.add('hidden');
+      document.body.classList.remove('ryokou-sidebar-open');
+    }
   });
   if (mobile()) closeMobile();
+
+  // Logout universal untuk semua halaman admin (tombol sidebar bisa <a> atau <button>).
+  const sidebarLogout = document.getElementById('sidebarLogoutBtn');
+  if (sidebarLogout) {
+    sidebarLogout.addEventListener('click', (event) => {
+      if (window.RyokouStore) window.RyokouStore.clearSession();
+      else localStorage.removeItem('ryokouSession');
+      if (sidebarLogout.tagName !== 'A') {
+        event.preventDefault();
+        window.location.href = '1.login.html';
+      }
+    });
+  }
 
   // Highlight menu menjadi tanggung jawab admin-sidebar-component.js.
 })();

@@ -21,14 +21,54 @@ document.querySelectorAll('form[data-demo]').forEach((form) => {
     const kind = form.dataset.demo;
 
     if (kind === 'login') {
-      const email = document.getElementById('email')?.value.trim();
+      const email = (document.getElementById('email')?.value || '').trim().toLowerCase();
       const password = document.getElementById('password')?.value;
-      if (!email || !password) return;
-      try {
-        localStorage.setItem('ryokouOtpEmail', email);
-        localStorage.setItem('ryokouOtpFlow', 'login');
-      } catch (error) { console.warn(error); }
-      window.location.href = '3.otp.html?flow=login';
+      const errorEl = document.getElementById('loginError');
+      const showError = (message) => {
+        if (errorEl) {
+          errorEl.textContent = message;
+          errorEl.classList.remove('d-none');
+        } else {
+          alert(message);
+        }
+      };
+
+      errorEl?.classList.add('d-none');
+      if (!email || !password) {
+        showError('Email dan password wajib diisi.');
+        return;
+      }
+
+      let role = '';
+      let name = '';
+      if (email === 'admin001@gmail.com') {
+        role = 'admin';
+        name = 'Admin_001';
+      } else {
+        let employees = [];
+        try { employees = JSON.parse(localStorage.getItem('ryokouAdminPegawai_v1') || '[]'); }
+        catch (error) { console.warn(error); }
+        const employee = employees.find(item => (
+          String(item?.email || '').toLowerCase() === email && (item?.status || 'Aktif') === 'Aktif'
+        ));
+        if (email === 'pegawai001@gmail.com' || employee) {
+          role = 'pegawai';
+          name = employee?.nama || 'Pegawai RYOKOU';
+        }
+      }
+
+      if (!role) {
+        showError('Email tidak terdaftar. Gunakan Admin001@gmail.com atau Pegawai001@gmail.com.');
+        return;
+      }
+
+      const session = { role, name, email, loginAt: new Date().toISOString() };
+      if (window.RyokouStore) window.RyokouStore.setSession(session);
+      else localStorage.setItem('ryokouSession', JSON.stringify(session));
+
+      window.location.href = role === 'pegawai'
+        ? '../../Staff/html/0.Dahboard.html'
+        : '5.dashboard.html';
       return;
     }
 
@@ -43,7 +83,11 @@ document.querySelectorAll('form[data-demo]').forEach((form) => {
       }
       errorEl?.classList.add('d-none');
       const flow = new URLSearchParams(window.location.search).get('flow') || localStorage.getItem('ryokouOtpFlow') || 'login';
-      window.location.href = flow === 'reset' ? '4.reset-password.html' : '5.dashboard.html';
+      const session = window.RyokouStore ? window.RyokouStore.getSession() : null;
+      const nextPage = flow === 'reset'
+        ? '4.reset-password.html'
+        : (session?.role === 'pegawai' ? '../../Staff/html/0.Dahboard.html' : '5.dashboard.html');
+      window.location.href = nextPage;
       return;
     }
 

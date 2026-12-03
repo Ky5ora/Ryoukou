@@ -450,13 +450,23 @@
         `;
       }).join("");
 
-      const txList = [
-        { no: 1, user: "Hash Aurelia",    motor: "Honda Vario 125", date: "18 Oktober 2026", status: "Aktif",   total: "Rp 83.000" },
-        { no: 2, user: "Reyna Putri",     motor: "Honda Vario 125", date: "19 Oktober 2026", status: "Aktif",   total: "Rp 130.000" },
-        { no: 3, user: "Jett Oktavia",    motor: "Honda Vario 125", date: "20 Oktober 2026", status: "Aktif",   total: "Rp 150.000" },
-        { no: 4, user: "Phoenix Saputra", motor: "Honda Vario 125", date: "21 Oktober 2026", status: "Selesai", total: "Rp 180.000" },
-        { no: 5, user: "Sova Mahendra",   motor: "Honda Vario 125", date: "22 Oktober 2026", status: "Selesai", total: "Rp 200.000" },
-      ];
+      const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+      const store = window.RyokouStore;
+      const transactions = store ? store.getTransactions() : [];
+      const txList = transactions.map((item, index) => {
+        const start = new Date(item.start);
+        const dateLabel = Number.isNaN(start.getTime())
+          ? (item.start || "—")
+          : `${start.getDate()} ${monthNames[start.getMonth()]} ${start.getFullYear()}`;
+        return {
+          no: index + 1,
+          user: item.name,
+          motor: item.motor,
+          date: dateLabel,
+          status: item.status === "Selesai" ? "Selesai" : "Aktif",
+          total: "Rp " + Number(item.price || 0).toLocaleString("id-ID")
+        };
+      });
       document.getElementById("dashTransactionBody").innerHTML = txList.map(t => `
         <tr class="hover:bg-gray-50/80 transition-colors">
           <td class="py-3.5 px-4 text-center font-bold text-gray-800">${t.no}</td>
@@ -545,7 +555,12 @@
       statusPopover.classList.add("hidden");
     });
 
-    const logoutFn = () => showToast("Berhasil keluar dari sistem (Admin_001)");
+    const logoutFn = (event) => {
+      if (event) event.preventDefault();
+      if (window.RyokouStore) window.RyokouStore.clearSession();
+      else localStorage.removeItem("ryokouSession");
+      window.location.href = "1.login.html";
+    };
     document.getElementById("sidebarLogoutBtn")?.addEventListener("click", logoutFn);
     document.getElementById("popoverLogoutBtn")?.addEventListener("click", logoutFn);
 

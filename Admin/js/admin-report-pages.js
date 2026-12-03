@@ -20,6 +20,28 @@
   const fmtDate = v => { const d = new Date(v); return Number.isNaN(d.getTime()) ? '—' : `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`; };
   const readLS = (key, fallback) => { try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; } };
   const writeLS = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage penuh / private mode */ } };
+
+  const syncFinishedRental = (id, fine) => {
+    const store = window.RyokouStore;
+    const transactionKey = store?.KEYS.transactions || 'ryokouAdminTransactions_v3';
+    const rentalKey = store?.KEYS.rentals || LS_RENTAL;
+    const transactions = store ? store.getTransactions() : readLS(transactionKey, []);
+    const transaction = Array.isArray(transactions) ? transactions.find(item => item.id === id) : null;
+    if (transaction) {
+      transaction.status = 'Selesai';
+      transaction.payment = 'Lunas';
+      if (Number.isFinite(fine)) transaction.fines = { late: fine, region: 0, damage: 0 };
+      if (store) store.saveTransactions(transactions); else writeLS(transactionKey, transactions);
+    }
+    const rentalList = store ? store.getRentals() : readLS(rentalKey, []);
+    const rental = Array.isArray(rentalList) ? rentalList.find(item => item.id === id) : null;
+    if (rental) {
+      rental.status = 'Selesai';
+      rental.payment = 'Lunas';
+      if (Number.isFinite(fine)) rental.fine = fine;
+      if (store) store.saveRentals(rentalList); else writeLS(rentalKey, rentalList);
+    }
+  };
   const toast = message => {
     const el = document.getElementById('rpToast');
     if (!el) return;
@@ -47,24 +69,27 @@
 
   /* ---------- DATA CONTOH ---------- */
   const returnsSeed = [
-    { id: 'TRX-011', customer: 'Rizky Pratama', phone: '0812-3344-5566', motor: 'Honda Scoopy', plate: 'N 2234 AB', branch: 'Batu · Sarimun', start: '2026-11-23T16:00', deadline: '2026-11-25T16:00', returnAt: '2026-11-25T18:30', location: 'Jl. Sarimun No. 8, Batu', guarantee: 'KTP asli ditahan', rentTotal: 180000, lateRate: 10000, status: 'Menunggu Pemeriksaan', payment: 'Lunas' },
-    { id: 'TRX-012', customer: 'Valentina Alexsandra', phone: '0811-2345-6789', motor: 'Honda Beat Deluxe', plate: 'N 1234 KZ', branch: 'Malang · Lowokwaru', start: '2026-11-24T09:00', deadline: '2026-11-25T09:00', returnAt: '', location: 'Rental RYOKOU Malang', guarantee: 'SIM C ditahan', rentTotal: 83000, lateRate: 10000, status: 'Terjadwal', payment: 'Lunas' },
-    { id: 'TRX-013', customer: 'Nadia Putri', phone: '0857-9911-2233', motor: 'Honda Vario 125', plate: 'N 3234 CD', branch: 'Batu · Diponegoro', start: '2026-11-24T11:00', deadline: '2026-11-26T11:00', returnAt: '', location: 'Jl. Diponegoro No. 21, Batu', guarantee: 'KTP asli ditahan', rentTotal: 95000, lateRate: 12000, status: 'Terjadwal', payment: 'Lunas' },
-    { id: 'TRX-014', customer: 'Fajar Ramadhan', phone: '0821-4455-6677', motor: 'Yamaha NMAX', plate: 'N 4421 MN', branch: 'Malang · Klojen', start: '2026-11-22T08:00', deadline: '2026-11-25T08:00', returnAt: '2026-11-25T11:00', location: 'Rental RYOKOU Klojen', guarantee: 'KTP + SIM ditahan', rentTotal: 250000, lateRate: 20000, status: 'Dalam Pemeriksaan', payment: 'Lunas' },
-    { id: 'TRX-015', customer: 'Dewi Kartika', phone: '0813-2211-8899', motor: 'Honda Beat Street', plate: 'N 5512 KP', branch: 'Malang · Lowokwaru', start: '2026-11-21T10:00', deadline: '2026-11-24T10:00', returnAt: '2026-11-24T10:20', location: 'Rental RYOKOU Malang', guarantee: 'KTP asli ditahan', rentTotal: 166000, lateRate: 10000, status: 'Selesai', payment: 'Lunas' }
+    { id: 'TRX-001', customer: 'Hash Aurelia', phone: '081123456789', motor: 'Honda Vario 125 Street 2024', plate: 'N 4421 MN', branch: 'Batu · Sarimun', start: '2026-11-23T16:00', deadline: '2026-11-25T16:00', returnAt: '2026-11-25T18:30', location: 'Jl. Sarimun No. 8, Batu', guarantee: 'KTP asli ditahan', rentTotal: 83000, lateRate: 10000, status: 'Menunggu Pemeriksaan', payment: 'Lunas' },
+    { id: 'TRX-002', customer: 'Reyna Putri', phone: '081233445566', motor: 'Honda Beat Deluxe 2023/2024', plate: 'N 2234 AB', branch: 'Malang · Lowokwaru', start: '2026-11-24T09:00', deadline: '2026-11-25T09:00', returnAt: '', location: 'Rental RYOKOU Malang', guarantee: 'SIM C ditahan', rentTotal: 130000, lateRate: 10000, status: 'Terjadwal', payment: 'Lunas' },
+    { id: 'TRX-003', customer: 'Jett Oktavia', phone: '085799112233', motor: 'Honda Beat Deluxe 2026', plate: 'N 1234 KZ', branch: 'Batu · Diponegoro', start: '2026-11-24T11:00', deadline: '2026-11-26T11:00', returnAt: '', location: 'Jl. Diponegoro No. 21, Batu', guarantee: 'KTP asli ditahan', rentTotal: 150000, lateRate: 12000, status: 'Terjadwal', payment: 'Lunas' },
+    { id: 'TRX-004', customer: 'Phoenix Saputra', phone: '082144556677', motor: 'Honda Beat Street 2024', plate: 'N 3234 CD', branch: 'Malang · Klojen', start: '2026-11-22T08:00', deadline: '2026-11-25T08:00', returnAt: '2026-11-25T11:00', location: 'Rental RYOKOU Klojen', guarantee: 'KTP + SIM ditahan', rentTotal: 180000, lateRate: 20000, status: 'Dalam Pemeriksaan', payment: 'Lunas' },
+    { id: 'TRX-005', customer: 'Sova Mahendra', phone: '081322118899', motor: 'Honda Beat Street 2025', plate: 'N 5512 KP', branch: 'Malang · Lowokwaru', start: '2026-11-21T10:00', deadline: '2026-11-24T10:00', returnAt: '2026-11-24T10:20', location: 'Rental RYOKOU Malang', guarantee: 'KTP asli ditahan', rentTotal: 200000, lateRate: 10000, status: 'Selesai', payment: 'Lunas' }
   ];
 
   const rentalsSeed = [
-    { id: 'TRX-004', customer: 'Valentina Alexsandra', phone: '0811-2345-6789', motor: 'Honda Beat Deluxe', plate: 'N 1234 KZ', branch: 'Malang · Lowokwaru', start: '2026-11-18T09:00', end: '2026-11-20T09:00', days: 2, total: 166000, fine: 0, status: 'Selesai', payment: 'Lunas' },
-    { id: 'TRX-009', customer: 'Rizky Pratama', phone: '0812-3344-5566', motor: 'Honda Scoopy', plate: 'N 2234 AB', branch: 'Batu · Sarimun', start: '2026-11-16T10:00', end: '2026-11-17T10:00', days: 1, total: 90000, fine: 0, status: 'Selesai', payment: 'Lunas' },
-    { id: 'TRX-005', customer: 'Nadia Putri', phone: '0857-9911-2233', motor: 'Honda Vario 125', plate: 'N 3234 CD', branch: 'Batu · Diponegoro', start: '2026-11-15T08:00', end: '2026-11-16T08:00', days: 1, total: 95000, fine: 0, status: 'Dibatalkan', payment: 'Belum Lunas' },
-    { id: 'TRX-010', customer: 'Fajar Ramadhan', phone: '0821-4455-6677', motor: 'Yamaha NMAX', plate: 'N 4421 MN', branch: 'Malang · Klojen', start: '2026-11-12T08:00', end: '2026-11-14T08:00', days: 2, total: 250000, fine: 40000, status: 'Selesai', payment: 'Lunas' },
-    { id: 'TRX-011', customer: 'Rizky Pratama', phone: '0812-3344-5566', motor: 'Honda Scoopy', plate: 'N 2234 AB', branch: 'Batu · Sarimun', start: '2026-11-23T16:00', end: '2026-11-25T16:00', days: 2, total: 180000, fine: 0, status: 'Dalam Penyewaan', payment: 'Lunas' },
-    { id: 'TRX-012', customer: 'Valentina Alexsandra', phone: '0811-2345-6789', motor: 'Honda Beat Deluxe', plate: 'N 1234 KZ', branch: 'Malang · Lowokwaru', start: '2026-11-24T09:00', end: '2026-11-25T09:00', days: 1, total: 83000, fine: 0, status: 'Menunggu Verifikasi', payment: 'Belum Lunas' },
-    { id: 'TRX-013', customer: 'Nadia Putri', phone: '0857-9911-2233', motor: 'Honda Vario 125', plate: 'N 3234 CD', branch: 'Batu · Diponegoro', start: '2026-11-24T11:00', end: '2026-11-26T11:00', days: 2, total: 190000, fine: 0, status: 'Dalam Penyewaan', payment: 'Lunas' },
-    { id: 'TRX-014', customer: 'Fajar Ramadhan', phone: '0821-4455-6677', motor: 'Yamaha NMAX', plate: 'N 4421 MN', branch: 'Malang · Klojen', start: '2026-11-22T08:00', end: '2026-11-25T08:00', days: 3, total: 375000, fine: 60000, status: 'Dalam Penyewaan', payment: 'Lunas' },
-    { id: 'TRX-015', customer: 'Dewi Kartika', phone: '0813-2211-8899', motor: 'Honda Beat Street', plate: 'N 5512 KP', branch: 'Malang · Lowokwaru', start: '2026-11-21T10:00', end: '2026-11-24T10:00', days: 3, total: 249000, fine: 20000, status: 'Selesai', payment: 'Lunas' },
-    { id: 'TRX-016', customer: 'Budi Santoso', phone: '0812-8888-7777', motor: 'Honda Beat', plate: 'N 6610 BS', branch: 'Batu · Sarimun', start: '2026-11-10T07:00', end: '2026-11-12T07:00', days: 2, total: 140000, fine: 300000, status: 'Selesai', payment: 'Lunas' }
+    { id: 'TRX-001', customer: 'Hash Aurelia', phone: '081123456789', motor: 'Honda Vario 125 Street 2024', plate: 'N 4421 MN', branch: 'Malang · Lowokwaru', start: '2026-10-18T09:00', end: '2026-10-19T09:00', days: 1, total: 83000, fine: 0, status: 'Dalam Penyewaan', payment: 'Lunas' },
+    { id: 'TRX-002', customer: 'Reyna Putri', phone: '081233445566', motor: 'Honda Beat Deluxe 2023/2024', plate: 'N 2234 AB', branch: 'Malang · Klojen', start: '2026-10-19T09:00', end: '2026-10-21T09:00', days: 2, total: 130000, fine: 0, status: 'Dalam Penyewaan', payment: 'Lunas' },
+    { id: 'TRX-003', customer: 'Jett Oktavia', phone: '085799112233', motor: 'Honda Beat Deluxe 2026', plate: 'N 1234 KZ', branch: 'Batu · Sarimun', start: '2026-10-20T09:00', end: '2026-10-22T09:00', days: 2, total: 150000, fine: 0, status: 'Dalam Penyewaan', payment: 'Lunas' },
+    { id: 'TRX-004', customer: 'Phoenix Saputra', phone: '082144556677', motor: 'Honda Beat Street 2024', plate: 'N 3234 CD', branch: 'Batu · Diponegoro', start: '2026-10-21T09:00', end: '2026-10-23T09:00', days: 2, total: 180000, fine: 0, status: 'Selesai', payment: 'Lunas' },
+    { id: 'TRX-005', customer: 'Sova Mahendra', phone: '081322118899', motor: 'Honda Beat Street 2025', plate: 'N 5512 KP', branch: 'Malang · Lowokwaru', start: '2026-10-22T09:00', end: '2026-10-24T09:00', days: 2, total: 200000, fine: 0, status: 'Selesai', payment: 'Lunas' },
+    { id: 'TRX-006', customer: 'Omen Blackwood', phone: '081288887777', motor: 'Honda Scoopy Prestige 2023', plate: 'N 6610 BS', branch: 'Batu · Sarimun', start: '2026-10-23T09:00', end: '2026-10-24T09:00', days: 1, total: 83000, fine: 0, status: 'Dalam Penyewaan', payment: 'Lunas' },
+    { id: 'TRX-007', customer: 'Raze Oktaviani', phone: '081355667788', motor: 'Honda Vario CBS 2023', plate: 'N 7718 VQ', branch: 'Batu · Diponegoro', start: '2026-10-24T09:00', end: '2026-10-26T09:00', days: 2, total: 130000, fine: 0, status: 'Dalam Penyewaan', payment: 'Lunas' },
+    { id: 'TRX-008', customer: 'Chamber Alfarizi', phone: '081977665544', motor: 'Honda Vario ABS 2022', plate: 'N 8821 KZ', branch: 'Malang · Klojen', start: '2026-10-25T09:00', end: '2026-10-27T09:00', days: 2, total: 150000, fine: 0, status: 'Dalam Penyewaan', payment: 'Lunas' },
+    { id: 'TRX-009', customer: 'Yoru Maulana', phone: '081977665545', motor: 'Honda Trial by CRF 2024', plate: 'N 9930 AB', branch: 'Malang · Lowokwaru', start: '2026-10-26T09:00', end: '2026-10-28T09:00', days: 2, total: 180000, fine: 0, status: 'Selesai', payment: 'Lunas' },
+    { id: 'TRX-010', customer: 'Sage Anggraini', phone: '081234567890', motor: 'Honda Beat Deluxe 2021/2022', plate: 'N 1144 MN', branch: 'Batu · Diponegoro', start: '2026-10-27T09:00', end: '2026-10-29T09:00', days: 2, total: 200000, fine: 0, status: 'Selesai', payment: 'Lunas' },
+    { id: 'TRX-011', customer: 'Skye Maharani', phone: '081234567891', motor: 'Honda Vario 125 Street 2024', plate: 'N 2255 AB', branch: 'Malang · Lowokwaru', start: '2026-10-28T09:00', end: '2026-10-29T09:00', days: 1, total: 83000, fine: 0, status: 'Dalam Penyewaan', payment: 'Lunas' },
+    { id: 'TRX-012', customer: 'Neon Safira', phone: '081234567892', motor: 'Honda Vario 125 Street 2024', plate: 'N 3366 CD', branch: 'Malang · Klojen', start: '2026-10-19T09:00', end: '2026-10-21T09:00', days: 2, total: 130000, fine: 0, status: 'Dalam Penyewaan', payment: 'Lunas' },
+    { id: 'TRX-013', customer: 'Astra Valencia', phone: '081234567893', motor: 'Honda Vario 125 Street 2024', plate: 'N 4477 MN', branch: 'Batu · Sarimun', start: '2026-10-20T09:00', end: '2026-10-22T09:00', days: 2, total: 150000, fine: 0, status: 'Dalam Penyewaan', payment: 'Lunas' }
   ];
 
   const motorsSeed = [
@@ -276,8 +301,27 @@
       const r = returns.find(x => x.id === selectedId);
       r.status = 'Selesai';
       writeLS(LS_RETURN, returns);
+      const late = lateInfo(
+        document.getElementById('returnDeadline')?.value || r.deadline,
+        document.getElementById('returnActual')?.value || r.returnAt,
+        r.lateRate
+      );
+      const damage = Math.max(0, Number(document.getElementById('fineDamage')?.value || 0));
+      const region = document.getElementById('fineRegion')?.checked ? 300000 : 0;
+      const finalFine = late.amount + region + damage;
+      syncFinishedRental(selectedId, finalFine);
+      const invoice = {
+        id: r.id, customer: r.customer, phone: r.phone,
+        motor: `${r.motor} (${r.plate})`, date: fmtDateTime(r.start),
+        duration: `${r.days || 1} Hari`, pickup: 'Rental Motor RYOKOU - Malang',
+        subtotal: money(r.rentTotal), service: money(10000), fine: money(finalFine),
+        total: money(Number(r.rentTotal) + finalFine + 10000),
+        paymentMethod: 'QRIS', paymentStatus: 'Lunas'
+      };
+      if (window.RyokouStore) window.RyokouStore.saveInvoice(invoice);
+      else writeLS('ryokouInvoiceData', invoice);
       renderTable(); renderStats();
-      toast('Pengembalian ' + selectedId + ' selesai. Status motor diperbarui menjadi Tersedia.');
+      toast('Pengembalian ' + selectedId + ' selesai. Transaksi, invoice, dan riwayat ikut diperbarui.');
     });
     document.getElementById('resetReturnBtn')?.addEventListener('click', () => {
       draft = {}; if (selectedId) { const r = returns.find(x => x.id === selectedId); if (r) renderDetail(Object.assign({}, r, { returnAt: '' })); }
@@ -386,6 +430,23 @@
     document.getElementById('rpHistoryNext')?.addEventListener('click', () => { page++; renderTable(); });
     document.querySelectorAll('[data-page-number]').forEach(btn => btn.addEventListener('click', () => { page = Number(btn.dataset.pageNumber); renderTable(); }));
     tbody?.addEventListener('click', e => {
+      if (e.target.closest('a[href="13.invoice.html"]')) {
+        const row = e.target.closest('tr[data-id]');
+        const rec = rentals.find(x => x.id === row?.dataset.id);
+        if (rec) {
+          const invoice = {
+            id: rec.id, customer: rec.customer, phone: rec.phone, motor: rec.motor,
+            date: fmtDateTime(rec.start), duration: `${rec.days} Hari`,
+            pickup: 'Rental Motor RYOKOU - Malang', subtotal: money(rec.total),
+            service: money(10000), fine: money(rec.fine),
+            total: money(Number(rec.total) + Number(rec.fine) + 10000),
+            paymentMethod: 'QRIS', paymentStatus: rec.payment
+          };
+          if (window.RyokouStore) window.RyokouStore.saveInvoice(invoice);
+          else writeLS('ryokouInvoiceData', invoice);
+        }
+        return;
+      }
       const btn = e.target.closest('[data-detail], tr[data-id]');
       const r = rentals.find(x => x.id === (btn?.dataset.detail || btn?.dataset.id));
       if (!r) return;

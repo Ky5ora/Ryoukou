@@ -83,3 +83,33 @@ body {
     pointer-events: none;
   }
 }
+
+/* ==================== DRAWER MOBILE ==================== */
+#sidebar .sidebar-label,
+#sidebar .sidebar-section-title {
+  transition: opacity 0.18s ease;
+}
+
+@media (max-width: 1023.98px) {
+  #sidebar {
+    width: min(272px, 86vw);
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #sidebar .sidebar-section-title {
+    opacity: 1;
+  }
+
+  body.ryokou-sidebar-locked {
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 1024px) {
+  #sidebar {
+    height: 100vh;
+  }
+}
