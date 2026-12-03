@@ -43,11 +43,18 @@
 }
 
 /* Styling Kotak OTP */
+.otp-inputs-container {
+    width: 100%;
+}
+
 .otp-box {
-    width: 45px;
-    height: 50px;
+    width: 46px;
+    height: 52px;
+    padding: 0 !important;
+    line-height: 1;
+    min-width: 0;
     text-align: center;
-    font-size: 1.25rem;
+    font-size: 1.3rem !important;
     border-radius: 10px;
 }
 
@@ -153,13 +160,20 @@
     }
 
     .otp-page-wrapper {
-        padding-top: 70px !important;
+        padding-top: 76px !important;
+    }
+
+    .otp-inputs-container {
+        gap: 6px !important;
     }
 
     .otp-box {
-        width: 38px;
-        height: 45px;
-        font-size: 1.1rem;
+        flex: 1 1 0;
+        width: auto;
+        max-width: 46px;
+        height: 46px;
+        padding: 0 !important;
+        font-size: 1.15rem !important;
     }
 
     .hero-section {
@@ -203,5 +217,16 @@
     .btn-dark-custom {
         padding: 9px;
         font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .otp-inputs-container {
+        gap: 4px !important;
+    }
+
+    .otp-box {
+        height: 42px;
+        font-size: 1.05rem !important;
     }
 }

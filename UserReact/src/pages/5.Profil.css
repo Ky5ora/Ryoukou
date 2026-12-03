@@ -1,51 +1,287 @@
 .profil-page .profil-card {
     background-color: #ffffff;
     border: 1px solid #E2E8F0;
-    border-radius: 20px;
-    padding: 28px;
+    border-radius: 22px;
+    padding: 26px;
     box-shadow: 0 6px 24px rgba(16, 70, 82, 0.04);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ================= KARTU KIRI: COVER & AVATAR INTERAKTIF ================= */
+.profil-page .profil-showcase-card {
+    background-color: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(16, 70, 82, 0.04);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.profil-page .profil-cover-banner {
+    height: 112px;
+    flex-shrink: 0;
+    background: linear-gradient(125deg, #104652 0%, #0E4B5B 58%, #085a6b 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.profil-page .profil-cover-banner::before {
+    content: '';
+    position: absolute;
+    top: -35px;
+    right: -25px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(246, 208, 87, 0.28) 0%, transparent 70%);
+}
+
+.profil-page .profil-cover-banner::after {
+    content: '';
+    position: absolute;
+    bottom: -45px;
+    left: -20px;
+    width: 130px;
+    height: 130px;
+    border: 18px solid rgba(255, 255, 255, 0.06);
+    border-radius: 50%;
+}
+
+.profil-page .profil-cover-tag {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background-color: rgba(246, 208, 87, 0.95);
+    color: #104652;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 4px 10px;
+    border-radius: 50px;
+    z-index: 2;
+}
+
+.profil-page .profil-showcase-body {
+    padding: 0 24px 26px 24px;
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.profil-page .profil-avatar-wrapper {
+    width: 114px;
+    height: 114px;
+    margin: -57px auto 12px auto;
+    position: relative;
+    z-index: 3;
 }
 
 .profil-page .profil-avatar-circle {
-    width: 112px;
-    height: 112px;
+    width: 114px;
+    height: 114px;
     border-radius: 50%;
-    background-color: #F8FAFC;
-    border: 2px solid #E2E8F0;
+    background: linear-gradient(145deg, #F8FAFC 0%, #E2E8F0 100%);
+    border: 4px solid #ffffff;
+    box-shadow: 0 8px 20px rgba(16, 70, 82, 0.14);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 16px auto;
+    overflow: hidden;
+    cursor: pointer;
     position: relative;
+    transition: transform 0.22s ease;
+}
+
+.profil-page .profil-avatar-circle:hover {
+    transform: scale(1.03);
+}
+
+.profil-page .profil-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profil-page .profil-avatar-initials {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: #104652;
+    letter-spacing: 1px;
+    user-select: none;
+}
+
+.profil-page .profil-avatar-hover-mask {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(16, 70, 82, 0.72);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.profil-page .profil-avatar-circle:hover .profil-avatar-hover-mask {
+    opacity: 1;
+}
+
+.profil-page .btn-avatar-camera {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #F6D057;
+    color: #104652;
+    border: 3px solid #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.profil-page .btn-avatar-camera:hover {
+    background-color: #104652;
+    color: #ffffff;
+    transform: scale(1.08);
+}
+
+.profil-page .btn-hapus-foto {
+    background: none;
+    border: none;
+    color: #DC2626;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    transition: background-color 0.15s ease;
+}
+
+.profil-page .btn-hapus-foto:hover {
+    background-color: #FEF2F2;
+    text-decoration: underline;
 }
 
 .profil-page .badge-verified-pill {
-    display: block;
-    width: 100%;
-    background-color: #104652;
-    color: #ffffff;
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 9px 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: rgba(16, 70, 82, 0.08);
+    color: #104652;
+    border: 1px solid rgba(16, 70, 82, 0.16);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 6px 16px;
     border-radius: 50px;
-    text-align: center;
+}
+
+/* ================= MINI STATS GRID ================= */
+.profil-page .profil-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.profil-page .profil-stat-box {
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 10px 6px;
+    transition: all 0.2s ease;
+}
+
+.profil-page .profil-stat-box:hover {
+    border-color: rgba(16, 70, 82, 0.3);
+    background-color: #ffffff;
+}
+
+.profil-page .profil-stat-value {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #104652;
+    line-height: 1.2;
+}
+
+.profil-page .profil-stat-label {
+    font-size: 0.66rem;
+    color: #64748B;
+    font-weight: 500;
+    margin-top: 2px;
 }
 
 .profil-page .profil-meta-list {
     border-top: 1px solid #E2E8F0;
     padding-top: 16px;
-    margin-top: 18px;
+    margin-top: auto;
     text-align: left;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     color: #475569;
 }
 
+/* ================= TAB NAVIGASI INTERAKTIF ================= */
+.profil-page .profil-tabs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 6px;
+    margin-bottom: 22px;
+}
+
+.profil-page .profil-tab-btn {
+    flex: 1;
+    min-width: 140px;
+    border: none;
+    background: transparent;
+    color: #64748B;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.profil-page .profil-tab-btn:hover {
+    color: #104652;
+    background-color: rgba(16, 70, 82, 0.05);
+}
+
+.profil-page .profil-tab-btn.active {
+    background-color: #104652;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(16, 70, 82, 0.18);
+}
+
+/* ================= FORM INPUT & PASSWORD STRENGTH ================= */
 .profil-page .profil-input {
     background-color: #F8FAFC;
     border: 1px solid #E2E8F0;
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 10px 14px;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     color: #1E293B;
     transition: all 0.2s ease;
 }
@@ -56,6 +292,101 @@
     box-shadow: 0 0 0 3px rgba(16, 70, 82, 0.1);
 }
 
+.profil-page .btn-toggle-sandi {
+    border: 1px solid #E2E8F0;
+    border-left: none;
+    background-color: #F8FAFC;
+    color: #475569;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 0 12px 12px 0;
+    padding: 0 14px;
+    transition: all 0.15s ease;
+}
+
+.profil-page .btn-toggle-sandi:hover {
+    background-color: #E2E8F0;
+    color: #104652;
+}
+
+.profil-page .strength-bar-track {
+    height: 6px;
+    background-color: #E2E8F0;
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+.profil-page .strength-bar-fill {
+    height: 100%;
+    border-radius: 50px;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+/* ================= DOKUMEN PENYEWA & CHECKLIST ================= */
+.profil-page .dokumen-upload-box {
+    background-color: #F8FAFC;
+    border: 1px dashed #CBD5E1;
+    border-radius: 14px;
+    padding: 13px 16px;
+    transition: all 0.2s ease;
+}
+
+.profil-page .dokumen-upload-box.uploaded {
+    border-style: solid;
+    border-color: rgba(22, 163, 74, 0.35);
+    background-color: #F0FDF4;
+}
+
+.profil-page .btn-upload-dokumen {
+    background-color: #104652;
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.profil-page .btn-upload-dokumen:hover {
+    background-color: #064552;
+    color: #ffffff;
+}
+
+.profil-page .checklist-item-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 14px;
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+}
+
+.profil-page .checklist-status-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.profil-page .checklist-status-dot.done {
+    background-color: #DCFCE7;
+    color: #15803D;
+}
+
+.profil-page .checklist-status-dot.pending {
+    background-color: #FEF3C7;
+    color: #B45309;
+}
+
+/* ================= TOMBOL AKSI ================= */
 .profil-page .btn-simpan-profil {
     background-color: #104652;
     color: #ffffff;
@@ -71,21 +402,58 @@
     background-color: #064552;
     color: #ffffff;
     transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(16, 70, 82, 0.2);
+    box-shadow: 0 6px 16px rgba(16, 70, 82, 0.22);
+}
+
+.profil-page .btn-reset-profil {
+    background-color: #ffffff;
+    color: #475569;
+    border: 1px solid #CBD5E1;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.profil-page .btn-reset-profil:hover {
+    background-color: #F1F5F9;
+    color: #1E293B;
+}
+
+@media (max-width: 991.98px) {
+    .profil-page .profil-meta-list {
+        margin-top: 18px;
+    }
 }
 
 @media (max-width: 767.98px) {
     .profil-page .profil-card {
         padding: 20px 18px;
-        border-radius: 16px;
+        border-radius: 18px;
     }
 
+    .profil-page .profil-showcase-body {
+        padding: 0 18px 20px 18px;
+    }
+
+    .profil-page .profil-avatar-wrapper,
     .profil-page .profil-avatar-circle {
-        width: 92px;
-        height: 92px;
+        width: 98px;
+        height: 98px;
     }
 
-    .profil-page .btn-simpan-profil {
+    .profil-page .profil-avatar-wrapper {
+        margin-top: -49px;
+    }
+
+    .profil-page .profil-tab-btn {
+        min-width: 100%;
+        justify-content: flex-start;
+    }
+
+    .profil-page .btn-simpan-profil,
+    .profil-page .btn-reset-profil {
         width: 100%;
     }
 }

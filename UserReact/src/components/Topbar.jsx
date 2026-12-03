@@ -1,16 +1,51 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
+function ambilDataProfilTopbar() {
+  let daftarAkun = [];
+  try {
+    daftarAkun = JSON.parse(localStorage.getItem('databaseAkun')) || [];
+  } catch {
+    daftarAkun = [];
+  }
+
+  const emailAktif = localStorage.getItem('emailPengguna') || '';
+  const akunDb =
+    daftarAkun.find((a) => a.email?.toLowerCase() === emailAktif.toLowerCase()) || {};
+
+  const nama =
+    localStorage.getItem('namaPengguna') ||
+    localStorage.getItem('username') ||
+    akunDb.nama ||
+    '';
+
+  const fotoProfil =
+    localStorage.getItem('fotoProfilPengguna') || akunDb.fotoProfil || '';
+
+  return { nama, fotoProfil };
+}
+
+function getInisialNama(nama = '') {
+  const parts = nama.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'RY';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[1][0]).toUpperCase();
+}
+
 export default function Topbar({ searchQuery = '', setSearchQuery = () => {} }) {
   const location = useLocation();
   const [adaNotifBaru, setAdaNotifBaru] = useState(
     localStorage.getItem('adaNotifikasiBaru') === 'true'
   );
+  const [profilAktif, setProfilAktif] = useState(() => ambilDataProfilTopbar());
+  const [errFotoProfil, setErrFotoProfil] = useState(false);
   const [errIconSearch, setErrIconSearch] = useState(false);
   const [errIconTunda, setErrIconTunda] = useState(false);
 
   const isLoggedIn = Boolean(
-    localStorage.getItem('namaPengguna') || localStorage.getItem('username')
+    localStorage.getItem('namaPengguna') ||
+      localStorage.getItem('username') ||
+      profilAktif.nama
   );
 
   const isDashboard = location.pathname === '/dashboard' || location.pathname === '/';
@@ -33,6 +68,37 @@ export default function Topbar({ searchQuery = '', setSearchQuery = () => {} }) 
     };
   }, []);
 
+  useEffect(() => {
+    const syncProfil = () => {
+      setErrFotoProfil(false);
+      setProfilAktif(ambilDataProfilTopbar());
+    };
+
+    const syncPreviewNama = (e) => {
+      const namaPreview = e?.detail?.nama;
+      if (typeof namaPreview === 'string') {
+        setProfilAktif((prev) => ({
+          ...prev,
+          nama: namaPreview,
+        }));
+      }
+    };
+
+    window.addEventListener('storage', syncProfil);
+    window.addEventListener('profilUpdated', syncProfil);
+    window.addEventListener('profilPreviewUpdated', syncPreviewNama);
+    return () => {
+      window.removeEventListener('storage', syncProfil);
+      window.removeEventListener('profilUpdated', syncProfil);
+      window.removeEventListener('profilPreviewUpdated', syncPreviewNama);
+    };
+  }, []);
+
+  // Pastikan data kembali sinkron dengan localStorage saat berpindah halaman
+  useEffect(() => {
+    setProfilAktif(ambilDataProfilTopbar());
+  }, [location.pathname]);
+
   let placeholderText = 'Cari motor terlaris...';
   if (location.pathname.includes('/katalog')) {
     placeholderText = 'Pencarian Motor...';
@@ -41,6 +107,8 @@ export default function Topbar({ searchQuery = '', setSearchQuery = () => {} }) 
   } else if (location.pathname.includes('/riwayat')) {
     placeholderText = 'Cari Riwayat Sewa...';
   }
+
+  const punyaFoto = Boolean(profilAktif.fotoProfil && !errFotoProfil);
 
   return (
     <div className="topbar-wrapper mb-3 mb-md-4">
@@ -137,17 +205,38 @@ export default function Topbar({ searchQuery = '', setSearchQuery = () => {} }) 
 
               <Link
                 to="/profil"
-                className="d-flex align-items-center justify-content-center bg-white rounded-circle border p-1 shadow-sm text-decoration-none"
-                style={{ width: '40px', height: '40px', minWidth: '40px' }}
-                title="Profil Pengguna"
+                className="d-flex align-items-center justify-content-center rounded-circle border shadow-sm text-decoration-none overflow-hidden p-0"
+                style={{
+                  width: '40px',
+                  height: '40px',
+                  minWidth: '40px',
+                  background: punyaFoto
+                    ? '#ffffff'
+                    : 'linear-gradient(145deg, #F8FAFC 0%, #E2E8F0 100%)',
+                  borderColor: punyaFoto ? '#104652' : 'rgba(16, 70, 82, 0.25)',
+                }}
+                title={profilAktif.nama ? `Profil (${profilAktif.nama})` : 'Profil Pengguna'}
               >
-                <img
-                  src="/assets/icon-profil-user.svg"
-                  width="28"
-                  height="28"
-                  className="rounded-circle object-fit-cover"
-                  alt="Profil"
-                />
+                {punyaFoto ? (
+                  <img
+                    src={profilAktif.fotoProfil}
+                    alt={profilAktif.nama || 'Foto Profil'}
+                    className="w-100 h-100 rounded-circle object-fit-cover"
+                    onError={() => setErrFotoProfil(true)}
+                  />
+                ) : (
+                  <span
+                    className="user-select-none"
+                    style={{
+                      fontSize: '0.84rem',
+                      fontWeight: 800,
+                      color: '#104652',
+                      letterSpacing: '0.5px',
+                    }}
+                  >
+                    {getInisialNama(profilAktif.nama)}
+                  </span>
+                )}
               </Link>
             </div>
           )}

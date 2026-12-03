@@ -218,7 +218,7 @@ export default function MasukkanOTP() {
                             key={idx}
                             ref={(el) => (inputRefs.current[idx] = el)}
                             type="text"
-                            className="form-control form-control-custom otp-box text-center fw-bold fs-4"
+                            className="form-control form-control-custom otp-box text-center fw-bold"
                             maxLength={1}
                             pattern="[0-9]"
                             inputMode="numeric"

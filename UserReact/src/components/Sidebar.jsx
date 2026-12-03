@@ -27,6 +27,9 @@ export default function Sidebar() {
     Boolean(localStorage.getItem('namaPengguna') || localStorage.getItem('username'))
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [desktopCollapsed, setDesktopCollapsed] = useState(
+    () => localStorage.getItem('ryokou_sidebar_collapsed') === 'true'
+  );
   const [showModalLogin, setShowModalLogin] = useState(false);
 
   useEffect(() => {
@@ -43,6 +46,14 @@ export default function Sidebar() {
       window.removeEventListener('authUpdated', syncAuth);
     };
   }, [location.pathname]);
+
+  useEffect(() => {
+    localStorage.setItem('ryokou_sidebar_collapsed', String(desktopCollapsed));
+    document.body.classList.toggle('sidebar-collapsed', desktopCollapsed);
+    window.dispatchEvent(
+      new CustomEvent('sidebarToggle', { detail: { collapsed: desktopCollapsed } })
+    );
+  }, [desktopCollapsed]);
 
   const handleRestrictedMenuClick = (e) => {
     if (!isLoggedIn) {
@@ -66,17 +77,18 @@ export default function Sidebar() {
     window.location.reload();
   };
 
-  const renderMenuLinks = () => (
+  const renderMenuLinks = (isCollapsed = false) => (
     <ul className="nav flex-column">
       {/* 1. Dashboard (Selalu Tampil) */}
       <li className="nav-item">
         <NavLink
           to="/dashboard"
+          title={isCollapsed ? 'Dashboard' : undefined}
           onClick={() => setMobileMenuOpen(false)}
           className={({ isActive }) =>
-            `nav-link d-flex align-items-center gap-3 ${
-              isActive || location.pathname === '/' ? 'active' : ''
-            }`
+            `nav-link d-flex align-items-center ${
+              isCollapsed ? 'justify-content-center px-0' : 'gap-3'
+            } ${isActive || location.pathname === '/' ? 'active' : ''}`
           }
         >
           <SidebarIcon
@@ -87,7 +99,7 @@ export default function Sidebar() {
               </svg>
             }
           />
-          <span>Dashboard</span>
+          {!isCollapsed && <span>Dashboard</span>}
         </NavLink>
       </li>
 
@@ -95,9 +107,12 @@ export default function Sidebar() {
       <li className="nav-item">
         <NavLink
           to="/katalog"
+          title={isCollapsed ? 'Katalog Motor' : undefined}
           onClick={() => setMobileMenuOpen(false)}
           className={({ isActive }) =>
-            `nav-link d-flex align-items-center gap-3 ${isActive ? 'active' : ''}`
+            `nav-link d-flex align-items-center ${
+              isCollapsed ? 'justify-content-center px-0' : 'gap-3'
+            } ${isActive ? 'active' : ''}`
           }
         >
           <SidebarIcon
@@ -120,7 +135,7 @@ export default function Sidebar() {
               </svg>
             }
           />
-          <span>Katalog Motor</span>
+          {!isCollapsed && <span>Katalog Motor</span>}
         </NavLink>
       </li>
 
@@ -129,9 +144,12 @@ export default function Sidebar() {
         <li className="nav-item">
           <NavLink
             to="/info-penyewaan"
+            title={isCollapsed ? 'Info Penyewaan' : undefined}
             onClick={() => setMobileMenuOpen(false)}
             className={({ isActive }) =>
-              `nav-link d-flex align-items-center gap-3 ${isActive ? 'active' : ''}`
+              `nav-link d-flex align-items-center ${
+                isCollapsed ? 'justify-content-center px-0' : 'gap-3'
+              } ${isActive ? 'active' : ''}`
             }
           >
             <SidebarIcon
@@ -143,7 +161,7 @@ export default function Sidebar() {
                 </svg>
               }
             />
-            <span>Info Penyewaan</span>
+            {!isCollapsed && <span>Info Penyewaan</span>}
           </NavLink>
         </li>
       )}
@@ -153,9 +171,12 @@ export default function Sidebar() {
         <li className="nav-item">
           <NavLink
             to="/riwayat"
+            title={isCollapsed ? 'Riwayat Aktivitas' : undefined}
             onClick={() => setMobileMenuOpen(false)}
             className={({ isActive }) =>
-              `nav-link d-flex align-items-center gap-3 ${isActive ? 'active' : ''}`
+              `nav-link d-flex align-items-center ${
+                isCollapsed ? 'justify-content-center px-0' : 'gap-3'
+              } ${isActive ? 'active' : ''}`
             }
           >
             <SidebarIcon
@@ -168,7 +189,7 @@ export default function Sidebar() {
                 </svg>
               }
             />
-            <span>Riwayat Aktivitas</span>
+            {!isCollapsed && <span>Riwayat Aktivitas</span>}
           </NavLink>
         </li>
       )}
@@ -177,9 +198,12 @@ export default function Sidebar() {
       <li className="nav-item">
         <NavLink
           to="/pengaturan"
+          title={isCollapsed ? 'Pengaturan' : undefined}
           onClick={handleRestrictedMenuClick}
           className={({ isActive }) =>
-            `nav-link d-flex align-items-center gap-3 ${isActive && isLoggedIn ? 'active' : ''}`
+            `nav-link d-flex align-items-center ${
+              isCollapsed ? 'justify-content-center px-0' : 'gap-3'
+            } ${isActive && isLoggedIn ? 'active' : ''}`
           }
         >
           <SidebarIcon
@@ -191,7 +215,7 @@ export default function Sidebar() {
               </svg>
             }
           />
-          <span>Pengaturan</span>
+          {!isCollapsed && <span>Pengaturan</span>}
         </NavLink>
       </li>
     </ul>
@@ -272,7 +296,7 @@ export default function Sidebar() {
             <div className="offcanvas-body d-flex flex-column justify-content-between p-3">
               <div>
                 <div className="sidebar-menu-label">NAVIGASI</div>
-                {renderMenuLinks()}
+                {renderMenuLinks(false)}
               </div>
 
               {isLoggedIn && (
@@ -311,46 +335,84 @@ export default function Sidebar() {
       )}
 
       {/* ================= SIDEBAR DESKTOP ================= */}
-      <aside className="sidebar d-none d-md-flex flex-column justify-content-between p-3">
+      <aside
+        className={`sidebar d-none d-md-flex flex-column justify-content-between ${
+          desktopCollapsed ? 'p-2 collapsed' : 'p-3'
+        }`}
+        style={{
+          width: desktopCollapsed ? '82px' : undefined,
+          minWidth: desktopCollapsed ? '82px' : undefined,
+          transition: 'width 0.25s ease, min-width 0.25s ease, padding 0.25s ease',
+        }}
+      >
         <div>
           {/* Kotak Brand RYOKOU */}
-          <div className="sidebar-brand-box d-flex align-items-center justify-content-between mb-4">
+          <div
+            className={`sidebar-brand-box d-flex align-items-center mb-4 ${
+              desktopCollapsed
+                ? 'flex-column justify-content-center gap-2 py-2 px-1'
+                : 'justify-content-between'
+            }`}
+          >
             <Link
               to="/dashboard"
+              title="Dashboard RYOKOU"
               className="d-flex align-items-center gap-2 text-decoration-none"
             >
-              <img src="/assets/1.logo-Ryokou.png" width="38" alt="Logo RYOKOU" />
-              <div>
-                <div
-                  className="fw-bold lh-1"
-                  style={{ color: '#F6D057', fontSize: '1rem', letterSpacing: '0.5px' }}
-                >
-                  RYOKOU
+              <img
+                src="/assets/1.logo-Ryokou.png"
+                width={desktopCollapsed ? '34' : '38'}
+                alt="Logo RYOKOU"
+              />
+              {!desktopCollapsed && (
+                <div>
+                  <div
+                    className="fw-bold lh-1"
+                    style={{ color: '#F6D057', fontSize: '1rem', letterSpacing: '0.5px' }}
+                  >
+                    RYOKOU
+                  </div>
+                  <div
+                    className="text-white-50 mt-1"
+                    style={{ fontSize: '0.62rem', letterSpacing: '1.1px' }}
+                  >
+                    RENTAL MOTOR
+                  </div>
                 </div>
-                <div
-                  className="text-white-50 mt-1"
-                  style={{ fontSize: '0.62rem', letterSpacing: '1.1px' }}
-                >
-                  RENTAL MOTOR
-                </div>
-              </div>
+              )}
             </Link>
 
-            <span
-              className="d-inline-flex align-items-center justify-content-center rounded-3 border border-white border-opacity-10 text-white-50"
-              style={{ width: '30px', height: '30px', backgroundColor: 'rgba(255,255,255,0.05)' }}
+            <button
+              type="button"
+              onClick={() => setDesktopCollapsed((prev) => !prev)}
+              title={desktopCollapsed ? 'Perlebar Sidebar' : 'Perkecil Sidebar'}
+              aria-label={desktopCollapsed ? 'Perlebar Sidebar' : 'Perkecil Sidebar'}
+              aria-expanded={!desktopCollapsed}
+              className="btn p-0 d-inline-flex align-items-center justify-content-center rounded-3 border border-white border-opacity-10 text-white-50"
+              style={{
+                width: '30px',
+                height: '30px',
+                backgroundColor: 'rgba(255,255,255,0.08)',
+                cursor: 'pointer',
+              }}
             >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <line x1="4" y1="7" x2="20" y2="7" />
                 <line x1="4" y1="12" x2="20" y2="12" />
                 <line x1="4" y1="17" x2="20" y2="17" />
               </svg>
-            </span>
+            </button>
           </div>
 
           {/* Label & Daftar Menu Navigasi */}
-          <div className="sidebar-menu-label">NAVIGASI</div>
-          {renderMenuLinks()}
+          <div
+            className={`sidebar-menu-label ${
+              desktopCollapsed ? 'text-center px-0' : ''
+            }`}
+          >
+            {desktopCollapsed ? '•••' : 'NAVIGASI'}
+          </div>
+          {renderMenuLinks(desktopCollapsed)}
         </div>
 
         {/* Tombol Keluar (Hanya Tampil Jika Sudah Login) */}
@@ -359,7 +421,10 @@ export default function Sidebar() {
             <a
               href="#keluar"
               onClick={handleLogout}
-              className="nav-link d-flex align-items-center gap-3 text-white-50"
+              title={desktopCollapsed ? 'Keluar' : undefined}
+              className={`nav-link d-flex align-items-center text-white-50 ${
+                desktopCollapsed ? 'justify-content-center px-0' : 'gap-3'
+              }`}
             >
               <SidebarIcon
                 src="/assets/icon-keluar.svg"
@@ -376,7 +441,7 @@ export default function Sidebar() {
                   </svg>
                 }
               />
-              <span>Keluar</span>
+              {!desktopCollapsed && <span>Keluar</span>}
             </a>
           </div>
         )}

@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import './8.KatalogMotor.css';
 
@@ -151,6 +151,19 @@ const DAFTAR_UNIT_KATALOG = [
   },
 ];
 
+function ambilDaftarSewaAktif() {
+  try {
+    const activeRentals = JSON.parse(localStorage.getItem('ryokou_active_rentals'));
+    if (Array.isArray(activeRentals)) return activeRentals;
+
+    const penyewaanAktif = JSON.parse(localStorage.getItem('ryokou_penyewaan_aktif'));
+    if (Array.isArray(penyewaanAktif)) return penyewaanAktif;
+  } catch {
+    // Abaikan jika JSON rusak
+  }
+  return [];
+}
+
 export default function KatalogMotor() {
   const navigate = useNavigate();
   const outletContext = useOutletContext() || {};
@@ -159,31 +172,70 @@ export default function KatalogMotor() {
 
   const [activeMerek, setActiveMerek] = useState('beat');
   const [showModalLogin, setShowModalLogin] = useState(false);
+  const [syncVersion, setSyncVersion] = useState(0);
 
   const isLoggedIn = Boolean(
     localStorage.getItem('namaPengguna') || localStorage.getItem('username')
   );
 
-  // 1. Sinkronisasi Status Motor (Tersedia -> Disewa dari LocalStorage)
+  // Dengarkan perubahan status sewa secara real-time (saat sewa baru, batal, atau dikembalikan)
+  useEffect(() => {
+    const refreshStatusUnit = () => setSyncVersion((v) => v + 1);
+
+    window.addEventListener('rentalUpdated', refreshStatusUnit);
+    window.addEventListener('storage', refreshStatusUnit);
+    window.addEventListener('focus', refreshStatusUnit);
+
+    return () => {
+      window.removeEventListener('rentalUpdated', refreshStatusUnit);
+      window.removeEventListener('storage', refreshStatusUnit);
+      window.removeEventListener('focus', refreshStatusUnit);
+    };
+  }, []);
+
+  // 1. Sinkronisasi Status Motor 2 Tahap (Cocokkan varian spesifik dulu, lalu nama umum)
   const unitDenganStatus = useMemo(() => {
-    const unitDisewa = JSON.parse(localStorage.getItem('ryokou_active_rentals')) || [];
+    const unitDisewa = ambilDaftarSewaAktif();
     const kuotaDisewa = unitDisewa.reduce((acc, u) => {
-      if (u.nama) acc[u.nama] = (acc[u.nama] || 0) + 1;
+      const key = (u.nama || u.varianNama || u.namaMotor || u.motor || '')
+        .trim()
+        .toLowerCase();
+      if (key) acc[key] = (acc[key] || 0) + 1;
       return acc;
     }, {});
 
-    return DAFTAR_UNIT_KATALOG.map((unit) => {
-      let isDisewa = false;
-      if (kuotaDisewa[unit.varianNama] > 0) {
-        kuotaDisewa[unit.varianNama]--;
-        isDisewa = true;
-      } else if (kuotaDisewa[unit.nama] > 0) {
-        kuotaDisewa[unit.nama]--;
-        isDisewa = true;
+    // Tahap 1: Cocokkan varianNama spesifik (misal: "Honda BeAT Deluxe Hitam")
+    const hasilTahap1 = DAFTAR_UNIT_KATALOG.map((unit) => {
+      const keyVarian = unit.varianNama.trim().toLowerCase();
+      if (kuotaDisewa[keyVarian] > 0) {
+        kuotaDisewa[keyVarian]--;
+        return { ...unit, isDisewa: true };
       }
-      return { ...unit, isDisewa };
+      return { ...unit, isDisewa: false };
     });
-  }, []);
+
+    // Tahap 2: Cocokkan nama umum jika masih ada sisa kuota sewa (misal: "Honda BeAT Deluxe")
+    return hasilTahap1.map((unit) => {
+      if (unit.isDisewa) return unit;
+      const keyNama = unit.nama.trim().toLowerCase();
+      if (kuotaDisewa[keyNama] > 0) {
+        kuotaDisewa[keyNama]--;
+        return { ...unit, isDisewa: true };
+      }
+      return unit;
+    });
+  }, [syncVersion]);
+
+  // Statistik ringkas unit Tersedia vs Disewa
+  const ringkasanStok = useMemo(() => {
+    const total = unitDenganStatus.length;
+    const disewa = unitDenganStatus.filter((u) => u.isDisewa).length;
+    return {
+      total,
+      disewa,
+      tersedia: total - disewa,
+    };
+  }, [unitDenganStatus]);
 
   // 2. Pencarian Dinamis & Filter Merek Motor
   const unitTampil = useMemo(() => {
@@ -216,7 +268,7 @@ export default function KatalogMotor() {
       {/* Hero Header Katalog */}
       <div className="banner-promo p-4 p-md-5 mb-4 rounded-4 text-white position-relative overflow-hidden shadow-sm">
         <div className="row align-items-center">
-          <div className="col-md-7 position-relative z-2">
+          <div className="col-md-8 position-relative z-2">
             <div className="badge-promo-gold mb-2">
               <span>⭐ KOLEKSI ARMADA TERBARU</span>
             </div>
@@ -233,10 +285,24 @@ export default function KatalogMotor() {
 
       {/* Section Filter Merek Motor */}
       <div className="mb-4">
-        <div className="d-flex align-items-center justify-content-between mb-3">
+        <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
           <h5 className="fw-bold mb-0 text-dark">Pilihan Merek Motor</h5>
-          <span className="text-muted small">Klik logo untuk memfilter</span>
+          <div className="d-flex align-items-center gap-2">
+            <span
+              className="badge rounded-pill px-3 py-2 fw-semibold"
+              style={{ backgroundColor: '#DCFCE7', color: '#166534', fontSize: '0.75rem' }}
+            >
+              ● {ringkasanStok.tersedia} Tersedia
+            </span>
+            <span
+              className="badge rounded-pill px-3 py-2 fw-semibold"
+              style={{ backgroundColor: '#FEE2E2', color: '#991B1B', fontSize: '0.75rem' }}
+            >
+              ● {ringkasanStok.disewa} Disewa
+            </span>
+          </div>
         </div>
+
         <div className="row g-2 g-md-3">
           {DAFTAR_MEREK.map((brand) => (
             <div key={brand.id} className="col-6 col-md-3">
