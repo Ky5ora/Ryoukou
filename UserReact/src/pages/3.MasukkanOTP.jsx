@@ -16,7 +16,12 @@ export default function MasukkanOTP() {
   const inputRefs = useRef([]);
 
   const otpFlow = sessionStorage.getItem('otpFlow') || 'login';
-  const targetKembali = otpFlow === 'daftar' ? '/daftar' : '/login';
+  const targetKembali =
+    otpFlow === 'daftar'
+      ? '/daftar'
+      : otpFlow === 'lupa-password'
+      ? '/verifikasi-email'
+      : '/login';
 
   const filledCount = otpValues.filter((val) => val.length === 1).length;
 
@@ -53,6 +58,11 @@ export default function MasukkanOTP() {
       }
       localStorage.removeItem('ryokou_pending_user');
       localStorage.removeItem('emailPengguna');
+      sessionStorage.removeItem('otpFlow');
+    } else if (otpFlow === 'lupa-password') {
+      localStorage.removeItem('emailReset');
+      localStorage.removeItem('emailPengguna');
+      localStorage.removeItem('tujuanSetelahOtp');
       sessionStorage.removeItem('otpFlow');
     }
   };
@@ -128,6 +138,9 @@ export default function MasukkanOTP() {
 
     if (otpFlow === 'daftar' || tujuan === '/form-data-diri') {
       navigate('/form-data-diri');
+    } else if (otpFlow === 'lupa-password' || tujuan === '/verifikasi-password') {
+      sessionStorage.removeItem('otpFlow');
+      navigate('/verifikasi-password');
     } else {
       let pendingUser = {};
       let registeredUser = {};
@@ -162,7 +175,6 @@ export default function MasukkanOTP() {
 
   return (
     <div className="otp-page-wrapper d-flex align-items-center justify-content-center min-vh-100 py-4">
-      {/* Toast OTP Mengapung di Pojok Kanan Atas */}
       <div
         key={toastAnimKey}
         className={`otp-toast-card shadow ${toastAnimKey > 0 ? 'toast-animate-down' : ''}`}
@@ -182,7 +194,6 @@ export default function MasukkanOTP() {
           <div className="col-lg-10 col-xl-9">
             <div className="card auth-card">
               <div className="row g-0">
-                {/* Kolom Form Verifikasi OTP */}
                 <div className="col-md-6 p-4 p-md-5 d-flex flex-column justify-content-center order-2 order-md-1">
                   <h4 className="fw-bold mb-2">Verifikasi OTP</h4>
                   <p className="text-muted small mb-4">
@@ -245,7 +256,6 @@ export default function MasukkanOTP() {
                   </form>
                 </div>
 
-                {/* Kolom Banner Selamat Datang */}
                 <div className="col-md-6 hero-section order-1 order-md-2">
                   <div className="hero-shape-1"></div>
                   <div className="hero-shape-2"></div>

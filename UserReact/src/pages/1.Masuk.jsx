@@ -125,11 +125,7 @@ export default function Masuk() {
                     <div className="text-center small">
                       <p className="mb-1">
                         Lupa password?{' '}
-                        <Link
-                          to="/otp"
-                          onClick={() => sessionStorage.setItem('otpFlow', 'lupa-password')}
-                          className="link-blue"
-                        >
+                        <Link to="/verifikasi-email" className="link-blue">
                           klik disini
                         </Link>
                       </p>

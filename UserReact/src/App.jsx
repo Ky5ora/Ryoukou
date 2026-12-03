@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import UserLayout from './layouts/UserLayout';
 import Masuk from './pages/1.Masuk';
+import VerifikasiEmail from './pages/1.VerifikasiEmail';
+import VerifikasiPassword from './pages/1.VerifikasiPassword';
 import Daftar from './pages/2.Daftar';
 import MasukkanOTP from './pages/3.MasukkanOTP';
 import FormDataDiri from './pages/4.FormDataDiri';
@@ -28,6 +30,8 @@ export default function App() {
       <Routes>
         {/* Halaman Layar Penuh (Tanpa Sidebar) */}
         <Route path="/login" element={<Masuk />} />
+        <Route path="/verifikasi-email" element={<VerifikasiEmail />} />
+        <Route path="/verifikasi-password" element={<VerifikasiPassword />} />
         <Route path="/daftar" element={<Daftar />} />
         <Route path="/otp" element={<MasukkanOTP />} />
         <Route path="/form-data-diri" element={<FormDataDiri />} />
