@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import './7.Dashboard.css';
 
 const STOK_ARMADA = {
@@ -127,11 +127,11 @@ const REKOMENDASI_RUTE = [
 export default function Dashboard() {
   const navigate = useNavigate();
   const leaderboardSectionRef = useRef(null);
+  const outletContext = useOutletContext() || {};
+  const keyword = outletContext.searchQuery || '';
 
-  const [keyword, setKeyword] = useState('');
   const [showModalLogin, setShowModalLogin] = useState(false);
 
-  // Cek sesi login & stok aktif dari localStorage
   const isLoggedIn = Boolean(
     localStorage.getItem('namaPengguna') || localStorage.getItem('username')
   );
@@ -140,24 +140,24 @@ export default function Dashboard() {
   const totalArmada = Object.values(STOK_ARMADA).reduce((sum, jumlah) => sum + jumlah, 0);
   const unitReadyCount = Math.max(0, totalArmada - unitDisewa.length);
 
-  // Hitung kuota unit yang sedang disewa per nama motor
+  // 1. Hitung unit aktif yang sedang disewa & sinkronisasi status Leaderboard
   const kuotaDisewa = unitDisewa.reduce((acc, u) => {
     if (u.nama) acc[u.nama] = (acc[u.nama] || 0) + 1;
     return acc;
   }, {});
 
-  // Filter pencarian cepat pada Leaderboard
+  // 2. Filter pencarian cepat pada daftar Leaderboard
   const filteredLeaderboard = DATA_LEADERBOARD.filter((item) =>
     item.nama.toLowerCase().includes(keyword.toLowerCase().trim())
   );
 
-  // Scroll halus dari Hero CTA ke header leaderboard
+  // 4. Scroll Halus Hero Button
   const handleScrollToLeaderboard = (e) => {
     e.preventDefault();
     leaderboardSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Proteksi tombol Sewa & Rekomendasi jika dalam mode Guest (belum login)
+  // 3. Cek Sesi Login & Guest Mode saat klik Sewa atau Rekomendasi Rute
   const handleProtectedAction = (e, targetPath) => {
     e.preventDefault();
     if (!isLoggedIn) {
@@ -168,7 +168,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div>
+    <div className="dashboard-page">
       {/* Banner Promo */}
       <div className="banner-promo mb-3 mb-md-4">
         <div className="row align-items-center">
@@ -216,7 +216,9 @@ export default function Dashboard() {
       <div className="row g-2 g-md-3 mb-4">
         <div className="col-6 col-md-3">
           <div className="stat-mini-card">
-            <div className="stat-icon-box">{unitReadyCount}</div>
+            <div className="stat-icon-box" id="statUnitReady">
+              {unitReadyCount}
+            </div>
             <div className="min-w-0">
               <div className="fw-bold text-dark text-truncate" style={{ fontSize: '0.84rem' }}>
                 Unit Ready
@@ -289,7 +291,7 @@ export default function Dashboard() {
       </div>
 
       {/* Konten Utama: Kiri Leaderboard Top 6, Kanan Laporan Stok & Rekomendasi */}
-      <div className="row g-3 g-md-4 align-items-stretch">
+      <div className="row g-3 g-md-4 align-items-stretch" id="gridMotor">
         <div className="col-lg-8">
           <div className="dashboard-panel h-100 d-flex flex-column">
             <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
@@ -299,27 +301,12 @@ export default function Dashboard() {
                   Berdasarkan riwayat penyewaan pelanggan
                 </span>
               </div>
-
-              {/* Input Pencarian Cepat Motor Terlaris */}
-              <div
-                className="input-group style-search rounded-pill px-3 py-1 bg-white border"
-                style={{ maxWidth: '230px' }}
-              >
-                <span className="input-group-text bg-transparent border-0 ps-0 py-0">
-                  <img src="/assets/icon-pencarian.svg" width="14" alt="icon" />
-                </span>
-                <input
-                  type="text"
-                  className="form-control border-0 bg-transparent shadow-none py-0 px-1"
-                  style={{ fontSize: '0.78rem' }}
-                  placeholder="Cari motor terlaris..."
-                  value={keyword}
-                  onChange={(e) => setKeyword(e.target.value)}
-                />
-              </div>
             </div>
 
-            <div className="d-flex flex-column gap-2 flex-grow-1 justify-content-between">
+            <div
+              className="d-flex flex-column gap-2 flex-grow-1 justify-content-between"
+              id="leaderboardList"
+            >
               {filteredLeaderboard.length > 0 ? (
                 filteredLeaderboard.map((motor) => {
                   const stokAwal = STOK_ARMADA[motor.nama] ?? 1;
@@ -330,7 +317,9 @@ export default function Dashboard() {
                   return (
                     <div
                       key={motor.rank}
-                      className={`leaderboard-item ${motor.isTop1 ? 'top-1' : ''}`}
+                      className={`leaderboard-item ${motor.isTop1 ? 'top-1' : ''} item-motor`}
+                      data-status={isHabis ? 'disewa' : 'tersedia'}
+                      data-cc={motor.cc}
                     >
                       <div className="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-sm-3">
                         <div className="d-flex align-items-center gap-2 gap-sm-3 flex-grow-1 min-w-0">
@@ -350,6 +339,8 @@ export default function Dashboard() {
                               {motor.tag && <span className="tag-terlaris">{motor.tag}</span>}
                               <span className="spec-chip">{motor.cc}</span>
                             </div>
+
+                            {/* Info Desktop */}
                             <div className="d-none d-sm-block">
                               <div className="d-flex align-items-center gap-3 mb-1">
                                 <small className="text-muted" style={{ fontSize: '0.74rem' }}>
@@ -376,6 +367,7 @@ export default function Dashboard() {
                           </div>
                         </div>
 
+                        {/* Footer Mobile + Tombol Sewa */}
                         <div className="d-flex align-items-center justify-content-between justify-content-sm-end gap-2 leaderboard-footer-mobile">
                           <div className="d-sm-none flex-grow-1 me-2">
                             <div className="d-flex align-items-center gap-2 mb-1">
@@ -402,7 +394,7 @@ export default function Dashboard() {
                           {isHabis ? (
                             <button
                               type="button"
-                              className="btn btn-secondary btn-sm disabled"
+                              className="btn btn-secondary btn-sm action-btn disabled"
                               aria-disabled="true"
                             >
                               Disewa
@@ -411,7 +403,7 @@ export default function Dashboard() {
                             <a
                               href={motor.link}
                               onClick={(e) => handleProtectedAction(e, motor.link)}
-                              className="btn btn-sewa"
+                              className="btn btn-sewa action-btn"
                             >
                               Sewa
                             </a>

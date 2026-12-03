@@ -1,24 +1,91 @@
-/* Kartu & Formulir Profil */
-.card-profile {
-    border: 1px solid #E2E8F0;
+.profil-page .profil-card {
     background-color: #ffffff;
-    border-radius: 16px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+    border: 1px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 6px 24px rgba(16, 70, 82, 0.04);
 }
 
-.card-profile .form-control:focus,
-.card-profile .form-select:focus {
+.profil-page .profil-avatar-circle {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background-color: #F8FAFC;
+    border: 2px solid #E2E8F0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px auto;
+    position: relative;
+}
+
+.profil-page .badge-verified-pill {
+    display: block;
+    width: 100%;
+    background-color: #104652;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 50px;
+    text-align: center;
+}
+
+.profil-page .profil-meta-list {
+    border-top: 1px solid #E2E8F0;
+    padding-top: 16px;
+    margin-top: 18px;
+    text-align: left;
+    font-size: 0.82rem;
+    color: #475569;
+}
+
+.profil-page .profil-input {
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.86rem;
+    color: #1E293B;
+    transition: all 0.2s ease;
+}
+
+.profil-page .profil-input:focus {
+    background-color: #ffffff;
     border-color: #104652;
     box-shadow: 0 0 0 3px rgba(16, 70, 82, 0.1);
 }
 
-.btn-teal {
+.profil-page .btn-simpan-profil {
     background-color: #104652;
     color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 26px;
+    font-size: 0.85rem;
+    font-weight: 600;
     transition: all 0.2s ease;
 }
 
-.btn-teal:hover {
-    background-color: #0E4B5B;
+.profil-page .btn-simpan-profil:hover {
+    background-color: #064552;
     color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(16, 70, 82, 0.2);
+}
+
+@media (max-width: 767.98px) {
+    .profil-page .profil-card {
+        padding: 20px 18px;
+        border-radius: 16px;
+    }
+
+    .profil-page .profil-avatar-circle {
+        width: 92px;
+        height: 92px;
+    }
+
+    .profil-page .btn-simpan-profil {
+        width: 100%;
+    }
 }

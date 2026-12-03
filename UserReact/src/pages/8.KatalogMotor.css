@@ -11,20 +11,8 @@
     --text-muted: #64748B;
 }
 
-.style-search {
-    background-color: var(--bg-canvas) !important;
-    border: 1px solid transparent;
-    transition: all 0.2s ease;
-}
-
-.style-search:focus-within {
-    background-color: #ffffff !important;
-    border-color: var(--teal-primary);
-    box-shadow: 0 0 0 3px rgba(16, 70, 82, 0.1);
-}
-
 /* BANNER PROMO DENGAN DEKORASI LINGKARAN */
-.banner-promo {
+.katalog-page .banner-promo {
     background: linear-gradient(135deg, #104652 0%, #0E4B5B 100%);
     border-radius: 20px;
     position: relative;
@@ -33,7 +21,7 @@
     box-shadow: 0 10px 25px rgba(16, 70, 82, 0.15);
 }
 
-.banner-promo::before {
+.katalog-page .banner-promo::before {
     content: '';
     position: absolute;
     right: -50px;
@@ -45,7 +33,7 @@
     pointer-events: none;
 }
 
-.banner-promo::after {
+.katalog-page .banner-promo::after {
     content: '';
     position: absolute;
     right: 120px;
@@ -57,7 +45,7 @@
     pointer-events: none;
 }
 
-.badge-promo-gold {
+.katalog-page .badge-promo-gold {
     display: inline-block;
     background: rgba(246, 208, 87, 0.2);
     color: #F6D057;
@@ -68,19 +56,19 @@
     font-weight: 600;
 }
 
-.hero-motor-img {
+.katalog-page .hero-motor-img {
     max-height: 160px;
     object-fit: contain;
     filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.25));
     transition: transform 0.3s ease;
 }
 
-.banner-promo:hover .hero-motor-img {
+.katalog-page .banner-promo:hover .hero-motor-img {
     transform: scale(1.03);
 }
 
 /* Brand Filter Cards */
-.brand-card {
+.katalog-page .brand-card {
     background-color: #ffffff;
     border-radius: 14px;
     cursor: pointer;
@@ -89,37 +77,37 @@
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
 }
 
-.brand-card:hover {
+.katalog-page .brand-card:hover {
     transform: translateY(-3px);
     border-color: #104652;
     box-shadow: 0 6px 15px rgba(16, 70, 82, 0.08);
 }
 
-.brand-card.active {
+.katalog-page .brand-card.active {
     background-color: #104652;
     color: #ffffff;
     border-color: #104652;
     box-shadow: 0 6px 15px rgba(16, 70, 82, 0.2);
 }
 
-.brand-card.active img {
+.katalog-page .brand-card.active img {
     filter: brightness(0) invert(1);
 }
 
-.brand-logo-img {
+.katalog-page .brand-logo-img {
     height: 28px;
     object-fit: contain;
     transition: transform 0.2s ease;
 }
 
 @media (min-width: 768px) {
-    .brand-logo-img {
+    .katalog-page .brand-logo-img {
         height: 32px;
     }
 }
 
 /* ================= SHOWROOM MOTOR CARDS ================= */
-.card-unit {
+.katalog-page .card-unit {
     border: 1px solid var(--border-soft);
     border-radius: 20px;
     background-color: #ffffff;
@@ -128,14 +116,14 @@
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
 }
 
-.card-unit:hover {
+.katalog-page .card-unit:hover {
     box-shadow: 0 16px 32px rgba(16, 70, 82, 0.1);
     transform: translateY(-5px);
     border-color: rgba(16, 70, 82, 0.25);
 }
 
 /* Panggung Latar Foto Motor */
-.motor-stage-box {
+.katalog-page .motor-stage-box {
     background: linear-gradient(180deg, #F4F6F8 0%, #ffffff 100%);
     border-radius: 14px;
     padding: 14px 10px;
@@ -147,17 +135,17 @@
     min-height: 135px;
 }
 
-.card-img-motor {
+.katalog-page .card-img-motor {
     max-height: 115px;
     object-fit: contain;
     transition: transform 0.3s ease;
 }
 
-.card-unit:hover .card-img-motor {
+.katalog-page .card-unit:hover .card-img-motor {
     transform: scale(1.07);
 }
 
-.spec-chip {
+.katalog-page .spec-chip {
     background-color: #F4F6F8;
     color: var(--teal-primary);
     font-size: 0.68rem;
@@ -168,7 +156,7 @@
 }
 
 /* Badge Status */
-.badge-tersedia {
+.katalog-page .badge-tersedia {
     background-color: #d1e7dd;
     color: #0f5132;
     font-size: 0.70rem;
@@ -180,7 +168,7 @@
     gap: 5px;
 }
 
-.badge-tersedia::before {
+.katalog-page .badge-tersedia::before {
     content: '';
     width: 6px;
     height: 6px;
@@ -188,7 +176,7 @@
     background-color: #0f5132;
 }
 
-.badge-disewa {
+.katalog-page .badge-disewa {
     background-color: #f8d7da;
     color: #842029;
     font-size: 0.70rem;
@@ -200,7 +188,7 @@
     gap: 5px;
 }
 
-.badge-disewa::before {
+.katalog-page .badge-disewa::before {
     content: '';
     width: 6px;
     height: 6px;
@@ -209,7 +197,7 @@
 }
 
 /* Tombol Sewa & Auth */
-.btn-sewa {
+.katalog-page .btn-sewa {
     background-color: var(--teal-btn);
     color: white;
     border-radius: 10px;
@@ -220,13 +208,13 @@
     transition: all 0.2s ease;
 }
 
-.btn-sewa:hover {
+.katalog-page .btn-sewa:hover {
     background-color: var(--teal-dark);
     color: white;
     box-shadow: 0 4px 12px rgba(8, 90, 107, 0.25);
 }
 
-.btn-disewa-disabled {
+.katalog-page .btn-disewa-disabled {
     background-color: #e2e8f0;
     color: #64748b;
     border-radius: 10px;
@@ -236,60 +224,60 @@
     border: none;
 }
 
-.btn-teal {
+.katalog-page .btn-teal {
     background-color: var(--teal-primary);
     border-color: var(--teal-primary);
     transition: all 0.2s ease;
 }
 
-.btn-teal:hover {
+.katalog-page .btn-teal:hover {
     background-color: var(--teal-dark);
     border-color: var(--teal-dark);
 }
 
-.btn-outline-teal {
+.katalog-page .btn-outline-teal {
     color: var(--teal-primary);
     border-color: var(--teal-primary);
     background-color: transparent;
     transition: all 0.2s ease;
 }
 
-.btn-outline-teal:hover {
+.katalog-page .btn-outline-teal:hover {
     background-color: var(--teal-primary);
     color: #ffffff;
 }
 
 /* Responsif HP */
 @media (max-width: 767.98px) {
-    .card-unit {
+    .katalog-page .card-unit {
         padding: 10px !important;
         border-radius: 12px;
     }
-    .card-img-motor {
+    .katalog-page .card-img-motor {
         max-height: 80px !important;
     }
-    .card-unit .nama-motor {
+    .katalog-page .card-unit .nama-motor {
         font-size: 0.78rem !important;
     }
-    .card-specs {
+    .katalog-page .card-specs {
         font-size: 0.62rem !important;
         margin-bottom: 8px !important;
     }
-    .price-label {
+    .katalog-page .price-label {
         font-size: 0.55rem !important;
     }
-    .price-value {
+    .katalog-page .price-value {
         font-size: 0.72rem !important;
     }
-    .price-unit {
+    .katalog-page .price-unit {
         font-size: 0.55rem !important;
     }
-    .btn-sewa,
-    .btn-disewa-disabled {
+    .katalog-page .btn-sewa,
+    .katalog-page .btn-disewa-disabled {
         font-size: 0.68rem !important;
         padding: 4px 8px !important;
     }
-    .banner-promo {
+    .katalog-page .banner-promo {
         padding: 20px !important;
     }
 }

@@ -8,50 +8,84 @@ export default function Daftar() {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [konfirmasiPassword, setKonfirmasiPassword] = useState('');
+  const [showSandi1, setShowSandi1] = useState(false);
+  const [showSandi2, setShowSandi2] = useState(false);
+  const [imgEye1Error, setImgEye1Error] = useState(false);
+  const [imgEye2Error, setImgEye2Error] = useState(false);
+  const [pesanError, setPesanError] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setPesanError('');
 
     const inputUsername = username.trim();
     const inputEmail = email.trim();
 
-    // Validasi kecocokan password
-    if (password !== confirmPassword) {
-      alert('Konfirmasi password tidak cocok!');
+    if (password !== konfirmasiPassword) {
+      setPesanError('Konfirmasi password tidak cocok!');
       return;
     }
 
-    // Ambil database akun dari localStorage
     const daftarAkun = JSON.parse(localStorage.getItem('databaseAkun')) || [];
+    const akunSudahAda = daftarAkun.find(
+      (akun) => akun.email?.toLowerCase() === inputEmail.toLowerCase()
+    );
 
-    // Cek apakah email sudah pernah didaftarkan
-    const akunSudahAda = daftarAkun.find((akun) => akun.email === inputEmail);
     if (akunSudahAda) {
-      alert('Email ini sudah terdaftar! Silakan langsung login.');
-      navigate('/login');
+      setPesanError('Email ini sudah terdaftar! Silakan klik link login di bawah.');
       return;
     }
 
-    // Simpan akun baru ke database lokal
-    daftarAkun.push({
+    const akunBaru = {
       username: inputUsername,
+      nama: inputUsername.replace(/^@/, ''),
       email: inputEmail,
-      password: password,
-    });
+      password,
+    };
 
+    // Langsung daftarkan ke databaseAkun dan simpan pending session
+    daftarAkun.push(akunBaru);
     localStorage.setItem('databaseAkun', JSON.stringify(daftarAkun));
-    localStorage.setItem('namaPengguna', inputUsername);
+    localStorage.setItem('ryokou_pending_user', JSON.stringify(akunBaru));
+    localStorage.setItem('emailPengguna', inputEmail);
 
-    alert('Pendaftaran Berhasil! Silakan login.');
-    navigate('/login');
+    localStorage.removeItem('namaPengguna');
+    localStorage.removeItem('username');
+
+    sessionStorage.setItem('otpFlow', 'daftar');
+    localStorage.setItem('tujuanSetelahOtp', '/form-data-diri');
+    navigate('/otp');
+  };
+
+  const renderEyeIcon = (isVisible, isImgError, onImgError) => {
+    if (!isImgError) {
+      return (
+        <img
+          src={isVisible ? '/assets/icon-mata-tertutup.svg' : '/assets/icon-mata-terbuka.svg'}
+          width="20"
+          height="20"
+          alt="Toggle Password"
+          onError={onImgError}
+        />
+      );
+    }
+
+    return isVisible ? (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111827" strokeWidth="2">
+        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+        <line x1="1" y1="1" x2="23" y2="23" />
+      </svg>
+    ) : (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#111827">
+        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
+      </svg>
+    );
   };
 
   return (
-    <div className="auth-wrapper">
+    <div className="daftar-page-wrapper d-flex align-items-center justify-content-center py-4">
       <div className="container">
         <div className="row justify-content-center">
           <div className="col-lg-10 col-xl-9">
@@ -62,8 +96,13 @@ export default function Daftar() {
                   <h3 className="fw-bold mb-1">Daftar</h3>
                   <p className="text-muted small mb-4">Silahkan Buat Akun</p>
 
+                  {pesanError && (
+                    <div className="alert alert-danger py-2 px-3 small rounded-3 mb-3" role="alert">
+                      {pesanError}
+                    </div>
+                  )}
+
                   <form onSubmit={handleSubmit}>
-                    {/* Username */}
                     <div className="mb-3">
                       <label className="form-label fw-semibold small">Username</label>
                       <input
@@ -78,7 +117,6 @@ export default function Daftar() {
                       />
                     </div>
 
-                    {/* Email */}
                     <div className="mb-3">
                       <label className="form-label fw-semibold small">Email</label>
                       <input
@@ -92,12 +130,11 @@ export default function Daftar() {
                       />
                     </div>
 
-                    {/* Password */}
                     <div className="mb-3">
                       <label className="form-label fw-semibold small">Password</label>
                       <div className="password-container">
                         <input
-                          type={showPassword ? 'text' : 'password'}
+                          type={showSandi1 ? 'text' : 'password'}
                           className="form-control form-control-custom"
                           placeholder="••••••••"
                           minLength={8}
@@ -109,51 +146,34 @@ export default function Daftar() {
                         <button
                           type="button"
                           className="toggle-password"
-                          onClick={() => setShowPassword(!showPassword)}
+                          onClick={() => setShowSandi1(!showSandi1)}
+                          aria-label="Toggle Password"
                         >
-                          <img
-                            src={
-                              showPassword
-                                ? '/assets/icon-mata-tertutup.svg'
-                                : '/assets/icon-mata-terbuka.svg'
-                            }
-                            width="20"
-                            height="20"
-                            alt="Toggle Password"
-                          />
+                          {renderEyeIcon(showSandi1, imgEye1Error, () => setImgEye1Error(true))}
                         </button>
                       </div>
                     </div>
 
-                    {/* Confirm Password */}
                     <div className="mb-4">
                       <label className="form-label fw-semibold small">Confirm Password</label>
                       <div className="password-container">
                         <input
-                          type={showConfirmPassword ? 'text' : 'password'}
+                          type={showSandi2 ? 'text' : 'password'}
                           className="form-control form-control-custom"
                           placeholder="••••••••"
                           minLength={8}
                           maxLength={30}
-                          value={confirmPassword}
-                          onChange={(e) => setConfirmPassword(e.target.value)}
+                          value={konfirmasiPassword}
+                          onChange={(e) => setKonfirmasiPassword(e.target.value)}
                           required
                         />
                         <button
                           type="button"
                           className="toggle-password"
-                          onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                          onClick={() => setShowSandi2(!showSandi2)}
+                          aria-label="Toggle Confirm Password"
                         >
-                          <img
-                            src={
-                              showConfirmPassword
-                                ? '/assets/icon-mata-tertutup.svg'
-                                : '/assets/icon-mata-terbuka.svg'
-                            }
-                            width="20"
-                            height="20"
-                            alt="Toggle Password"
-                          />
+                          {renderEyeIcon(showSandi2, imgEye2Error, () => setImgEye2Error(true))}
                         </button>
                       </div>
                     </div>
@@ -173,13 +193,15 @@ export default function Daftar() {
                   </form>
                 </div>
 
-                {/* Kolom Banner Selamat Datang */}
+                {/* Kolom Banner Samping */}
                 <div className="col-md-6 hero-section order-1 order-md-2">
                   <div className="hero-shape-1"></div>
                   <div className="hero-shape-2"></div>
                   <h4 className="fw-bold text-white mb-2 mb-md-4">Selamat Datang!</h4>
                   <h1 className="display-6 display-md-5 fw-bold text-white">Rental Motor</h1>
-                  <h1 className="display-6 display-md-5 fw-bold text-body-primary">Ryokou</h1>
+                  <h1 className="display-6 display-md-5 fw-bold" style={{ color: '#F6D057' }}>
+                    Ryokou
+                  </h1>
                 </div>
               </div>
             </div>

@@ -3,11 +3,24 @@ import UserLayout from './layouts/UserLayout';
 import Masuk from './pages/1.Masuk';
 import Daftar from './pages/2.Daftar';
 import MasukkanOTP from './pages/3.MasukkanOTP';
+import FormDataDiri from './pages/4.FormDataDiri';
 import Profil from './pages/5.Profil';
 import Notifikasi from './pages/6.Notifikasi';
 import Dashboard from './pages/7.Dashboard';
 import KatalogMotor from './pages/8.KatalogMotor';
 import DetailProduk from './pages/13.DetailProduk';
+
+function ProtectedRoute({ children }) {
+  const isLoggedIn = Boolean(
+    localStorage.getItem('namaPengguna') || localStorage.getItem('username')
+  );
+
+  if (!isLoggedIn) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
+}
 
 export default function App() {
   return (
@@ -17,15 +30,42 @@ export default function App() {
         <Route path="/login" element={<Masuk />} />
         <Route path="/daftar" element={<Daftar />} />
         <Route path="/otp" element={<MasukkanOTP />} />
+        <Route path="/form-data-diri" element={<FormDataDiri />} />
 
         {/* Halaman Utama (Dengan Sidebar & Topbar) */}
         <Route path="/" element={<UserLayout />}>
           <Route index element={<Navigate to="/dashboard" replace />} />
+          
+          {/* Bebas Diakses Guest & Member */}
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="katalog" element={<KatalogMotor />} />
-          <Route path="profil" element={<Profil />} />
-          <Route path="notifikasi" element={<Notifikasi />} />
-          <Route path="motor/:id" element={<DetailProduk />} />
+
+          {/* Wajib Login (Otomatis ke /login jika Guest) */}
+          <Route
+            path="profil"
+            element={
+              <ProtectedRoute>
+                <Profil />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="notifikasi"
+            element={
+              <ProtectedRoute>
+                <Notifikasi />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="motor/:id"
+            element={
+              <ProtectedRoute>
+                <DetailProduk />
+              </ProtectedRoute>
+            }
+          />
+
           <Route path="*" element={<div className="p-3">Halaman belum dibuat</div>} />
         </Route>
       </Routes>

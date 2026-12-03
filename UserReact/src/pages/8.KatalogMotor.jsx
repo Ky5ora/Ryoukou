@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import './8.KatalogMotor.css';
 
 const DAFTAR_MEREK = [
@@ -153,17 +153,18 @@ const DAFTAR_UNIT_KATALOG = [
 
 export default function KatalogMotor() {
   const navigate = useNavigate();
+  const outletContext = useOutletContext() || {};
+  const keyword = outletContext.searchQuery || '';
+  const setKeyword = outletContext.setSearchQuery || (() => {});
 
   const [activeMerek, setActiveMerek] = useState('beat');
-  const [keyword, setKeyword] = useState('');
   const [showModalLogin, setShowModalLogin] = useState(false);
 
-  // Cek sesi login
   const isLoggedIn = Boolean(
     localStorage.getItem('namaPengguna') || localStorage.getItem('username')
   );
 
-  // Sinkronisasi status unit (Tersedia / Disewa) dari localStorage
+  // 1. Sinkronisasi Status Motor (Tersedia -> Disewa dari LocalStorage)
   const unitDenganStatus = useMemo(() => {
     const unitDisewa = JSON.parse(localStorage.getItem('ryokou_active_rentals')) || [];
     const kuotaDisewa = unitDisewa.reduce((acc, u) => {
@@ -184,7 +185,7 @@ export default function KatalogMotor() {
     });
   }, []);
 
-  // Filter berdasarkan pencarian atau merek aktif
+  // 2. Pencarian Dinamis & Filter Merek Motor
   const unitTampil = useMemo(() => {
     const q = keyword.trim().toLowerCase();
     if (q) {
@@ -211,7 +212,7 @@ export default function KatalogMotor() {
   };
 
   return (
-    <div>
+    <div className="katalog-page">
       {/* Hero Header Katalog */}
       <div className="banner-promo p-4 p-md-5 mb-4 rounded-4 text-white position-relative overflow-hidden shadow-sm">
         <div className="row align-items-center">
@@ -230,33 +231,12 @@ export default function KatalogMotor() {
         </div>
       </div>
 
-      {/* Section Filter Merek Motor & Pencarian */}
+      {/* Section Filter Merek Motor */}
       <div className="mb-4">
-        <div className="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
-          <div>
-            <h5 className="fw-bold mb-0 text-dark">Pilihan Merek Motor</h5>
-            <span className="text-muted small">Klik logo untuk memfilter</span>
-          </div>
-
-          {/* Pencarian Motor */}
-          <div
-            className="input-group style-search rounded-pill px-3 py-1 bg-white border shadow-sm"
-            style={{ maxWidth: '280px' }}
-          >
-            <span className="input-group-text bg-transparent border-0 ps-0">
-              <img src="/assets/icon-pencarian.svg" width="16" alt="icon" />
-            </span>
-            <input
-              type="text"
-              className="form-control border-0 bg-transparent shadow-none px-1"
-              style={{ fontSize: '0.85rem' }}
-              placeholder="Pencarian Motor..."
-              value={keyword}
-              onChange={(e) => setKeyword(e.target.value)}
-            />
-          </div>
+        <div className="d-flex align-items-center justify-content-between mb-3">
+          <h5 className="fw-bold mb-0 text-dark">Pilihan Merek Motor</h5>
+          <span className="text-muted small">Klik logo untuk memfilter</span>
         </div>
-
         <div className="row g-2 g-md-3">
           {DAFTAR_MEREK.map((brand) => (
             <div key={brand.id} className="col-6 col-md-3">
@@ -274,7 +254,7 @@ export default function KatalogMotor() {
       </div>
 
       {/* Grid Kartu Unit Motor (Total 12 Unit) */}
-      <div className="row g-3">
+      <div className="row g-3" id="containerMotor">
         {unitTampil.length > 0 ? (
           unitTampil.map((unit) => (
             <div key={unit.id} className="col-6 col-md-3 item-motor">
@@ -311,7 +291,7 @@ export default function KatalogMotor() {
                   {unit.isDisewa ? (
                     <button
                       type="button"
-                      className="btn btn-disewa-disabled btn-sm"
+                      className="btn btn-disewa-disabled btn-sm action-btn"
                       disabled
                     >
                       Disewa
@@ -320,7 +300,7 @@ export default function KatalogMotor() {
                     <a
                       href={unit.link}
                       onClick={(e) => handleSewaClick(e, unit.link)}
-                      className="btn btn-sewa btn-sm text-center"
+                      className="btn btn-sewa btn-sm text-center action-btn"
                     >
                       Sewa Unit
                     </a>

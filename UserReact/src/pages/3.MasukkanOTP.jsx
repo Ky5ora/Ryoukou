@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import './3.MasukkanOTP.css';
 
 function generateRandomOtp() {
@@ -8,28 +8,66 @@ function generateRandomOtp() {
 
 export default function MasukkanOTP() {
   const navigate = useNavigate();
+
   const [currentOtp, setCurrentOtp] = useState(() => generateRandomOtp());
   const [otpValues, setOtpValues] = useState(['', '', '', '', '', '']);
-  const [toastKey, setToastKey] = useState(0);
+  const [pesanError, setPesanError] = useState('');
+  const [toastAnimKey, setToastAnimKey] = useState(0);
   const inputRefs = useRef([]);
+
+  const otpFlow = sessionStorage.getItem('otpFlow') || 'login';
+  const targetKembali = otpFlow === 'daftar' ? '/daftar' : '/login';
+
+  const filledCount = otpValues.filter((val) => val.length === 1).length;
 
   useEffect(() => {
     inputRefs.current[0]?.focus();
   }, []);
 
-  // Hitung jumlah kotak terisi berurutan untuk mengunci kotak berikutnya
-  const filledCount = otpValues.filter((val) => val.length === 1).length;
+  const handleResend = (e) => {
+    e.preventDefault();
+    setCurrentOtp(generateRandomOtp());
+    setOtpValues(['', '', '', '', '', '']);
+    setPesanError('');
+    setToastAnimKey((prev) => prev + 1);
+    setTimeout(() => {
+      inputRefs.current[0]?.focus();
+    }, 0);
+  };
 
-  const handleChange = (index, e) => {
-    const val = e.target.value.replace(/[^0-9]/g, '').slice(-1);
+  const handleKembaliClick = () => {
+    if (otpFlow === 'daftar') {
+      try {
+        const pendingUser = JSON.parse(localStorage.getItem('ryokou_pending_user'));
+        const emailPending = localStorage.getItem('emailPengguna') || pendingUser?.email;
+
+        if (emailPending) {
+          let daftarAkun = JSON.parse(localStorage.getItem('databaseAkun')) || [];
+          daftarAkun = daftarAkun.filter(
+            (akun) => akun.email?.toLowerCase() !== emailPending.toLowerCase()
+          );
+          localStorage.setItem('databaseAkun', JSON.stringify(daftarAkun));
+        }
+      } catch (err) {
+        console.error(err);
+      }
+      localStorage.removeItem('ryokou_pending_user');
+      localStorage.removeItem('emailPengguna');
+      sessionStorage.removeItem('otpFlow');
+    }
+  };
+
+  const handleChange = (index, rawValue) => {
+    const cleanDigit = rawValue.replace(/[^0-9]/g, '').slice(-1);
     const updated = [...otpValues];
-    updated[index] = val;
+    updated[index] = cleanDigit;
     setOtpValues(updated);
+    setPesanError('');
 
-    if (val && index < 5) {
-      requestAnimationFrame(() => {
+    if (cleanDigit && index < 5) {
+      setTimeout(() => {
         inputRefs.current[index + 1]?.focus();
-      });
+      }, 0);
     }
   };
 
@@ -44,17 +82,19 @@ export default function MasukkanOTP() {
       } else if (index > 0) {
         updated[index - 1] = '';
         setOtpValues(updated);
-        requestAnimationFrame(() => {
+        setTimeout(() => {
           inputRefs.current[index - 1]?.focus();
-        });
+        }, 0);
       }
     }
   };
 
-  const handleClick = (index) => {
-    const firstEmpty = otpValues.findIndex((val) => val === '');
-    if (firstEmpty !== -1 && firstEmpty < index) {
-      inputRefs.current[firstEmpty]?.focus();
+  const handleBoxClick = (index) => {
+    for (let i = 0; i <= index; i++) {
+      if (otpValues[i] === '' && i < index) {
+        inputRefs.current[i]?.focus();
+        break;
+      }
     }
   };
 
@@ -63,45 +103,69 @@ export default function MasukkanOTP() {
     const pasteData = e.clipboardData.getData('text').trim();
     if (/^\d{6}$/.test(pasteData)) {
       setOtpValues(pasteData.split(''));
-      requestAnimationFrame(() => {
+      setPesanError('');
+      setTimeout(() => {
         inputRefs.current[5]?.focus();
-      });
+      }, 0);
     }
-  };
-
-  const handleResend = (e) => {
-    e.preventDefault();
-    setCurrentOtp(generateRandomOtp());
-    setOtpValues(['', '', '', '', '', '']);
-    setToastKey((prev) => prev + 1);
-    requestAnimationFrame(() => {
-      inputRefs.current[0]?.focus();
-    });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const enteredOtp = otpValues.join('');
 
-    if (enteredOtp === currentOtp) {
-      const tujuan = localStorage.getItem('tujuanSetelahOtp') || '/dashboard';
-      localStorage.removeItem('tujuanSetelahOtp');
-      navigate(tujuan);
-    } else {
-      alert('Kode OTP salah! Silakan cek kembali kode di pojok kanan atas.');
+    if (enteredOtp !== currentOtp) {
+      setPesanError('Kode OTP salah! Silakan cek kembali kode di pojok kanan atas.');
       setOtpValues(['', '', '', '', '', '']);
-      requestAnimationFrame(() => {
+      setTimeout(() => {
         inputRefs.current[0]?.focus();
-      });
+      }, 0);
+      return;
+    }
+
+    const tujuan = localStorage.getItem('tujuanSetelahOtp');
+    localStorage.removeItem('tujuanSetelahOtp');
+
+    if (otpFlow === 'daftar' || tujuan === '/form-data-diri') {
+      navigate('/form-data-diri');
+    } else {
+      let pendingUser = {};
+      let registeredUser = {};
+      try {
+        pendingUser = JSON.parse(sessionStorage.getItem('pendingLoginUser')) || {};
+        registeredUser = JSON.parse(localStorage.getItem('ryokou_registered_user')) || {};
+      } catch {
+        pendingUser = {};
+        registeredUser = {};
+      }
+
+      const finalName =
+        registeredUser.nama ||
+        pendingUser.nama ||
+        pendingUser.username ||
+        localStorage.getItem('pendingLoginName') ||
+        'Rikyuu';
+
+      localStorage.setItem('namaPengguna', finalName);
+      localStorage.setItem('username', pendingUser.username || registeredUser.username || finalName);
+      if (registeredUser.telepon) localStorage.setItem('teleponPengguna', registeredUser.telepon);
+      if (registeredUser.alamat) localStorage.setItem('alamatPengguna', registeredUser.alamat);
+
+      sessionStorage.removeItem('otpFlow');
+      sessionStorage.removeItem('pendingLoginUser');
+      localStorage.removeItem('pendingLoginName');
+      window.dispatchEvent(new Event('authUpdated'));
+
+      navigate('/dashboard');
     }
   };
 
   return (
-    <div className="otp-auth-wrapper">
-      {/* Floating OTP Toast di pojok kanan atas */}
+    <div className="otp-page-wrapper d-flex align-items-center justify-content-center min-vh-100 py-4">
+      {/* Toast OTP Mengapung di Pojok Kanan Atas */}
       <div
-        key={toastKey}
-        className={`otp-toast-card shadow ${toastKey > 0 ? 'toast-animate-down' : ''}`}
+        key={toastAnimKey}
+        className={`otp-toast-card shadow ${toastAnimKey > 0 ? 'toast-animate-down' : ''}`}
       >
         <div className="d-flex align-items-center justify-content-between mb-1">
           <span className="badge bg-info text-dark small fw-bold">Kode OTP (Demo)</span>
@@ -118,12 +182,18 @@ export default function MasukkanOTP() {
           <div className="col-lg-10 col-xl-9">
             <div className="card auth-card">
               <div className="row g-0">
-                {/* Kolom Form OTP Universal */}
+                {/* Kolom Form Verifikasi OTP */}
                 <div className="col-md-6 p-4 p-md-5 d-flex flex-column justify-content-center order-2 order-md-1">
                   <h4 className="fw-bold mb-2">Verifikasi OTP</h4>
                   <p className="text-muted small mb-4">
                     Masukkan 6 digit kode verifikasi yang terkirim ke akun Anda.
                   </p>
+
+                  {pesanError && (
+                    <div className="alert alert-danger py-2 px-3 small rounded-3 mb-3" role="alert">
+                      {pesanError}
+                    </div>
+                  )}
 
                   <form onSubmit={handleSubmit}>
                     <div className="mb-4">
@@ -132,23 +202,23 @@ export default function MasukkanOTP() {
                       </label>
 
                       <div className="otp-inputs-container d-flex justify-content-between gap-2 mb-2">
-                        {otpValues.map((digit, index) => (
+                        {otpValues.map((val, idx) => (
                           <input
-                            key={index}
-                            ref={(el) => (inputRefs.current[index] = el)}
+                            key={idx}
+                            ref={(el) => (inputRefs.current[idx] = el)}
                             type="text"
                             className="form-control form-control-custom otp-box text-center fw-bold fs-4"
                             maxLength={1}
                             pattern="[0-9]"
                             inputMode="numeric"
-                            value={digit}
-                            disabled={index > filledCount}
-                            onChange={(e) => handleChange(index, e)}
-                            onKeyDown={(e) => handleKeyDown(index, e)}
-                            onClick={() => handleClick(index)}
-                            onPaste={handlePaste}
-                            required
                             autoComplete="off"
+                            required
+                            disabled={idx > filledCount}
+                            value={val}
+                            onChange={(e) => handleChange(idx, e.target.value)}
+                            onKeyDown={(e) => handleKeyDown(idx, e)}
+                            onClick={() => handleBoxClick(idx)}
+                            onPaste={handlePaste}
                           />
                         ))}
                       </div>
@@ -159,11 +229,17 @@ export default function MasukkanOTP() {
                     </button>
 
                     <div className="text-center small">
-                      <p className="mb-0">
+                      <p className="mb-1">
                         Tidak menerima kode?{' '}
                         <a href="#resend" onClick={handleResend} className="link-blue">
                           Kirim Ulang
                         </a>
+                      </p>
+                      <p className="mb-0">
+                        Kembali ke halaman{' '}
+                        <Link to={targetKembali} onClick={handleKembaliClick} className="link-blue">
+                          sebelumnya
+                        </Link>
                       </p>
                     </div>
                   </form>
@@ -175,7 +251,9 @@ export default function MasukkanOTP() {
                   <div className="hero-shape-2"></div>
                   <h4 className="fw-bold text-white mb-2 mb-md-4">Selamat Datang!</h4>
                   <h1 className="display-6 display-md-5 fw-bold text-white">Rental Motor</h1>
-                  <h1 className="display-6 display-md-5 fw-bold text-body-primary">Ryokou</h1>
+                  <h1 className="display-6 display-md-5 fw-bold" style={{ color: '#F6D057' }}>
+                    Ryokou
+                  </h1>
                 </div>
               </div>
             </div>

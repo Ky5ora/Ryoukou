@@ -1,15 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
-.otp-auth-wrapper {
+.otp-page-wrapper {
     font-family: 'Poppins', sans-serif;
     background-color: #f8f9fa;
     min-height: 100vh;
     position: relative;
     overflow-x: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem 0;
 }
 
 /* Kartu Mengapung (Toast) OTP di Pojok Kanan Atas */
@@ -146,10 +142,7 @@
     cursor: pointer;
 }
 
-/* ================================================= */
-/* RESPONSIF OTOMATIS KHUSUS HALAMAN OTP (MOBILE)     */
-/* ================================================= */
-
+/* RESPONSIF OTOMATIS KHUSUS HALAMAN OTP (MOBILE) */
 @media (max-width: 768px) {
     .otp-toast-card {
         top: 10px;
@@ -159,7 +152,7 @@
         padding: 10px 15px;
     }
 
-    .otp-auth-wrapper {
+    .otp-page-wrapper {
         padding-top: 70px !important;
     }
 
@@ -185,7 +178,8 @@
         margin-bottom: 0 !important;
     }
 
-    .hero-shape-1, .hero-shape-2 {
+    .hero-shape-1,
+    .hero-shape-2 {
         width: 80px;
         height: 80px;
     }
