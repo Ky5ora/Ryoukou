@@ -93,19 +93,37 @@
   ];
 
   const motorsSeed = [
-    { id: 'MTR-001', name: 'Honda Beat Deluxe', brand: 'Honda', type: 'Beat Deluxe', plate: 'N 1234 KZ', year: 2024, branch: 'Malang · Lowokwaru', status: 'Tersedia', price: 83000, days: 12, revenue: 996000, condition: 'Baik', lastService: '2026-10-12', nextService: '2026-12-12', photo: 'beat-biru.png' },
-    { id: 'MTR-002', name: 'Honda Scoopy', brand: 'Honda', type: 'Scoopy', plate: 'N 2234 AB', year: 2023, branch: 'Batu · Sarimun', status: 'Disewa', price: 90000, days: 15, revenue: 1350000, condition: 'Baik', lastService: '2026-09-28', nextService: '2026-11-28', photo: 'scoopy-krem.png' },
-    { id: 'MTR-003', name: 'Honda Vario 125', brand: 'Honda', type: 'Vario 125', plate: 'N 3234 CD', year: 2024, branch: 'Batu · Diponegoro', status: 'Perbaikan', price: 95000, days: 8, revenue: 760000, condition: 'Rusak ringan', lastService: '2026-11-20', nextService: '2026-12-20', photo: 'vario-hitam.png' },
-    { id: 'MTR-004', name: 'Yamaha NMAX', brand: 'Yamaha', type: 'NMAX 155', plate: 'N 4421 MN', year: 2025, branch: 'Malang · Klojen', status: 'Disewa', price: 125000, days: 18, revenue: 2250000, condition: 'Baik', lastService: '2026-10-05', nextService: '2026-12-05', photo: 'motor-trail.png' },
-    { id: 'MTR-005', name: 'Honda Beat Street', brand: 'Honda', type: 'Beat Street', plate: 'N 5512 KP', year: 2023, branch: 'Malang · Lowokwaru', status: 'Tersedia', price: 83000, days: 10, revenue: 830000, condition: 'Baik', lastService: '2026-08-15', nextService: '2026-10-15', photo: 'beat-merah.png' },
-    { id: 'MTR-006', name: 'Honda Beat', brand: 'Honda', type: 'Beat', plate: 'N 6610 BS', year: 2022, branch: 'Batu · Sarimun', status: 'Tersedia', price: 70000, days: 21, revenue: 1470000, condition: 'Perlu pemeriksaan', lastService: '2026-11-02', nextService: '2027-01-02', photo: 'beat-putih.png' },
-    { id: 'MTR-007', name: 'Honda Vario 160', brand: 'Honda', type: 'Vario 160', plate: 'N 7718 VQ', year: 2025, branch: 'Batu · Diponegoro', status: 'Tersedia', price: 110000, days: 6, revenue: 660000, condition: 'Baik', lastService: '2026-11-11', nextService: '2027-01-11', photo: 'vario-merah.png' },
-    { id: 'MTR-008', name: 'Honda Beat Krem', brand: 'Honda', type: 'Beat', plate: 'N 8890 KR', year: 2023, branch: 'Malang · Klojen', status: 'Perbaikan', price: 75000, days: 9, revenue: 675000, condition: 'Rusak', lastService: '2026-11-22', nextService: '2026-12-22', photo: 'beat-krem.png' }
+    { id: 'MTR-001', name: 'Honda Beat Deluxe', brand: 'Honda', type: 'Beat Deluxe', plate: 'N 1234 KZ', stnkNumber: 'STNK-MTR-001', taxYear: 2026, year: 2024, branch: 'Malang · Lowokwaru', status: 'Tersedia', price: 83000, days: 12, revenue: 996000, condition: 'Baik', lastService: '2026-10-12', nextService: '2026-12-12', photo: 'beat-biru.png' },
+    { id: 'MTR-002', name: 'Honda Scoopy', brand: 'Honda', type: 'Scoopy', plate: 'N 2234 AB', stnkNumber: 'STNK-MTR-002', taxYear: 2026, year: 2023, branch: 'Batu · Sarimun', status: 'Disewa', price: 90000, days: 15, revenue: 1350000, condition: 'Baik', lastService: '2026-09-28', nextService: '2026-11-28', photo: 'scoopy-krem.png' },
+    { id: 'MTR-003', name: 'Honda Vario 125', brand: 'Honda', type: 'Vario 125', plate: 'N 3234 CD', stnkNumber: 'STNK-MTR-003', taxYear: 2026, year: 2024, branch: 'Batu · Diponegoro', status: 'Perbaikan', repairStart: '2026-11-20', price: 95000, days: 8, revenue: 760000, condition: 'Rusak ringan', lastService: '2026-11-20', nextService: '2026-12-20', photo: 'vario-hitam.png' },
+    { id: 'MTR-004', name: 'Yamaha NMAX', brand: 'Yamaha', type: 'NMAX 155', plate: 'N 4421 MN', stnkNumber: 'STNK-MTR-004', taxYear: 2026, year: 2025, branch: 'Malang · Klojen', status: 'Disewa', price: 125000, days: 18, revenue: 2250000, condition: 'Baik', lastService: '2026-10-05', nextService: '2026-12-05', photo: 'motor-trail.png' },
+    { id: 'MTR-005', name: 'Honda Beat Street', brand: 'Honda', type: 'Beat Street', plate: 'N 5512 KP', stnkNumber: 'STNK-MTR-005', taxYear: 2026, year: 2023, branch: 'Malang · Lowokwaru', status: 'Tersedia', price: 83000, days: 10, revenue: 830000, condition: 'Baik', lastService: '2026-08-15', nextService: '2026-10-15', photo: 'beat-merah.png' },
+    { id: 'MTR-006', name: 'Honda Beat', brand: 'Honda', type: 'Beat', plate: 'N 6610 BS', stnkNumber: 'STNK-MTR-006', taxYear: 2026, year: 2022, branch: 'Batu · Sarimun', status: 'Tersedia', price: 70000, days: 21, revenue: 1470000, condition: 'Perlu pemeriksaan', lastService: '2026-11-02', nextService: '2027-01-02', photo: 'beat-putih.png' },
+    { id: 'MTR-007', name: 'Honda Vario 160', brand: 'Honda', type: 'Vario 160', plate: 'N 7718 VQ', stnkNumber: 'STNK-MTR-007', taxYear: 2026, year: 2025, branch: 'Batu · Diponegoro', status: 'Tersedia', price: 110000, days: 6, revenue: 660000, condition: 'Baik', lastService: '2026-11-11', nextService: '2027-01-11', photo: 'vario-merah.png' },
+    { id: 'MTR-008', name: 'Honda Beat Krem', brand: 'Honda', type: 'Beat', plate: 'N 8890 KR', stnkNumber: 'STNK-MTR-008', taxYear: 2026, year: 2023, branch: 'Malang · Klojen', status: 'Perbaikan', repairStart: '2026-11-22', price: 75000, days: 9, revenue: 675000, condition: 'Rusak', lastService: '2026-11-22', nextService: '2026-12-22', photo: 'beat-krem.png' },
+    { id: 'MTR-009', name: 'Honda Trial by CRF 2024', brand: 'Honda', type: 'Trial by CRF 2024', plate: 'N 9101 XXX', stnkNumber: 'STNK-MTR-009', taxYear: 2026, year: 2024, branch: '', status: 'Tersedia', price: 86000, days: 5, revenue: 430000, condition: 'Baik', lastService: '2026-10-19', nextService: '2026-12-19', photo: 'motor-trail.png' },
+    { id: 'MTR-010', name: 'Honda Beat Deluxe 2021/2022', brand: 'Honda', type: 'Beat Deluxe 2021/2022', plate: 'N 9101 XXX', stnkNumber: 'STNK-MTR-010', taxYear: 2026, year: 2022, branch: '', status: 'Tersedia', price: 86000, days: 7, revenue: 602000, condition: 'Baik', lastService: '2026-10-20', nextService: '2026-12-20', photo: 'beat-merah-hitam.png' },
+    { id: 'MTR-011', name: 'Honda Beat Street 2024', brand: 'Honda', type: 'Beat Street 2024', plate: 'N 9101 XXX', stnkNumber: 'STNK-MTR-011', taxYear: 2026, year: 2024, branch: '', status: 'Disewa', price: 86000, days: 14, revenue: 1204000, condition: 'Baik', lastService: '2026-10-22', nextService: '2026-12-22', photo: 'beat-merah.png' },
+    { id: 'MTR-012', name: 'Honda Beat Street 2025', brand: 'Honda', type: 'Beat Street 2025', plate: 'N 9101 XXX', stnkNumber: 'STNK-MTR-012', taxYear: 2026, year: 2025, branch: '', status: 'Disewa', price: 86000, days: 14, revenue: 1204000, condition: 'Baik', lastService: '2026-10-25', nextService: '2026-12-25', photo: 'beat-putih.png' },
+    { id: 'MTR-013', name: 'Honda Vario 125 Street 2024', brand: 'Honda', type: 'Vario 125 Street 2024', plate: 'N 9101 XXX', stnkNumber: 'STNK-MTR-013', taxYear: 2026, year: 2024, branch: '', status: 'Perbaikan', repairStart: '2026-11-28', price: 86000, days: 7, revenue: 602000, condition: 'Perlu diperiksa', lastService: '2026-11-28', nextService: '2026-12-28', photo: 'vario-hitam.png' }
   ];
 
   const returns = readLS(LS_RETURN, returnsSeed);
   const rentals = readLS(LS_RENTAL, rentalsSeed);
-  const motors = readLS(LS_MOTOR, motorsSeed);
+  const savedMotors = readLS(LS_MOTOR, []);
+  const savedMotorById = new Map(savedMotors.map(motor => [motor.id, motor]));
+  const motors = [
+    ...motorsSeed.map(seed => {
+      const motor = { ...seed, ...savedMotorById.get(seed.id) };
+      return {
+        ...motor,
+        stnkNumber: motor.stnkNumber || seed.stnkNumber || '—',
+        taxYear: motor.taxYear || seed.taxYear || '—',
+        repairStart: motor.repairStart || seed.repairStart || ''
+      };
+    }),
+    ...savedMotors.filter(motor => !motorsSeed.some(seed => seed.id === motor.id))
+  ];
 
   /* ================= PENGEMBALIAN ================= */
   function lateInfo(deadline, actual, rate) {
@@ -469,15 +487,63 @@
     const tbody = document.getElementById('rpMotorRows');
     const search = document.getElementById('rpMotorSearch');
     const status = document.getElementById('rpMotorStatus');
-    const branch = document.getElementById('rpMotorBranch');
     const brand = document.getElementById('rpMotorBrand');
     let sortKey = 'id', sortDir = 1;
+    let selectedMotor = null;
+    const editForm = document.getElementById('rpMotorEditForm');
+    const editStatus = document.getElementById('rpMotorEditStatus');
+    const editRepairStart = document.getElementById('rpMotorEditRepairStart');
+
+    function setMotorEditMode(isEditing) {
+      document.getElementById('rpMotorDetailView')?.classList.toggle('d-none', isEditing);
+      editForm?.classList.toggle('d-none', !isEditing);
+      document.getElementById('rpMotorEditButton')?.classList.toggle('d-none', isEditing);
+      document.getElementById('rpMotorEditSave')?.classList.toggle('d-none', !isEditing);
+      document.getElementById('rpMotorEditCancel')?.classList.toggle('d-none', !isEditing);
+    }
+
+    function populateMotorEditForm(motor) {
+      const values = {
+        rpMotorEditName: motor.name,
+        rpMotorEditBrand: motor.brand,
+        rpMotorEditType: motor.type,
+        rpMotorEditPlate: motor.plate,
+        rpMotorEditStnk: motor.stnkNumber,
+        rpMotorEditTaxYear: motor.taxYear,
+        rpMotorEditYear: motor.year,
+        rpMotorEditPrice: motor.price,
+        rpMotorEditStatus: motor.status,
+        rpMotorEditCondition: motor.condition,
+        rpMotorEditRepairStart: motor.repairStart,
+        rpMotorEditLastService: motor.lastService,
+        rpMotorEditNextService: motor.nextService
+      };
+      Object.entries(values).forEach(([id, value]) => {
+        const input = document.getElementById(id);
+        if (input) input.value = value ?? '';
+      });
+      if (editRepairStart && editStatus) editRepairStart.required = editStatus.value === 'Perbaikan';
+    }
+
+    const repairDurationDays = motor => {
+      if (motor.status !== 'Perbaikan' || !motor.repairStart) return null;
+      const start = new Date(`${motor.repairStart}T00:00:00`);
+      if (Number.isNaN(start.getTime())) return null;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      return Math.max(0, Math.floor((today - start) / 86400000));
+    };
+    const repairDurationLabel = motor => {
+      if (motor.status !== 'Perbaikan') return '—';
+      const days = repairDurationDays(motor);
+      return days === null ? 'Tanggal belum tersedia' : `${days} hari`;
+    };
 
     const filtered = () => {
       const q = (search?.value || '').trim().toLowerCase();
-      const s = status?.value || '', b = branch?.value || '', br = brand?.value || '';
+      const s = status?.value || '', br = brand?.value || '';
       return motors.filter(m => (!q || [m.id, m.name, m.plate].some(v => String(v).toLowerCase().includes(q)))
-        && (!s || m.status === s) && (!b || m.branch === b) && (!br || m.brand === br))
+        && (!s || m.status === s) && (!br || m.brand === br))
         .sort((a, b2) => String(a[sortKey]).localeCompare(String(b2[sortKey]), 'id', { numeric: true }) * sortDir);
     };
 
@@ -495,9 +561,7 @@
       set('rpMotorDays', rows.reduce((a, m) => a + Number(m.days), 0) + ' hari');
       set('rpMotorAvailMini', available + ' unit');
       set('rpMotorRepairMini', repair + ' unit');
-      set('rpMotorFooterInfo', rows.length + ' unit ditampilkan · 4 cabang · RYOKOU');
-      const util = rows.length ? Math.round(rented / rows.length * 100) : 0;
-      set('rpMotorUtil', util + '%');
+      set('rpMotorFooterInfo', rows.length + ' unit ditampilkan · RYOKOU');
       [['Tersedia', available, ''], ['Disewa', rented, 'gold'], ['Perbaikan', repair, 'red']].forEach(([label, value, cls]) => {
         const bar = document.querySelector(`[data-bar="${label}"]`);
         const num = document.querySelector(`[data-bar-count="${label}"]`);
@@ -514,22 +578,29 @@
         <td class="rp-cell-main">${esc(m.id)}</td>
         <td><div class="rp-motor-cell"><img class="rp-motor-thumb" src="../assets/${esc(m.photo)}" alt="${esc(m.name)}"><span>${esc(m.name)}<span class="rp-cell-sub">${esc(m.type)} · ${m.year}</span></span></div></td>
         <td>${esc(m.plate)}</td>
-        <td>${esc(m.branch)}</td>
+        <td>${esc(m.stnkNumber)}</td>
+        <td>${esc(m.taxYear)}</td>
         <td>${pill(m.status, toneForStatus(m.status))}</td>
+        <td>${esc(repairDurationLabel(m))}</td>
         <td class="rp-money">${money(m.price)}</td>
         <td>${m.days} hari</td>
         <td class="rp-money">${money(m.revenue)}</td>
-        <td><div class="rp-util"><div class="rp-chart-track"><div class="rp-chart-fill" style="width:${Math.min(100, m.days * 4)}%"></div></div><span>${Math.min(100, m.days * 4)}%</span></div></td>
         <td><button type="button" class="workflow-btn" data-detail="${esc(m.id)}"><i class="bi bi-eye"></i> Detail</button></td>
-      </tr>`).join('') : `<tr><td colspan="10"><div class="rp-empty"><i class="bi bi-inbox"></i>Tidak ada unit motor yang cocok dengan filter.</div></td></tr>`;
+      </tr>`).join('') : `<tr><td colspan="11"><div class="rp-empty"><i class="bi bi-inbox"></i>Tidak ada unit motor yang cocok dengan filter.</div></td></tr>`;
       const info = document.getElementById('rpMotorInfo');
       if (info) info.textContent = `Menampilkan ${rows.length} dari ${motors.length} unit motor`;
     }
 
     function renderModal(m) {
+      selectedMotor = m;
+      setMotorEditMode(false);
+      populateMotorEditForm(m);
       const setText = (key, value) => document.querySelectorAll(`[data-motor-field="${key}"]`).forEach(el => el.textContent = value ?? '—');
       setText('id', m.id); setText('name', m.name); setText('plate', m.plate);
-      setText('branch', m.branch); setText('year', m.year); setText('price', money(m.price));
+      setText('stnkNumber', m.stnkNumber); setText('taxYear', m.taxYear);
+      setText('repairDuration', repairDurationLabel(m));
+      setText('repairStart', fmtDate(m.repairStart));
+      setText('year', m.year); setText('price', money(m.price));
       setText('revenue', money(m.revenue)); setText('days', m.days + ' hari');
       setText('condition', m.condition); setText('lastService', fmtDate(m.lastService)); setText('nextService', fmtDate(m.nextService));
       const badge = document.querySelector('[data-motor-field="statusBadge"]');
@@ -545,8 +616,50 @@
       }
     }
 
+    document.getElementById('rpMotorEditButton')?.addEventListener('click', () => {
+      if (!selectedMotor) return;
+      populateMotorEditForm(selectedMotor);
+      setMotorEditMode(true);
+    });
+    document.getElementById('rpMotorEditCancel')?.addEventListener('click', () => setMotorEditMode(false));
+    editStatus?.addEventListener('change', () => {
+      if (editRepairStart) editRepairStart.required = editStatus.value === 'Perbaikan';
+    });
+    editForm?.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!selectedMotor || !editForm.reportValidity()) return;
+      const updatedMotor = {
+        ...selectedMotor,
+        name: document.getElementById('rpMotorEditName').value.trim(),
+        brand: document.getElementById('rpMotorEditBrand').value.trim(),
+        type: document.getElementById('rpMotorEditType').value.trim(),
+        plate: document.getElementById('rpMotorEditPlate').value.trim(),
+        stnkNumber: document.getElementById('rpMotorEditStnk').value.trim(),
+        taxYear: Number(document.getElementById('rpMotorEditTaxYear').value),
+        year: Number(document.getElementById('rpMotorEditYear').value),
+        price: Number(document.getElementById('rpMotorEditPrice').value),
+        status: editStatus.value,
+        condition: document.getElementById('rpMotorEditCondition').value.trim(),
+        repairStart: editRepairStart.value,
+        lastService: document.getElementById('rpMotorEditLastService').value,
+        nextService: document.getElementById('rpMotorEditNextService').value
+      };
+      const updatedMotors = motors.map(motor => motor.id === selectedMotor.id ? updatedMotor : motor);
+      try {
+        localStorage.setItem(LS_MOTOR, JSON.stringify(updatedMotors));
+      } catch (error) {
+        console.error('Gagal menyimpan perubahan data motor:', error);
+        toast('Perubahan gagal disimpan. Coba lagi.');
+        return;
+      }
+      motors.splice(0, motors.length, ...updatedMotors);
+      renderTable();
+      renderModal(updatedMotor);
+      toast('Data motor berhasil diperbarui.');
+    });
+
     [search].forEach(el => el?.addEventListener('input', renderTable));
-    [status, branch, brand].forEach(el => el?.addEventListener('change', renderTable));
+    [status, brand].forEach(el => el?.addEventListener('change', renderTable));
     document.querySelectorAll('[data-sort]').forEach(th => th.addEventListener('click', () => {
       const key = th.dataset.sort;
       sortDir = sortKey === key ? -sortDir : 1;
@@ -563,11 +676,11 @@
       const modalEl = document.getElementById('laporanDetailModal');
       if (modalEl && window.bootstrap) new bootstrap.Modal(modalEl).show();
     });
-    document.getElementById('rpMotorExport')?.addEventListener('click', () => csv('laporan-data-motor-ryokou.csv', ['ID', 'Motor', 'No Polisi', 'Cabang', 'Status', 'Tarif/Hari', 'Hari Disewa', 'Pendapatan', 'Servis Berikutnya'], filtered().map(m => [m.id, m.name, m.plate, m.branch, m.status, m.price, m.days, m.revenue, m.nextService])));
+    document.getElementById('rpMotorExport')?.addEventListener('click', () => csv('laporan-data-motor-ryokou.csv', ['ID', 'Motor', 'No Polisi', 'No STNK', 'Tahun Pajak', 'Status', 'Lama Perbaikan', 'Tarif/Hari', 'Hari Disewa', 'Pendapatan', 'Servis Berikutnya'], filtered().map(m => [m.id, m.name, m.plate, m.stnkNumber, m.taxYear, m.status, repairDurationLabel(m), m.price, m.days, m.revenue, m.nextService])));
     document.getElementById('rpMotorPrint')?.addEventListener('click', () => window.print());
     document.getElementById('rpMotorReset')?.addEventListener('click', () => {
       ['rpMotorSearch'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-      ['rpMotorStatus', 'rpMotorBranch', 'rpMotorBrand'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      ['rpMotorStatus', 'rpMotorBrand'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
       renderTable(); toast('Filter laporan direset.');
     });
 

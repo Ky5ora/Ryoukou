@@ -34,7 +34,7 @@ body.workflow-body.rp-page { background: var(--rp-bg); }
 .rp-stat-icon.red { background: #fdecec; color: var(--rp-red); }
 .rp-stat-icon.green { background: #e3f7ee; color: var(--rp-green); }
 .rp-stat strong { display: block; font-size: 20px; line-height: 1.15; font-weight: 800; color: var(--rp-ink); font-variant-numeric: tabular-nums; }
-.rp-stat span { display: block; margin-top: 3px; color: var(--rp-muted); font-size: 10px; }
+.rp-stat > div > span { display: block; margin-top: 3px; color: var(--rp-muted); font-size: 10px; }
 .rp-stat small { display: block; margin-top: 3px; font-size: 9px; color: var(--rp-green); font-weight: 700; }
 
 /* Make key icons clearer on the return and rental-history pages. */

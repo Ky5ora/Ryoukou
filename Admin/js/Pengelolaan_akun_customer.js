@@ -75,10 +75,6 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  function initials(name) {
-    return String(name || '').trim().split(/\s+/).slice(0, 2).map((p) => p[0].toUpperCase()).join('') || 'CS';
-  }
-
   function formatDate(iso) {
     if (!iso) return '-';
     const d = new Date(iso + 'T00:00:00');
@@ -130,17 +126,14 @@
         const actionIcon = isBlocked ? 'bi-unlock' : 'bi-slash-circle';
         const actionLabel = isBlocked ? 'Buka Blokir' : 'Blokir';
         const reason = isBlocked && item.alasanBlokir
-          ? `<span class="customer-reason">${escapeHtml(item.alasanBlokir)}</span>`
+          ? `<span class="customer-reason" title="${escapeHtml(item.alasanBlokir)}">${escapeHtml(item.alasanBlokir)}</span>`
           : '';
         return `
           <tr>
             <td>
               <div class="customer-person">
-                <span class="customer-avatar">${escapeHtml(initials(item.nama))}</span>
-                <span>
-                  <span class="customer-person-name">${escapeHtml(item.nama)}</span>
-                  <span class="customer-person-email">${escapeHtml(item.id)}</span>
-                </span>
+                <span class="customer-person-name">${escapeHtml(item.nama)}</span>
+                <span class="customer-person-email customer-person-id">${escapeHtml(item.id)}</span>
               </div>
             </td>
             <td>

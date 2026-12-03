@@ -185,19 +185,6 @@
   min-width: 120px;
 }
 
-.pegawai-avatar {
-  display: grid;
-  flex: 0 0 23px;
-  width: 23px;
-  height: 23px;
-  place-items: center;
-  border-radius: 50%;
-  background: #e3f1f3;
-  color: #104650;
-  font-size: 7px;
-  font-weight: 800;
-}
-
 .pegawai-person-name {
   overflow: hidden;
   color: #29394b;
@@ -250,6 +237,22 @@
 .pegawai-badge.nonaktif {
   background: #f0f2f4;
   color: #7a8795;
+}
+
+.pegawai-badge.status-toggle {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+  transition: filter .18s ease;
+}
+
+.pegawai-badge.status-toggle:hover {
+  filter: brightness(.95);
+}
+
+.pegawai-badge.status-toggle:focus-visible {
+  outline: 2px solid #12677b;
+  outline-offset: 2px;
 }
 
 .pegawai-actions {

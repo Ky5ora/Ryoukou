@@ -48,9 +48,11 @@ document.querySelectorAll('form[data-demo]').forEach((form) => {
         let employees = [];
         try { employees = JSON.parse(localStorage.getItem('ryokouAdminPegawai_v1') || '[]'); }
         catch (error) { console.warn(error); }
-        const employee = employees.find(item => (
-          String(item?.email || '').toLowerCase() === email && (item?.status || 'Aktif') === 'Aktif'
-        ));
+        const employee = employees.find(item => String(item?.email || '').toLowerCase() === email);
+        if (employee && (employee.status || 'Aktif') !== 'Aktif') {
+          showError('Akun pegawai sedang nonaktif. Hubungi admin.');
+          return;
+        }
         if (email === 'pegawai001@gmail.com' || employee) {
           role = 'pegawai';
           name = employee?.nama || 'Pegawai RYOKOU';

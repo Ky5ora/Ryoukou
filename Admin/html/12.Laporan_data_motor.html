@@ -31,7 +31,7 @@
       <div class="workflow-heading">
         <div>
           <h1><i class="bi bi-file-earmark-text me-2" style="color:#104650"></i>Laporan Data Motor</h1>
-          <p>Ringkasan inventaris, status unit, tingkat utilisasi, pendapatan, dan jadwal perawatan seluruh cabang.</p>
+          <p>Ringkasan inventaris, status unit, pendapatan, dan jadwal perawatan motor.</p>
         </div>
         <div class="rp-heading-actions">
           <a class="workflow-btn" href="6.Kelola_data_motor.html"><i class="bi bi-sliders"></i> Kelola Data Motor</a>
@@ -41,12 +41,11 @@
       </div>
 
       <div class="row g-3 mb-3">
-        <div class="col-6 col-lg-4 col-xl-2"><div class="workflow-card rp-stat"><span class="rp-stat-icon"><i class="bi bi-scooter" aria-hidden="true"></i></span><div><strong id="rpMotorTotal">0</strong><span>Total Unit Motor</span></div></div></div>
-        <div class="col-6 col-lg-4 col-xl-2"><div class="workflow-card rp-stat"><span class="rp-stat-icon green"><i class="bi bi-check-circle" aria-hidden="true"></i></span><div><strong id="rpMotorAvailable">0</strong><span>Tersedia</span></div></div></div>
-        <div class="col-6 col-lg-4 col-xl-2"><div class="workflow-card rp-stat"><span class="rp-stat-icon gold"><i class="bi bi-key" aria-hidden="true"></i></span><div><strong id="rpMotorRented">0</strong><span>Disewa</span></div></div></div>
-        <div class="col-6 col-lg-4 col-xl-2"><div class="workflow-card rp-stat"><span class="rp-stat-icon red"><i class="bi bi-tools" aria-hidden="true"></i></span><div><strong id="rpMotorRepair">0</strong><span>Perbaikan</span></div></div></div>
-        <div class="col-6 col-lg-4 col-xl-2"><div class="workflow-card rp-stat"><span class="rp-stat-icon blue"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></span><div><strong id="rpMotorUtil">0%</strong><span>Tingkat Utilisasi</span></div></div></div>
-        <div class="col-6 col-lg-4 col-xl-2"><div class="workflow-card rp-stat"><span class="rp-stat-icon gold"><i class="bi bi-cash-stack" aria-hidden="true"></i></span><div><strong style="font-size:15px" id="rpMotorRevenue">Rp 0</strong><span>Pendapatan Unit</span></div></div></div>
+        <div class="col-6 col-lg-4 col-xl"><div class="workflow-card rp-stat"><span class="rp-stat-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M8 17.5 10 11h3.5l4.5 6.5M10 11 8.5 9h4l2 2m1 0 1.5-3h2l1.5 3.5M11 13.5h3l1 2.5h-4z"/></svg></span><div><strong id="rpMotorTotal">0</strong><span>Total Unit Motor</span></div></div></div>
+        <div class="col-6 col-lg-4 col-xl"><div class="workflow-card rp-stat"><span class="rp-stat-icon green"><i class="bi bi-check-circle" aria-hidden="true"></i></span><div><strong id="rpMotorAvailable">0</strong><span>Tersedia</span></div></div></div>
+        <div class="col-6 col-lg-4 col-xl"><div class="workflow-card rp-stat"><span class="rp-stat-icon gold"><i class="bi bi-key" aria-hidden="true"></i></span><div><strong id="rpMotorRented">0</strong><span>Disewa</span></div></div></div>
+        <div class="col-6 col-lg-4 col-xl"><div class="workflow-card rp-stat"><span class="rp-stat-icon red"><i class="bi bi-tools" aria-hidden="true"></i></span><div><strong id="rpMotorRepair">0</strong><span>Perbaikan</span></div></div></div>
+        <div class="col-6 col-lg-4 col-xl"><div class="workflow-card rp-stat"><span class="rp-stat-icon gold"><i class="bi bi-cash-stack" aria-hidden="true"></i></span><div><strong style="font-size:15px" id="rpMotorRevenue">Rp 0</strong><span>Pendapatan Unit</span></div></div></div>
       </div>
       <div class="row g-3 mb-3">
         <div class="col-xl-4">
@@ -58,7 +57,6 @@
             <hr class="workflow-divider">
             <h3 class="workflow-section-title"><i class="bi bi-info-circle"></i> Interpretasi Laporan</h3>
             <ul class="rp-note-list">
-              <li><b>Utilisasi</b> = unit disewa ÷ total unit. Target ideal &gt; 60%.</li>
               <li><b>Pendapatan unit</b> = akumulasi tarif harian × hari sewa pada periode laporan.</li>
               <li>Unit berstatus <b>Perbaikan</b> belum dapat dijadwalkan sewa.</li>
               <li>Servis yang lewat jadwal ditandai pada detail unit.</li>
@@ -76,7 +74,6 @@
               <div><small>Total Hari Disewa</small><strong id="rpMotorDays">0 hari</strong></div>
               <div><small>Pendapatan Terakumulasi</small><strong id="rpMotorRevenueAlt">Rp 0</strong></div>
             </div>
-            <div class="rp-inline-alert info mt-3"><i class="bi bi-lightbulb"></i><span>Gunakan filter cabang untuk membandingkan kinerja 4 lokasi RYOKOU: Batu Sarimun, Batu Diponegoro, Malang Lowokwaru, dan Malang Klojen.</span></div>
             <div class="row g-2 mt-3">
               <div class="col-md-6"><div class="rp-fine-row"><label>Unit tersedia</label><span class="rp-money" id="rpMotorAvailMini">0</span></div></div>
               <div class="col-md-6"><div class="rp-fine-row"><label>Unit dalam perbaikan</label><span class="rp-money" id="rpMotorRepairMini">0</span></div></div>
@@ -93,7 +90,6 @@
         <div class="rp-toolbar">
           <div class="rp-search"><i class="bi bi-search"></i><input type="search" id="rpMotorSearch" class="form-control" placeholder="Cari ID, merek, atau no. polisi..."></div>
           <select id="rpMotorStatus" class="form-select rp-filter" aria-label="Filter status"><option value="">Semua Status</option><option>Tersedia</option><option>Disewa</option><option>Perbaikan</option></select>
-          <select id="rpMotorBranch" class="form-select rp-filter" aria-label="Filter cabang"><option value="">Semua Cabang</option><option>Batu · Sarimun</option><option>Batu · Diponegoro</option><option>Malang · Lowokwaru</option><option>Malang · Klojen</option></select>
           <select id="rpMotorBrand" class="form-select rp-filter" aria-label="Filter merek"><option value="">Semua Merek</option><option>Honda</option><option>Yamaha</option></select>
           <span class="rp-count" id="rpMotorInfo">Menampilkan 0 unit</span>
         </div>
@@ -102,16 +98,16 @@
             <thead><tr>
               <th class="rp-sortable" data-sort="id">ID <i class="bi bi-arrow-down-up"></i></th>
               <th class="rp-sortable" data-sort="name">Motor <i class="bi bi-arrow-down-up"></i></th>
-              <th>No. Polisi</th><th>Cabang</th><th>Status</th>
+              <th>No. Polisi</th><th>No. STNK</th><th>Tahun Pajak</th><th>Status</th><th>Lama Perbaikan</th>
               <th class="rp-sortable" data-sort="price">Tarif / Hari <i class="bi bi-arrow-down-up"></i></th>
               <th class="rp-sortable" data-sort="days">Hari Disewa <i class="bi bi-arrow-down-up"></i></th>
               <th class="rp-sortable" data-sort="revenue">Pendapatan <i class="bi bi-arrow-down-up"></i></th>
-              <th>Utilisasi</th><th>Aksi</th>
+              <th>Aksi</th>
             </tr></thead>
             <tbody id="rpMotorRows"></tbody>
           </table>
         </div>
-        <div class="rp-footer"><span>Laporan ini merupakan data contoh untuk keperluan desain admin. Nilai akan berasal dari database Supabase setelah integrasi backend.</span><span id="rpMotorFooterInfo">4 cabang · RYOKOU</span></div>
+        <div class="rp-footer"><span>Laporan ini merupakan data contoh untuk keperluan desain admin. Nilai akan berasal dari database Supabase setelah integrasi backend.</span><span id="rpMotorFooterInfo">RYOKOU</span></div>
       </article>
     </section>
   </main>
@@ -125,16 +121,20 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
       </div>
       <div class="modal-body">
+        <div id="rpMotorDetailView">
         <div class="row g-3">
           <div class="col-md-5"><img class="w-100 rounded" style="max-height:210px;object-fit:cover" data-motor-field="photo" alt="Foto unit motor"></div>
           <div class="col-md-7">
             <div class="d-flex align-items-center gap-2 mb-2"><h5 class="mb-0" data-motor-field="name">—</h5><span class="rp-pill gray" data-motor-field="statusBadge">—</span></div>
             <dl class="rp-modal-kv">
               <dt>No. Polisi</dt><dd data-motor-field="plate">—</dd>
-              <dt>Cabang</dt><dd data-motor-field="branch">—</dd>
+              <dt>No. STNK</dt><dd data-motor-field="stnkNumber">—</dd>
+              <dt>Tahun Pajak</dt><dd data-motor-field="taxYear">—</dd>
               <dt>Tahun</dt><dd data-motor-field="year">—</dd>
               <dt>Tarif / Hari</dt><dd data-motor-field="price">—</dd>
               <dt>Kondisi</dt><dd data-motor-field="condition">—</dd>
+              <dt>Mulai Perbaikan</dt><dd data-motor-field="repairStart">—</dd>
+              <dt>Lama Perbaikan</dt><dd data-motor-field="repairDuration">—</dd>
             </dl>
           </div>
         </div>
@@ -148,8 +148,31 @@
         <dl class="rp-modal-kv"><dt>Servis Terakhir</dt><dd data-motor-field="lastService">—</dd><dt>Servis Berikutnya</dt><dd data-motor-field="nextService">—</dd></dl>
         <h6 class="workflow-section-title"><i class="bi bi-clock-history"></i> Penyewaan Terkait</h6>
         <div id="rpMotorHistory"></div>
+        </div>
+        <form id="rpMotorEditForm" class="d-none">
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label" for="rpMotorEditName">Nama Motor</label><input class="form-control" id="rpMotorEditName" required></div>
+            <div class="col-md-6"><label class="form-label" for="rpMotorEditBrand">Merek</label><input class="form-control" id="rpMotorEditBrand" required></div>
+            <div class="col-md-6"><label class="form-label" for="rpMotorEditType">Tipe</label><input class="form-control" id="rpMotorEditType" required></div>
+            <div class="col-md-6"><label class="form-label" for="rpMotorEditPlate">No. Polisi</label><input class="form-control" id="rpMotorEditPlate" required></div>
+            <div class="col-md-6"><label class="form-label" for="rpMotorEditStnk">No. STNK</label><input class="form-control" id="rpMotorEditStnk" required></div>
+            <div class="col-md-6"><label class="form-label" for="rpMotorEditTaxYear">Tahun Pajak</label><input class="form-control" id="rpMotorEditTaxYear" type="number" min="2000" max="2100" step="1" required></div>
+            <div class="col-md-6"><label class="form-label" for="rpMotorEditYear">Tahun Motor</label><input class="form-control" id="rpMotorEditYear" type="number" min="1900" max="2100" step="1" required></div>
+            <div class="col-md-6"><label class="form-label" for="rpMotorEditPrice">Tarif / Hari (Rp)</label><input class="form-control" id="rpMotorEditPrice" type="number" min="0" step="1000" required></div>
+            <div class="col-md-6"><label class="form-label" for="rpMotorEditStatus">Status</label><select class="form-select" id="rpMotorEditStatus" required><option>Tersedia</option><option>Disewa</option><option>Perbaikan</option></select></div>
+            <div class="col-md-6"><label class="form-label" for="rpMotorEditCondition">Kondisi</label><input class="form-control" id="rpMotorEditCondition" required></div>
+            <div class="col-md-6"><label class="form-label" for="rpMotorEditRepairStart">Mulai Perbaikan</label><input class="form-control" id="rpMotorEditRepairStart" type="date"></div>
+            <div class="col-md-6"><label class="form-label" for="rpMotorEditLastService">Servis Terakhir</label><input class="form-control" id="rpMotorEditLastService" type="date"></div>
+            <div class="col-md-6"><label class="form-label" for="rpMotorEditNextService">Servis Berikutnya</label><input class="form-control" id="rpMotorEditNextService" type="date"></div>
+          </div>
+        </form>
       </div>
-      <div class="modal-footer"><button type="button" class="workflow-btn" data-bs-dismiss="modal">Tutup</button><a href="6.Kelola_data_motor.html" class="workflow-btn primary"><i class="bi bi-pencil-square"></i> Ubah Data Motor</a></div>
+      <div class="modal-footer">
+        <button type="button" class="workflow-btn" data-bs-dismiss="modal">Tutup</button>
+        <button type="button" class="workflow-btn d-none" id="rpMotorEditCancel">Batal</button>
+        <button type="button" class="workflow-btn primary" id="rpMotorEditButton"><i class="bi bi-pencil-square"></i> Ubah Data Motor</button>
+        <button type="submit" class="workflow-btn primary d-none" id="rpMotorEditSave" form="rpMotorEditForm"><i class="bi bi-check-lg"></i> Simpan Perubahan</button>
+      </div>
     </div>
   </div>
 </div>

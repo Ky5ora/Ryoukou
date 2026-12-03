@@ -4,6 +4,7 @@
  */
 (() => {
   const STORAGE_KEY = 'ryokouAdminPegawai_v1';
+  const NAME_MIGRATION_KEY = 'ryokouAdminPegawaiNamesMigration_v2';
   const PER_PAGE = 8;
   const DEFAULT_ACCESS = [
     'Transaksi Walk-in',
@@ -16,7 +17,7 @@
   const seedData = [
     {
       id: 'PGW-001',
-      nama: 'Nisraz Rizki Ramadhan',
+      nama: 'Niszral Zidan Rizki Ramadhan',
       email: 'Pegawai001@gmail.com',
       telepon: '081234567890',
       jabatan: 'Pegawai',
@@ -78,9 +79,16 @@
             status: item.status || 'Aktif',
             akses: Array.isArray(item.akses) ? item.akses : [...DEFAULT_ACCESS],
           }));
+          if (localStorage.getItem(NAME_MIGRATION_KEY) !== '1') {
+            list.forEach((item) => {
+              const seed = seedData.find((seedItem) => seedItem.id === item.id);
+              if (seed) item.nama = seed.nama;
+            });
+            localStorage.setItem(NAME_MIGRATION_KEY, '1');
+          }
+          const primary = list.find((item) => item.id === 'PGW-001');
           const loginEmail = 'pegawai001@gmail.com';
           if (!list.some((item) => String(item.email || '').toLowerCase() === loginEmail)) {
-            const primary = list.find((item) => item.id === 'PGW-001');
             if (primary) primary.email = 'Pegawai001@gmail.com';
             else list.unshift(seedData[0]);
           }
@@ -93,6 +101,7 @@
     }
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(seedData));
+    localStorage.setItem(NAME_MIGRATION_KEY, '1');
     return seedData.map((item) => ({ ...item, akses: [...item.akses] }));
   }
 
@@ -111,15 +120,6 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
-  }
-
-  function initials(name) {
-    return String(name || '')
-      .trim()
-      .split(/\s+/)
-      .slice(0, 2)
-      .map((part) => part.charAt(0).toUpperCase())
-      .join('') || 'PG';
   }
 
   function showToast(message, isError = false) {
@@ -164,13 +164,19 @@
           <td class="pegawai-number">${start + index + 1}</td>
           <td>
             <div class="pegawai-person">
-              <span class="pegawai-avatar">${escapeHtml(initials(item.nama))}</span>
               <span class="pegawai-person-name">${escapeHtml(item.nama)}</span>
             </div>
           </td>
           <td class="pegawai-email">${escapeHtml(item.email)}</td>
           <td><span class="pegawai-role">${escapeHtml(item.jabatan)}</span></td>
-          <td><span class="pegawai-badge ${item.status === 'Aktif' ? 'aktif' : 'nonaktif'}">${escapeHtml(item.status)}</span></td>
+          <td>
+            <button class="pegawai-badge status-toggle ${item.status === 'Aktif' ? 'aktif' : 'nonaktif'}" type="button"
+              data-action="toggle-status" data-id="${escapeHtml(item.id)}"
+              aria-pressed="${item.status === 'Aktif'}" aria-label="Ubah status ${escapeHtml(item.nama)} dari ${escapeHtml(item.status)}"
+              title="Klik untuk mengubah status">
+              ${escapeHtml(item.status)}
+            </button>
+          </td>
           <td>
             <div class="pegawai-actions">
               <button class="pegawai-icon-btn edit" type="button" data-action="edit" data-id="${escapeHtml(item.id)}" title="Ubah" aria-label="Ubah ${escapeHtml(item.nama)}">
@@ -272,16 +278,15 @@
       email: String(form.get('email') || '').trim(),
       telepon: String(form.get('telepon') || '').trim(),
       jabatan: 'Pegawai',
-      status: 'Aktif',
       akses: access,
     };
 
     if (editingId) {
       const index = data.findIndex((item) => item.id === editingId);
-      if (index !== -1) data[index] = { ...data[index], ...payload };
+      if (index !== -1) data[index] = { ...data[index], ...payload, status: data[index].status };
       showToast('Data pegawai berhasil diperbarui.');
     } else {
-      data.unshift({ id: makeId(), ...payload });
+      data.unshift({ id: makeId(), ...payload, status: 'Aktif' });
       showToast('Akun pegawai berhasil ditambahkan.');
     }
 
@@ -338,6 +343,13 @@
       if (!button) return;
       const item = data.find((entry) => entry.id === button.dataset.id);
       if (!item) return;
+      if (button.dataset.action === 'toggle-status') {
+        item.status = item.status === 'Aktif' ? 'Nonaktif' : 'Aktif';
+        saveData();
+        applyFilters();
+        showToast(`Status ${item.nama} diubah menjadi ${item.status}.`);
+        return;
+      }
       if (button.dataset.action === 'edit') openEditForm(item);
       if (button.dataset.action === 'delete') openDeleteModal(item);
     });
