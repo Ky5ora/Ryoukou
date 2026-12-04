@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="../css/admin-sidebar.css">
   <link rel="stylesheet" href="../css/workflow-pages.css">
   <link rel="stylesheet" href="../css/admin-report-pages.css">
+  <script src="../js/react-embed.js"></script>
+  <link rel="stylesheet" href="../css/react-embed.css" />
 </head>
 <body class="workflow-body rp-page" data-page="pengembalian" data-active-page="10.Pengembalian.html">
 <div class="workflow-layout">
@@ -63,10 +65,10 @@
           </select>
           <select id="rpReturnBranch" class="form-select rp-filter" aria-label="Filter cabang">
             <option value="">Semua Cabang</option>
-            <option>Batu · Sarimun</option>
-            <option>Batu · Diponegoro</option>
-            <option>Malang · Lowokwaru</option>
-            <option>Malang · Klojen</option>
+            <option>Batu Â· Sarimun</option>
+            <option>Batu Â· Diponegoro</option>
+            <option>Malang Â· Lowokwaru</option>
+            <option>Malang Â· Klojen</option>
           </select>
           <span class="rp-count" id="rpReturnInfo">Menampilkan 0 data</span>
         </div>
@@ -91,26 +93,26 @@
             <article class="workflow-card rp-card">
               <div class="workflow-card-title">
                 <div><h2>Detail Penyewaan</h2><p class="rp-panel-hint">Data ini menjadi dasar perhitungan tagihan akhir.</p></div>
-                <span class="rp-pill gold" id="rpReturnStatusPill"><span data-return-field="pillStatus">—</span></span>
+                <span class="rp-pill gold" id="rpReturnStatusPill"><span data-return-field="pillStatus">â€”</span></span>
               </div>
               <h3 class="rp-section-title"><i class="bi bi-person-circle"></i> Data Penyewa <span class="rp-step">Langkah 1</span></h3>
               <dl class="rp-kv">
-                <dt>ID Penyewaan</dt><dd data-return-field="id">—</dd>
-                <dt>Nama Penyewa</dt><dd data-return-field="customer">—</dd>
-                <dt>No. HP</dt><dd data-return-field="phone">—</dd>
-                <dt>Jaminan Identitas</dt><dd data-return-field="guarantee">—</dd>
+                <dt>ID Penyewaan</dt><dd data-return-field="id">â€”</dd>
+                <dt>Nama Penyewa</dt><dd data-return-field="customer">â€”</dd>
+                <dt>No. HP</dt><dd data-return-field="phone">â€”</dd>
+                <dt>Jaminan Identitas</dt><dd data-return-field="guarantee">â€”</dd>
               </dl>
               <div class="rp-inline-alert info mt-2"><i class="bi bi-shield-check"></i><span>Verifikasi jaminan fisik (KTP/SIM) sebelum unit diserahkan kembali. Jaminan tidak disimpan digital.</span></div>
 
               <h3 class="rp-section-title"><i class="bi bi-scooter"></i> Unit &amp; Waktu Sewa <span class="rp-step">Langkah 2</span></h3>
               <dl class="rp-kv">
-                <dt>Unit Motor</dt><dd data-return-field="motor">—</dd>
-                <dt>No. Polisi</dt><dd data-return-field="plate">—</dd>
-                <dt>Cabang</dt><dd data-return-field="branch">—</dd>
-                <dt>Periode Sewa</dt><dd data-return-field="period">—</dd>
-                <dt>Lokasi Pengembalian</dt><dd data-return-field="location">—</dd>
-                <dt>Total Sewa</dt><dd data-return-field="rentTotal">—</dd>
-                <dt>Tarif Denda / Jam</dt><dd data-return-field="lateRate">—</dd>
+                <dt>Unit Motor</dt><dd data-return-field="motor">â€”</dd>
+                <dt>No. Polisi</dt><dd data-return-field="plate">â€”</dd>
+                <dt>Cabang</dt><dd data-return-field="branch">â€”</dd>
+                <dt>Periode Sewa</dt><dd data-return-field="period">â€”</dd>
+                <dt>Lokasi Pengembalian</dt><dd data-return-field="location">â€”</dd>
+                <dt>Total Sewa</dt><dd data-return-field="rentTotal">â€”</dd>
+                <dt>Tarif Denda / Jam</dt><dd data-return-field="lateRate">â€”</dd>
               </dl>
             </article>
 
@@ -171,7 +173,7 @@
                 <span class="rp-money" data-fine-field="late">Rp 0</span>
               </div>
               <div class="rp-fine-row">
-                <label class="d-flex align-items-center gap-2"><input type="checkbox" id="fineRegion" class="form-check-input mt-0"> Pelanggaran wilayah <span class="rp-fine-hint">Wilayah aman: Malang–Batu</span></label>
+                <label class="d-flex align-items-center gap-2"><input type="checkbox" id="fineRegion" class="form-check-input mt-0"> Pelanggaran wilayah <span class="rp-fine-hint">Wilayah aman: Malangâ€“Batu</span></label>
                 <span class="rp-money" data-fine-field="region">Rp 0</span>
               </div>
               <div class="rp-fine-row">
@@ -199,8 +201,8 @@
             <article class="workflow-card rp-card">
               <div class="workflow-card-title"><div><h2>Kebijakan Pengembalian</h2><p class="rp-panel-hint">Rujukan perhitungan denda RYOKOU.</p></div></div>
               <ul class="rp-note-list">
-                <li>Denda keterlambatan = tarif per jam unit × jumlah jam keterlambatan (dibulatkan ke atas).</li>
-                <li>Pelanggaran batas wilayah aman Malang–Batu: <b>Rp 300.000,00</b>.</li>
+                <li>Denda keterlambatan = tarif per jam unit Ã— jumlah jam keterlambatan (dibulatkan ke atas).</li>
+                <li>Pelanggaran batas wilayah aman Malangâ€“Batu: <b>Rp 300.000,00</b>.</li>
                 <li>Kerusakan unit diganti sesuai perkiraan biaya perbaikan yang diinput admin, atau diperbaiki sendiri setelah mendapat persetujuan.</li>
                 <li>Pengembalian diwakilkan wajib menyertakan surat pertanggungjawaban dan bukti ketidakhadiran penyewa.</li>
                 <li>Jaminan KTP/SIM fisik dikembalikan setelah seluruh tagihan lunas.</li>
@@ -225,3 +227,5 @@
 <script src="../js/admin-report-pages.js"></script>
 </body>
 </html>
+
+

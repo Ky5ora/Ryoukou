@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="../css/admin-sidebar.css">
   <link rel="stylesheet" href="../css/workflow-pages.css">
   <link rel="stylesheet" href="../css/payment-page.css">
+  <script src="../js/react-embed.js"></script>
+  <link rel="stylesheet" href="../css/react-embed.css" />
 </head>
 <body class="workflow-body" data-active-page="9.Pembayaran.html">
 <div class="workflow-layout">
@@ -62,7 +64,7 @@
             <span class="workflow-form-label">Bukti Pembayaran</span>
             <div class="workflow-side-preview payment-proof-preview">
               <img src="../assets/payment-proof-demo.jpg" alt="Bukti pembayaran QRIS">
-              <div class="preview-copy"><strong>bukti_pembayaran.jpg</strong><small>JPG · 1,8 MB</small></div>
+              <div class="preview-copy"><strong>bukti_pembayaran.jpg</strong><small>JPG Â· 1,8 MB</small></div>
               <button type="button" class="workflow-btn" data-preview-payment><i class="bi bi-search"></i> Lihat Gambar</button>
             </div>
             <form id="paymentValidationForm" novalidate>
@@ -102,8 +104,8 @@
         <div class="d-flex align-items-center gap-2"><span class="proof-modal-icon"><i class="bi bi-qr-code"></i></span><div><h5 class="modal-title" id="paymentPreviewTitle">Bukti Pembayaran QRIS</h5><small id="paymentModalTransaction">Transaksi #TRX-001</small></div></div>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
       </div>
-      <div class="proof-modal-meta"><strong id="paymentProofMeta">TRX-001 · Rp 80.000 · Hash Aurelia</strong><span id="paymentProofTime">26 Apr 2025, 09:15 WIB</span></div>
-      <div class="modal-body"><div class="proof-image-wrap"><img src="../assets/payment-proof-demo.jpg" alt="Tampilan bukti pembayaran QRIS" id="paymentProofLarge"></div><p class="proof-caption">Ryokou Rental Motor · Bukti pembayaran pelanggan</p></div>
+      <div class="proof-modal-meta"><strong id="paymentProofMeta">TRX-001 Â· Rp 80.000 Â· Hash Aurelia</strong><span id="paymentProofTime">26 Apr 2025, 09:15 WIB</span></div>
+      <div class="modal-body"><div class="proof-image-wrap"><img src="../assets/payment-proof-demo.jpg" alt="Tampilan bukti pembayaran QRIS" id="paymentProofLarge"></div><p class="proof-caption">Ryokou Rental Motor Â· Bukti pembayaran pelanggan</p></div>
       <div class="modal-footer"><button type="button" class="workflow-btn" data-bs-dismiss="modal">Tutup</button><a class="workflow-btn primary" id="paymentProofDownload" href="../assets/payment-proof-demo.jpg" download="Bukti-Pembayaran-TRX-001.jpg"><i class="bi bi-download"></i> Unduh Bukti Bayar</a></div>
     </div>
   </div>
@@ -117,3 +119,4 @@
 <script src="../js/profile-dropdown-universal.js"></script>
 </body>
 </html>
+

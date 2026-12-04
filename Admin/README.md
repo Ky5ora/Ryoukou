@@ -11,15 +11,17 @@
 - `Riwayat_penyewaan.html` — daftar riwayat transaksi.
 - `Laporan_data_motor.html` — ringkasan laporan unit motor.
 - `invoice.html` — invoice pelanggan, cetak/simpan PDF, dan berbagi melalui WhatsApp.
+- `Kelola_data_pegawai.html` dan `Pengelolaan_akun_customer.html` — pengelolaan akun pegawai dan customer.
 - `Pengaturan.html` — pengaturan akun admin yang dibuka dari menu profil (bukan dari sidebar), termasuk ubah foto profil.
 
 ## File utama
+- `html/index.html` menjadi panel admin gabungan untuk membuka dashboard, motor, transaksi, laporan, pegawai, akun customer, dan pengaturan.
 - `auth.css` dan `auth.js` untuk halaman login, daftar, dan pemulihan sandi
 - `dashboard.css` dan `dashboard.js` untuk dashboard admin
 - `index.html`, `style.css`, `script.js`, dan `assets/` dari versi katalog rental motor sebelumnya
 
 ## Menjalankan
-Buka folder ini di VS Code, lalu klik kanan file yang ingin dilihat dan pilih **Open with Live Server**. Bisa juga membuka HTML langsung melalui browser. Bootstrap Icons dan font Google membutuhkan koneksi internet.
+Buka `html/index.html` menggunakan **Open with Live Server** agar halaman gabungan dapat memuat file halaman admin lainnya. Halaman HTML individual tetap dapat dibuka langsung melalui browser. Bootstrap Icons dan font Google membutuhkan koneksi internet.
 
 ## Catatan
 Ini front-end demo. Data login, akun, email verifikasi, transaksi, dan password belum disimpan/diolah oleh backend atau database. Nilai dashboard dan harga merupakan data contoh. Screenshot yang diberikan menjadi acuan layout dan warna; tampilan dapat berbeda sedikit karena ukuran layar, font, dan browser.

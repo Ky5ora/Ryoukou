@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="../css/admin-sidebar.css">
   <link rel="stylesheet" href="../css/workflow-pages.css">
   <link rel="stylesheet" href="../css/admin-report-pages.css">
+  <script src="../js/react-embed.js"></script>
+  <link rel="stylesheet" href="../css/react-embed.css" />
 </head>
 <body class="workflow-body rp-page" data-page="riwayat" data-active-page="11.Riwayat_penyewaan.html">
 <div class="workflow-layout">
@@ -65,10 +67,10 @@
           </select>
           <select id="rpHistoryBranch" class="form-select rp-filter" aria-label="Filter cabang">
             <option value="">Semua Cabang</option>
-            <option>Batu · Sarimun</option>
-            <option>Batu · Diponegoro</option>
-            <option>Malang · Lowokwaru</option>
-            <option>Malang · Klojen</option>
+            <option>Batu Â· Sarimun</option>
+            <option>Batu Â· Diponegoro</option>
+            <option>Malang Â· Lowokwaru</option>
+            <option>Malang Â· Klojen</option>
           </select>
           <label class="visually-hidden" for="rpHistoryFrom">Dari tanggal</label>
           <input type="date" id="rpHistoryFrom" class="form-control" style="width:auto" aria-label="Dari tanggal">
@@ -111,23 +113,23 @@
   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header">
-        <div><h5 class="modal-title" id="riwayatDetailTitle">Detail Penyewaan <span data-history-field="id">—</span></h5><small class="text-secondary">Riwayat lengkap transaksi RYOKOU</small></div>
+        <div><h5 class="modal-title" id="riwayatDetailTitle">Detail Penyewaan <span data-history-field="id">â€”</span></h5><small class="text-secondary">Riwayat lengkap transaksi RYOKOU</small></div>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
       </div>
       <div class="modal-body">
         <div class="d-flex justify-content-between align-items-center mb-3">
-          <span class="rp-pill gray" data-history-field="statusBadge">—</span>
-          <span class="rp-pill green"><i class="bi bi-wallet2"></i> <span data-history-field="payment">—</span></span>
+          <span class="rp-pill gray" data-history-field="statusBadge">â€”</span>
+          <span class="rp-pill green"><i class="bi bi-wallet2"></i> <span data-history-field="payment">â€”</span></span>
         </div>
         <div class="row g-3">
           <div class="col-md-6">
             <h6 class="workflow-section-title"><i class="bi bi-person"></i> Pelanggan &amp; Unit</h6>
             <dl class="rp-modal-kv">
-              <dt>Nama</dt><dd data-history-field="customer">—</dd>
-              <dt>No. HP</dt><dd data-history-field="phone">—</dd>
-              <dt>Unit Motor</dt><dd data-history-field="motor">—</dd>
-              <dt>Cabang</dt><dd data-history-field="branch">—</dd>
-              <dt>Periode</dt><dd data-history-field="period">—</dd>
+              <dt>Nama</dt><dd data-history-field="customer">â€”</dd>
+              <dt>No. HP</dt><dd data-history-field="phone">â€”</dd>
+              <dt>Unit Motor</dt><dd data-history-field="motor">â€”</dd>
+              <dt>Cabang</dt><dd data-history-field="branch">â€”</dd>
+              <dt>Periode</dt><dd data-history-field="period">â€”</dd>
             </dl>
           </div>
           <div class="col-md-6">
@@ -138,9 +140,9 @@
         <hr class="workflow-divider">
         <h6 class="workflow-section-title"><i class="bi bi-receipt"></i> Rincian Pembayaran</h6>
         <div class="rp-modal-stats">
-          <div><small>Total Sewa</small><strong data-history-field="total">—</strong></div>
-          <div><small>Total Denda</small><strong data-history-field="fine">—</strong></div>
-          <div><small>Grand Total</small><strong data-history-field="grand">—</strong></div>
+          <div><small>Total Sewa</small><strong data-history-field="total">â€”</strong></div>
+          <div><small>Total Denda</small><strong data-history-field="fine">â€”</strong></div>
+          <div><small>Grand Total</small><strong data-history-field="grand">â€”</strong></div>
         </div>
         <div class="rp-inline-alert info mt-3"><i class="bi bi-shield-check"></i><span>Bukti pembayaran dan dokumen pendukung tersimpan pada data transaksi. Admin dapat membuka invoice untuk detail cetak.</span></div>
       </div>
@@ -163,3 +165,5 @@
 <script src="../js/admin-report-pages.js"></script>
 </body>
 </html>
+
+

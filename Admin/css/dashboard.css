@@ -50,13 +50,13 @@ body {
   height:100%;
   border-radius:50%;
   background:conic-gradient(#0C4651 0% 46%, #E59500 46% 77%, #FF0000 77% 100%);
-  -webkit-mask:radial-gradient(farthest-side, transparent 57%, #000 58% 90%, transparent 91%);
-  mask:radial-gradient(farthest-side, transparent 57%, #000 58% 90%, transparent 91%);
+  -webkit-mask:radial-gradient(farthest-side, transparent 46%, #000 47% 90%, transparent 91%);
+  mask:radial-gradient(farthest-side, transparent 46%, #000 47% 90%, transparent 91%);
 }
-.status-donut-label { position:absolute; z-index:1; white-space:nowrap; font-size:10px !important; line-height:1; }
-.status-donut-label-available { top:44%; right:10%; }
-.status-donut-label-rented { bottom:21%; left:22%; }
-.status-donut-label-repair { top:21%; left:22%; }
+.status-donut-label { position:absolute; z-index:1; white-space:nowrap; font-size:10px !important; line-height:1; font-weight:700; text-shadow:0 1px 2px rgba(0,0,0,.2); transform:translate(-50%,-50%); }
+.status-donut-label-available { top:46%; left:83%; }
+.status-donut-label-rented { top:75%; left:28%; }
+.status-donut-label-repair { top:25%; left:28%; }
 .dashboard-stat-middle { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px; margin:9px 0 7px; min-height:31px; }
 .dashboard-stat-value { color:#172235; font-size:28px; font-weight:800; line-height:1; letter-spacing:-.8px; }
 .dashboard-stat-middle .rounded-full { padding:4px 8px; font-size:9px; line-height:1.2; }

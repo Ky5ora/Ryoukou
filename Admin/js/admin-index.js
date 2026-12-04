@@ -2,21 +2,22 @@
       'use strict';
 
       const PAGES = {
-        1:  { title: 'Login', subtitle: 'Halaman 01 — masuk ke panel admin RYOKOU.' },
-        2:  { title: 'Verifikasi Email', subtitle: 'Halaman 02 — konfirmasi alamat email admin.' },
-        3:  { title: 'OTP Universal', subtitle: 'Halaman 03 — kode verifikasi satu kali.' },
-        4:  { title: 'Password Baru', subtitle: 'Halaman 04 — buat kata sandi baru.' },
-        5:  { title: 'Dashboard', subtitle: 'Halaman 05 — ringkasan unit, transaksi, dan pendapatan.' },
-        6:  { title: 'Kelola Data Motor', subtitle: 'Halaman 06 — armada motor, filter, dan tambah unit.' },
-        7:  { title: 'Kelola Transaksi', subtitle: 'Halaman 07 — transaksi, verifikasi, dan walk-in.' },
-        8:  { title: 'Info Penyewaan', subtitle: 'Halaman 08 — detail pesanan dan dokumen pendukung.' },
-        9:  { title: 'Pembayaran', subtitle: 'Halaman 09 — validasi bukti pembayaran.' },
-        10: { title: 'Pengembalian', subtitle: 'Halaman 10 — antrean dan pemeriksaan pengembalian.' },
-        11: { title: 'Riwayat Penyewaan', subtitle: 'Halaman 11 — riwayat transaksi dan ekspor data.' },
-        12: { title: 'Laporan Data Motor', subtitle: 'Halaman 12 — laporan status dan pendapatan unit.' },
-        13: { title: 'Invoice', subtitle: 'Halaman 13 — invoice pelanggan dan pembagian WhatsApp.' },
-        14: { title: 'Pengaturan Akun', subtitle: 'Halaman 14 — profil dan preferensi akun admin.' },
-        15: { title: 'Daftar Motor', subtitle: 'Halaman 15 — tabel ringkas seluruh motor.' }
+        1:  { title: 'Login', subtitle: 'Masuk ke panel admin RYOKOU.', file: '1.login.html' },
+        2:  { title: 'Verifikasi Email', subtitle: 'Konfirmasi alamat email admin.', file: '2.verify-email.html' },
+        3:  { title: 'Verifikasi OTP', subtitle: 'Masukkan kode verifikasi satu kali.', file: '3.otp.html' },
+        4:  { title: 'Reset Password', subtitle: 'Buat kata sandi baru.', file: '4.reset-password.html' },
+        5:  { title: 'Dashboard', subtitle: 'Ringkasan unit, transaksi, dan pendapatan.', file: '5.dashboard.html' },
+        6:  { title: 'Kelola Data Motor', subtitle: 'Kelola armada, filter, dan data unit.', file: '6.Kelola_data_motor.html' },
+        7:  { title: 'Kelola Transaksi', subtitle: 'Kelola transaksi, verifikasi, dan walk-in.', file: '7.Kelola_transaksi.html' },
+        8:  { title: 'Info Penyewaan', subtitle: 'Detail pesanan dan dokumen pendukung.', file: '8.Info_penyewaan.html' },
+        9:  { title: 'Pembayaran', subtitle: 'Validasi bukti pembayaran.', file: '9.Pembayaran.html' },
+        10: { title: 'Pengembalian', subtitle: 'Antrean dan pemeriksaan pengembalian.', file: '10.Pengembalian.html' },
+        11: { title: 'Riwayat Penyewaan', subtitle: 'Riwayat transaksi dan ekspor data.', file: '11.Riwayat_penyewaan.html' },
+        12: { title: 'Laporan Data Motor', subtitle: 'Laporan status dan pendapatan unit.', file: '12.Laporan_data_motor.html' },
+        13: { title: 'Invoice', subtitle: 'Invoice pelanggan dan berbagi WhatsApp.', file: '13.invoice.html' },
+        14: { title: 'Kelola Data Pegawai', subtitle: 'Kelola data dan akun pegawai.', file: '14.Kelola_data_pegawai.html' },
+        15: { title: 'Pengelolaan Akun Customer', subtitle: 'Kelola akun pelanggan.', file: '15.Pengelolaan_akun_customer.html' },
+        16: { title: 'Pengaturan Akun', subtitle: 'Profil dan preferensi akun admin.', file: 'Pengaturan.html' }
       };
 
       const FILE_TO_PAGE = {
@@ -29,11 +30,13 @@
         '7.kelola_transaksi.html': 7, 'kelola_transaksi.html': 7,
         '8.info_penyewaan.html': 8, 'info_penyewaan.html': 8,
         '9.pembayaran.html': 9, 'pembayaran.html': 9,
-        '10.pengembalian.html': 10, 'pengembalian.html': 10,
+        '10.pengembalian.html': 10,
         '11.riwayat_penyewaan.html': 11, 'riwayat_penyewaan.html': 11,
         '12.laporan_data_motor.html': 12, 'laporan_data_motor.html': 12,
         '13.invoice.html': 13, 'invoice.html': 13,
-        'pengaturan.html': 14, 'motor-list.html': 15,
+        '14.kelola_data_pegawai.html': 14, 'kelola_data_pegawai.html': 14,
+        '15.pengelolaan_akun_customer.html': 15, 'pengelolaan_akun_customer.html': 15,
+        'pengaturan.html': 16,
         'register.html': 1
       };
 
@@ -67,12 +70,6 @@
         })();
       <\/script>`;
 
-      const sources = {};
-      document.querySelectorAll('.page-source').forEach((node) => {
-        const raw = node.textContent.split('<\\/script').join('</' + 'script');
-        sources[node.dataset.page] = raw;
-      });
-
       function pageFromUrl(value) {
         const file = String(value).split('?')[0].split('#')[0].split('/').pop().toLowerCase();
         return FILE_TO_PAGE[file] || null;
@@ -99,6 +96,15 @@
 
       function closeDrawer() { document.body.classList.remove('drawer-open'); }
 
+      async function loadPage(page) {
+        if (!cache[page]) {
+          const response = await fetch(PAGES[page].file);
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          cache[page] = patchSource(await response.text());
+        }
+        if (current === page) frame.srcdoc = cache[page];
+      }
+
       function navigate(page, updateHash) {
         page = Number(page);
         if (!PAGES[page]) return;
@@ -114,13 +120,17 @@
         });
         document.getElementById('pageTitle').textContent = PAGES[page].title;
         document.getElementById('pageSubtitle').textContent = PAGES[page].subtitle;
-        document.getElementById('pageCounter').textContent = String(page).padStart(2, '0') + ' / 15';
+        document.getElementById('pageCounter').textContent = String(page).padStart(2, '0') + ' / 16';
         closeDrawer();
         document.getElementById('profileDropdown').classList.remove('is-open');
-        if (current === page) return;
+        document.getElementById('profileTrigger').setAttribute('aria-expanded', 'false');
+        if (current === page && cache[page]) return;
         current = page;
-        if (!cache[page]) cache[page] = patchSource(sources[page] || '<p>Halaman tidak tersedia.</p>');
-        frame.srcdoc = cache[page];
+        loadPage(page).catch((error) => {
+          if (current !== page) return;
+          console.error('Gagal memuat halaman admin "' + PAGES[page].file + '".', error);
+          frame.srcdoc = '<!doctype html><html lang="id"><meta charset="utf-8"><body style="font:14px sans-serif;padding:24px;color:#742d2d"><h2>Halaman gagal dimuat</h2><p>Periksa koneksi server lokal lalu muat ulang halaman.</p></body></html>';
+        });
       }
 
       document.getElementById('sidebarNav').addEventListener('click', (event) => {
@@ -187,6 +197,6 @@
       });
 
       const initialMatch = /^#page-(\d+)$/.exec(location.hash);
-      navigate(initialMatch ? initialMatch[1] : 1, !initialMatch);
+      navigate(initialMatch ? initialMatch[1] : 5, !initialMatch);
     })();
   

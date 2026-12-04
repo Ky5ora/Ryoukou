@@ -85,7 +85,7 @@ export default function AdminFrame({ src, title, full }) {
           body > .flex.min-h-screen { display: block !important; min-height: 100vh !important; width: 100% !important; }
           body > .flex.min-h-screen > .flex-1, body > .shell > .main-wrap, body > .shell { width: 100% !important; max-width: 100% !important; margin: 0 !important; min-height: 100vh !important; }
           body > .flex.min-h-screen > .flex-1 > main, body main, .content, .workflow-main, .workflow-content { min-height: 100vh !important; width: 100% !important; max-width: 100% !important; }
-          #toggleSidebarBtn, .burger, .mobile-menu-btn, .menu-toggle, #menuToggle { display: none !important; }
+          #toggleSidebarBtn, #sidebarToggle, #ryokouSidebarCollapse, .ryokou-sidebar-collapse, .ryokou-mobile-menu, .burger, .mobile-menu-btn, .menu-toggle, #menuToggle { display: none !important; }
           .shell, .workflow-layout { display: block !important; }
         `;
         doc.head.appendChild(style);

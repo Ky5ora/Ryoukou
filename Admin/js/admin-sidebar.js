@@ -23,7 +23,7 @@
   }
 
   // Pastikan ada pemicu drawer mobile di header halaman.
-  let mobileTrigger = document.querySelector('#menuToggle, #mobileMenu, #mobileMenuBtn, #openMobileSidebarBtn, .mobile-menu, .menu-toggle, .sidebar-toggle, .add-mobile-menu');
+  let mobileTrigger = document.querySelector('#menuToggle, #mobileMenu, #mobileMenuBtn, #openMobileSidebarBtn, #toggleSidebarBtn, #sidebarToggle, .ryokou-mobile-menu, .mobile-menu, .menu-toggle, .sidebar-toggle, .add-mobile-menu');
   if (!mobileTrigger && main) {
     const header = main.querySelector('header, .topbar, .workflow-topbar');
     if (header) {

@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="../css/admin-sidebar.css">
   <link rel="stylesheet" href="../css/workflow-pages.css">
   <link rel="stylesheet" href="../css/admin-report-pages.css">
+  <script src="../js/react-embed.js"></script>
+  <link rel="stylesheet" href="../css/react-embed.css" />
 </head>
 <body class="workflow-body rp-page" data-page="laporan-motor" data-active-page="12.Laporan_data_motor.html">
 <div class="workflow-layout">
@@ -51,13 +53,13 @@
         <div class="col-xl-4">
           <article class="workflow-card rp-card h-100">
             <div class="workflow-card-title"><div><h2>Ringkasan Status Motor</h2><p class="rp-panel-hint">Komposisi unit mengikuti filter yang aktif.</p></div></div>
-            <div class="rp-chart-row"><strong>Tersedia</strong><div class="rp-chart-track"><div class="rp-chart-fill" data-bar="Tersedia" style="width:0%"></div></div><span data-bar-count="Tersedia">0 unit · 0%</span></div>
-            <div class="rp-chart-row"><strong>Disewa</strong><div class="rp-chart-track"><div class="rp-chart-fill gold" data-bar="Disewa" style="width:0%"></div></div><span data-bar-count="Disewa">0 unit · 0%</span></div>
-            <div class="rp-chart-row"><strong>Perbaikan</strong><div class="rp-chart-track"><div class="rp-chart-fill red" data-bar="Perbaikan" style="width:0%"></div></div><span data-bar-count="Perbaikan">0 unit · 0%</span></div>
+            <div class="rp-chart-row"><strong>Tersedia</strong><div class="rp-chart-track"><div class="rp-chart-fill" data-bar="Tersedia" style="width:0%"></div></div><span data-bar-count="Tersedia">0 unit Â· 0%</span></div>
+            <div class="rp-chart-row"><strong>Disewa</strong><div class="rp-chart-track"><div class="rp-chart-fill gold" data-bar="Disewa" style="width:0%"></div></div><span data-bar-count="Disewa">0 unit Â· 0%</span></div>
+            <div class="rp-chart-row"><strong>Perbaikan</strong><div class="rp-chart-track"><div class="rp-chart-fill red" data-bar="Perbaikan" style="width:0%"></div></div><span data-bar-count="Perbaikan">0 unit Â· 0%</span></div>
             <hr class="workflow-divider">
             <h3 class="workflow-section-title"><i class="bi bi-info-circle"></i> Interpretasi Laporan</h3>
             <ul class="rp-note-list">
-              <li><b>Pendapatan unit</b> = akumulasi tarif harian × hari sewa pada periode laporan.</li>
+              <li><b>Pendapatan unit</b> = akumulasi tarif harian Ã— hari sewa pada periode laporan.</li>
               <li>Unit berstatus <b>Perbaikan</b> belum dapat dijadwalkan sewa.</li>
               <li>Servis yang lewat jadwal ditandai pada detail unit.</li>
             </ul>
@@ -117,7 +119,7 @@
   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header">
-        <div><h5 class="modal-title" id="laporanDetailTitle">Detail Unit <span data-motor-field="id">—</span></h5><small class="text-secondary">Inventaris &amp; kinerja motor RYOKOU</small></div>
+        <div><h5 class="modal-title" id="laporanDetailTitle">Detail Unit <span data-motor-field="id">â€”</span></h5><small class="text-secondary">Inventaris &amp; kinerja motor RYOKOU</small></div>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
       </div>
       <div class="modal-body">
@@ -125,27 +127,27 @@
         <div class="row g-3">
           <div class="col-md-5"><img class="w-100 rounded" style="max-height:210px;object-fit:cover" data-motor-field="photo" alt="Foto unit motor"></div>
           <div class="col-md-7">
-            <div class="d-flex align-items-center gap-2 mb-2"><h5 class="mb-0" data-motor-field="name">—</h5><span class="rp-pill gray" data-motor-field="statusBadge">—</span></div>
+            <div class="d-flex align-items-center gap-2 mb-2"><h5 class="mb-0" data-motor-field="name">â€”</h5><span class="rp-pill gray" data-motor-field="statusBadge">â€”</span></div>
             <dl class="rp-modal-kv">
-              <dt>No. Polisi</dt><dd data-motor-field="plate">—</dd>
-              <dt>No. STNK</dt><dd data-motor-field="stnkNumber">—</dd>
-              <dt>Tahun Pajak</dt><dd data-motor-field="taxYear">—</dd>
-              <dt>Tahun</dt><dd data-motor-field="year">—</dd>
-              <dt>Tarif / Hari</dt><dd data-motor-field="price">—</dd>
-              <dt>Kondisi</dt><dd data-motor-field="condition">—</dd>
-              <dt>Mulai Perbaikan</dt><dd data-motor-field="repairStart">—</dd>
-              <dt>Lama Perbaikan</dt><dd data-motor-field="repairDuration">—</dd>
+              <dt>No. Polisi</dt><dd data-motor-field="plate">â€”</dd>
+              <dt>No. STNK</dt><dd data-motor-field="stnkNumber">â€”</dd>
+              <dt>Tahun Pajak</dt><dd data-motor-field="taxYear">â€”</dd>
+              <dt>Tahun</dt><dd data-motor-field="year">â€”</dd>
+              <dt>Tarif / Hari</dt><dd data-motor-field="price">â€”</dd>
+              <dt>Kondisi</dt><dd data-motor-field="condition">â€”</dd>
+              <dt>Mulai Perbaikan</dt><dd data-motor-field="repairStart">â€”</dd>
+              <dt>Lama Perbaikan</dt><dd data-motor-field="repairDuration">â€”</dd>
             </dl>
           </div>
         </div>
         <div class="rp-modal-stats mt-3">
-          <div><small>Hari Disewa</small><strong data-motor-field="days">—</strong></div>
-          <div><small>Pendapatan</small><strong data-motor-field="revenue">—</strong></div>
-          <div><small>Servis Berikutnya</small><strong data-motor-field="nextService">—</strong></div>
+          <div><small>Hari Disewa</small><strong data-motor-field="days">â€”</strong></div>
+          <div><small>Pendapatan</small><strong data-motor-field="revenue">â€”</strong></div>
+          <div><small>Servis Berikutnya</small><strong data-motor-field="nextService">â€”</strong></div>
         </div>
         <div class="rp-inline-alert mt-3 is-hidden" id="rpMotorServiceWarn"><i class="bi bi-exclamation-triangle"></i><span>Servis telah melewati jadwal. Segera jadwalkan perawatan dan ubah status unit menjadi Perbaikan.</span></div>
         <h6 class="workflow-section-title"><i class="bi bi-calendar2-check"></i> Riwayat Perawatan</h6>
-        <dl class="rp-modal-kv"><dt>Servis Terakhir</dt><dd data-motor-field="lastService">—</dd><dt>Servis Berikutnya</dt><dd data-motor-field="nextService">—</dd></dl>
+        <dl class="rp-modal-kv"><dt>Servis Terakhir</dt><dd data-motor-field="lastService">â€”</dd><dt>Servis Berikutnya</dt><dd data-motor-field="nextService">â€”</dd></dl>
         <h6 class="workflow-section-title"><i class="bi bi-clock-history"></i> Penyewaan Terkait</h6>
         <div id="rpMotorHistory"></div>
         </div>
@@ -188,3 +190,5 @@
 <script src="../js/admin-report-pages.js"></script>
 </body>
 </html>
+
+
