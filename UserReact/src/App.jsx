@@ -47,6 +47,7 @@ export default function App() {
           {/* Bebas Diakses Guest & Member */}
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="katalog" element={<KatalogMotor />} />
+          <Route path="pengaturan" element={<Pengaturan />} />
 
           {/* Wajib Login (Otomatis ke /login jika Guest) */}
           <Route
@@ -102,14 +103,6 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <RiwayatAktivitas />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="pengaturan"
-            element={
-              <ProtectedRoute>
-                <Pengaturan />
               </ProtectedRoute>
             }
           />

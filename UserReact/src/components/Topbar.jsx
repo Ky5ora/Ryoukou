@@ -1,7 +1,17 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
+function cekStatusLogin() {
+  return Boolean(
+    localStorage.getItem('namaPengguna') || localStorage.getItem('username')
+  );
+}
+
 function ambilDataProfilTopbar() {
+  if (!cekStatusLogin()) {
+    return { nama: '', fotoProfil: '' };
+  }
+
   let daftarAkun = [];
   try {
     daftarAkun = JSON.parse(localStorage.getItem('databaseAkun')) || [];
@@ -34,19 +44,15 @@ function getInisialNama(nama = '') {
 
 export default function Topbar({ searchQuery = '', setSearchQuery = () => {} }) {
   const location = useLocation();
+  const [isLoggedIn, setIsLoggedIn] = useState(() => cekStatusLogin());
   const [adaNotifBaru, setAdaNotifBaru] = useState(
     localStorage.getItem('adaNotifikasiBaru') === 'true'
   );
   const [profilAktif, setProfilAktif] = useState(() => ambilDataProfilTopbar());
   const [errFotoProfil, setErrFotoProfil] = useState(false);
+  const [errIconGuest, setErrIconGuest] = useState(false);
   const [errIconSearch, setErrIconSearch] = useState(false);
   const [errIconTunda, setErrIconTunda] = useState(false);
-
-  const isLoggedIn = Boolean(
-    localStorage.getItem('namaPengguna') ||
-      localStorage.getItem('username') ||
-      profilAktif.nama
-  );
 
   const isDashboard = location.pathname === '/dashboard' || location.pathname === '/';
   const isProfil = location.pathname.includes('/profil');
@@ -69,12 +75,15 @@ export default function Topbar({ searchQuery = '', setSearchQuery = () => {} }) 
   }, []);
 
   useEffect(() => {
-    const syncProfil = () => {
+    const syncProfilDanAuth = () => {
+      const logged = cekStatusLogin();
+      setIsLoggedIn(logged);
       setErrFotoProfil(false);
-      setProfilAktif(ambilDataProfilTopbar());
+      setProfilAktif(logged ? ambilDataProfilTopbar() : { nama: '', fotoProfil: '' });
     };
 
     const syncPreviewNama = (e) => {
+      if (!cekStatusLogin()) return;
       const namaPreview = e?.detail?.nama;
       if (typeof namaPreview === 'string') {
         setProfilAktif((prev) => ({
@@ -84,19 +93,17 @@ export default function Topbar({ searchQuery = '', setSearchQuery = () => {} }) 
       }
     };
 
-    window.addEventListener('storage', syncProfil);
-    window.addEventListener('profilUpdated', syncProfil);
+    syncProfilDanAuth();
+    window.addEventListener('storage', syncProfilDanAuth);
+    window.addEventListener('authUpdated', syncProfilDanAuth);
+    window.addEventListener('profilUpdated', syncProfilDanAuth);
     window.addEventListener('profilPreviewUpdated', syncPreviewNama);
     return () => {
-      window.removeEventListener('storage', syncProfil);
-      window.removeEventListener('profilUpdated', syncProfil);
+      window.removeEventListener('storage', syncProfilDanAuth);
+      window.removeEventListener('authUpdated', syncProfilDanAuth);
+      window.removeEventListener('profilUpdated', syncProfilDanAuth);
       window.removeEventListener('profilPreviewUpdated', syncPreviewNama);
     };
-  }, []);
-
-  // Pastikan data kembali sinkron dengan localStorage saat berpindah halaman
-  useEffect(() => {
-    setProfilAktif(ambilDataProfilTopbar());
   }, [location.pathname]);
 
   let placeholderText = 'Cari motor terlaris...';
@@ -131,7 +138,7 @@ export default function Topbar({ searchQuery = '', setSearchQuery = () => {} }) 
           </div>
         )}
 
-        {/* Kanan: Tombol Guest atau 3 Ikon Profil */}
+        {/* Kanan: Mode Guest (Masuk, Daftar + icon-profil-user.svg) atau Mode Login */}
         <div
           className={`${
             isDashboard
@@ -147,15 +154,46 @@ export default function Topbar({ searchQuery = '', setSearchQuery = () => {} }) 
             <div id="guestButtons" className="d-flex align-items-center gap-1 gap-sm-2">
               <Link
                 to="/login"
-                className="btn btn-outline-teal btn-sm rounded-pill fw-semibold px-3"
+                className="btn btn-outline-teal btn-sm rounded-pill fw-semibold px-2 px-sm-3"
               >
                 Masuk
               </Link>
               <Link
                 to="/daftar"
-                className="btn btn-teal btn-sm rounded-pill fw-semibold px-3 text-white"
+                className="btn btn-teal btn-sm rounded-pill fw-semibold px-2 px-sm-3 text-white"
               >
                 Daftar
+              </Link>
+              <Link
+                to="/login"
+                className="d-flex align-items-center justify-content-center bg-white rounded-circle border p-1 shadow-sm text-decoration-none"
+                style={{ width: '38px', height: '38px', minWidth: '38px' }}
+                title="Mode Guest — Klik untuk Masuk Akun"
+              >
+                {!errIconGuest ? (
+                  <img
+                    src="/assets/icon-profil-user.svg"
+                    width="24"
+                    height="24"
+                    className="rounded-circle object-fit-cover"
+                    alt="Guest Profil"
+                    onError={() => setErrIconGuest(true)}
+                  />
+                ) : (
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#104652"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                )}
               </Link>
             </div>
           ) : (

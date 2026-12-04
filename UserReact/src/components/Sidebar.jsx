@@ -30,7 +30,6 @@ export default function Sidebar() {
   const [desktopCollapsed, setDesktopCollapsed] = useState(
     () => localStorage.getItem('ryokou_sidebar_collapsed') === 'true'
   );
-  const [showModalLogin, setShowModalLogin] = useState(false);
 
   useEffect(() => {
     const syncAuth = () => {
@@ -55,21 +54,15 @@ export default function Sidebar() {
     );
   }, [desktopCollapsed]);
 
-  const handleRestrictedMenuClick = (e) => {
-    if (!isLoggedIn) {
-      e.preventDefault();
-      setMobileMenuOpen(false);
-      setShowModalLogin(true);
-    } else {
-      setMobileMenuOpen(false);
-    }
-  };
-
   const handleLogout = (e) => {
     e.preventDefault();
-    ['namaPengguna', 'username', 'adaNotifikasiBaru'].forEach((k) =>
-      localStorage.removeItem(k)
-    );
+    [
+      'namaPengguna',
+      'username',
+      'emailPengguna',
+      'fotoProfilPengguna',
+      'adaNotifikasiBaru',
+    ].forEach((k) => localStorage.removeItem(k));
     setIsLoggedIn(false);
     setMobileMenuOpen(false);
     window.dispatchEvent(new Event('authUpdated'));
@@ -194,16 +187,16 @@ export default function Sidebar() {
         </li>
       )}
 
-      {/* 5. Pengaturan (Selalu Tampil, Wajib Login jika Mode Guest) */}
+      {/* 5. Pengaturan (Selalu Tampil — Bisa Diakses Mode Guest maupun Login) */}
       <li className="nav-item">
         <NavLink
           to="/pengaturan"
           title={isCollapsed ? 'Pengaturan' : undefined}
-          onClick={handleRestrictedMenuClick}
+          onClick={() => setMobileMenuOpen(false)}
           className={({ isActive }) =>
             `nav-link d-flex align-items-center ${
               isCollapsed ? 'justify-content-center px-0' : 'gap-3'
-            } ${isActive && isLoggedIn ? 'active' : ''}`
+            } ${isActive ? 'active' : ''}`
           }
         >
           <SidebarIcon
@@ -446,70 +439,6 @@ export default function Sidebar() {
           </div>
         )}
       </aside>
-
-      {/* ================= MODAL WAJIB LOGIN (MODE GUEST) ================= */}
-      {showModalLogin && (
-        <>
-          <div
-            className="modal fade show d-block"
-            tabIndex="-1"
-            role="dialog"
-            aria-modal="true"
-            onClick={() => setShowModalLogin(false)}
-          >
-            <div
-              className="modal-dialog modal-dialog-centered"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="modal-content border-0 shadow-lg rounded-4 p-2 p-sm-3 text-center">
-                <div className="modal-header border-0 pb-0 justify-content-end">
-                  <button
-                    type="button"
-                    className="btn-close shadow-none"
-                    aria-label="Close"
-                    onClick={() => setShowModalLogin(false)}
-                  />
-                </div>
-                <div className="modal-body pt-0 px-3 px-sm-4 pb-4">
-                  <div className="mb-3">
-                    <img
-                      src="/assets/1.logo-Ryokou.png"
-                      width="60"
-                      alt="Logo RYOKOU"
-                      className="mb-2"
-                    />
-                  </div>
-                  <h5 className="fw-bold text-dark mb-2">Akses Terbatas!</h5>
-                  <p className="text-muted small mb-4">
-                    Untuk melihat katalog lengkap, menyewa unit motor, atau mengakses menu lainnya,
-                    silakan <strong>Masuk</strong> atau <strong>Daftar</strong> akun terlebih
-                    dahulu.
-                  </p>
-                  <div className="d-grid gap-2">
-                    <Link
-                      to="/daftar"
-                      onClick={() => setShowModalLogin(false)}
-                      className="btn btn-teal text-white rounded-pill fw-semibold py-2"
-                      style={{ backgroundColor: '#104652' }}
-                    >
-                      Daftar Sekarang
-                    </Link>
-                    <Link
-                      to="/login"
-                      onClick={() => setShowModalLogin(false)}
-                      className="btn btn-outline-teal rounded-pill fw-semibold py-2"
-                      style={{ color: '#104652', borderColor: '#104652' }}
-                    >
-                      Sudah Punya Akun? Masuk
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="modal-backdrop fade show" />
-        </>
-      )}
     </>
   );
 }

@@ -31,6 +31,12 @@ const DAFTAR_FAQ = [
   },
 ];
 
+function cekStatusLogin() {
+  return Boolean(
+    localStorage.getItem('namaPengguna') || localStorage.getItem('username')
+  );
+}
+
 function getPreferensiFromStorage() {
   try {
     const raw = JSON.parse(localStorage.getItem('ryokou_preferensi_pengaturan'));
@@ -43,6 +49,9 @@ function getPreferensiFromStorage() {
 export default function Pengaturan() {
   const navigate = useNavigate();
 
+  // Status Login (Member vs Guest)
+  const [isLoggedIn, setIsLoggedIn] = useState(() => cekStatusLogin());
+
   // Data Akun Pengguna
   const [namaAkun, setNamaAkun] = useState(
     () =>
@@ -54,10 +63,16 @@ export default function Pengaturan() {
     () => localStorage.getItem('emailPengguna') || 'pembeli@ryokou.com'
   );
   const [telpAkun, setTelpAkun] = useState(
-    () => localStorage.getItem('telpPengguna') || ''
+    () =>
+      localStorage.getItem('teleponPengguna') ||
+      localStorage.getItem('telpPengguna') ||
+      ''
   );
   const [fotoProfil, setFotoProfil] = useState(
-    () => localStorage.getItem('fotoProfil') || '/assets/icon-profil-user.svg'
+    () =>
+      localStorage.getItem('fotoProfilPengguna') ||
+      localStorage.getItem('fotoProfil') ||
+      '/assets/icon-profil-user.svg'
   );
 
   // State Preferensi Switch
@@ -70,6 +85,7 @@ export default function Pengaturan() {
   const [showModalSyarat, setShowModalSyarat] = useState(false);
   const [showModalTentang, setShowModalTentang] = useState(false);
   const [showModalLogout, setShowModalLogout] = useState(false);
+  const [showModalPerluLogin, setShowModalPerluLogin] = useState(false);
 
   // State Form Ubah Kata Sandi
   const [passLama, setPassLama] = useState('');
@@ -80,24 +96,39 @@ export default function Pengaturan() {
   // State Accordion FAQ
   const [faqTerbuka, setFaqTerbuka] = useState(0);
 
-  // Sinkronisasi data akun jika diperbarui dari halaman Profil
+  // Sinkronisasi status login & data akun
   useEffect(() => {
     const syncDataAkun = () => {
+      const logged = cekStatusLogin();
+      setIsLoggedIn(logged);
       setNamaAkun(
         localStorage.getItem('namaPengguna') ||
           localStorage.getItem('username') ||
           'Pengguna Ryokou'
       );
       setEmailAkun(localStorage.getItem('emailPengguna') || 'pembeli@ryokou.com');
-      setTelpAkun(localStorage.getItem('telpPengguna') || '');
-      setFotoProfil(localStorage.getItem('fotoProfil') || '/assets/icon-profil-user.svg');
+      setTelpAkun(
+        localStorage.getItem('teleponPengguna') ||
+          localStorage.getItem('telpPengguna') ||
+          ''
+      );
+      setFotoProfil(
+        localStorage.getItem('fotoProfilPengguna') ||
+          localStorage.getItem('fotoProfil') ||
+          '/assets/icon-profil-user.svg'
+      );
     };
 
+    syncDataAkun();
     window.addEventListener('storage', syncDataAkun);
     window.addEventListener('focus', syncDataAkun);
+    window.addEventListener('authUpdated', syncDataAkun);
+    window.addEventListener('profilUpdated', syncDataAkun);
     return () => {
       window.removeEventListener('storage', syncDataAkun);
       window.removeEventListener('focus', syncDataAkun);
+      window.removeEventListener('authUpdated', syncDataAkun);
+      window.removeEventListener('profilUpdated', syncDataAkun);
     };
   }, []);
 
@@ -146,13 +177,19 @@ export default function Pengaturan() {
 
   // Log Out Akun
   const handleEksekusiLogout = () => {
-    localStorage.removeItem('namaPengguna');
-    localStorage.removeItem('username');
-    localStorage.removeItem('emailPengguna');
-    localStorage.removeItem('telpPengguna');
-    localStorage.removeItem('adaNotifikasiBaru');
+    [
+      'namaPengguna',
+      'username',
+      'emailPengguna',
+      'telpPengguna',
+      'teleponPengguna',
+      'fotoProfilPengguna',
+      'adaNotifikasiBaru',
+    ].forEach((k) => localStorage.removeItem(k));
 
+    setIsLoggedIn(false);
     setShowModalLogout(false);
+    window.dispatchEvent(new Event('authUpdated'));
     navigate('/login', { replace: true });
   };
 
@@ -161,9 +198,13 @@ export default function Pengaturan() {
       {/* Header Halaman */}
       <div className="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
         <div>
-          <h5 className="fw-bold mb-1">Pengaturan Akun & Sistem</h5>
+          <h5 className="fw-bold mb-1">
+            {isLoggedIn ? 'Pengaturan Akun & Sistem' : 'Pengaturan & Akses Tamu'}
+          </h5>
           <p className="text-muted small mb-0">
-            Kelola profil, keamanan kata sandi, preferensi notifikasi, dan informasi layanan.
+            {isLoggedIn
+              ? 'Kelola profil, keamanan kata sandi, preferensi notifikasi, dan informasi layanan.'
+              : 'Sesuaikan preferensi notifikasi, baca informasi layanan, atau masuk ke akun RYOKOU Anda.'}
           </p>
         </div>
 
@@ -174,89 +215,221 @@ export default function Pengaturan() {
         )}
       </div>
 
-      {/* 1. Ringkasan Profil Pengguna */}
+      {/* 1. Ringkasan Profil Pengguna (Member vs Guest) */}
       <div className="profile-hero-card p-4 mb-4">
-        <div className="d-flex align-items-center justify-content-between flex-wrap gap-3">
-          <div className="d-flex align-items-center gap-3">
-            <img
-              src={fotoProfil}
-              width="64"
-              height="64"
-              className="rounded-circle border p-1 bg-white object-fit-cover shadow-sm"
-              alt="Profil"
-            />
-            <div>
-              <div className="d-flex align-items-center gap-2 flex-wrap mb-1">
-                <h6 className="fw-bold text-dark mb-0">{namaAkun}</h6>
-                <span className="badge-member">Member Aktif</span>
+        {isLoggedIn ? (
+          <div className="d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div className="d-flex align-items-center gap-3">
+              <img
+                src={fotoProfil}
+                width="64"
+                height="64"
+                className="rounded-circle border p-1 bg-white object-fit-cover shadow-sm"
+                alt="Profil"
+              />
+              <div>
+                <div className="d-flex align-items-center gap-2 flex-wrap mb-1">
+                  <h6 className="fw-bold text-dark mb-0">{namaAkun}</h6>
+                  <span className="badge-member">Member Aktif</span>
+                </div>
+                <p className="text-muted small mb-0">
+                  {emailAkun}
+                  {telpAkun ? ` • ${telpAkun}` : ''}
+                </p>
               </div>
-              <p className="text-muted small mb-0">
-                {emailAkun}
-                {telpAkun ? ` • ${telpAkun}` : ''}
-              </p>
+            </div>
+
+            <Link
+              to="/profil"
+              className="btn btn-sm text-white rounded-pill px-4 fw-semibold py-2 shadow-sm"
+              style={{ backgroundColor: '#104652', fontSize: '0.84rem' }}
+            >
+              Edit Profil
+            </Link>
+          </div>
+        ) : (
+          <div className="d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div className="d-flex align-items-center gap-3">
+              <img
+                src="/assets/icon-profil-user.svg"
+                width="64"
+                height="64"
+                className="rounded-circle border p-2 bg-white object-fit-cover shadow-sm"
+                alt="Guest Profil"
+              />
+              <div>
+                <div className="d-flex align-items-center gap-2 flex-wrap mb-1">
+                  <h6 className="fw-bold text-dark mb-0">Pengguna Tamu (Guest)</h6>
+                  <span
+                    className="badge rounded-pill px-2 py-1 fw-semibold"
+                    style={{
+                      backgroundColor: '#FEF3C7',
+                      color: '#92400E',
+                      fontSize: '0.72rem',
+                    }}
+                  >
+                    Mode Tamu
+                  </span>
+                </div>
+                <p className="text-muted small mb-0">
+                  Masuk atau daftar akun untuk menyewa unit motor dan mengelola profil Anda.
+                </p>
+              </div>
+            </div>
+
+            <div className="d-flex align-items-center gap-2">
+              <Link
+                to="/login"
+                className="btn btn-sm text-white rounded-pill px-4 fw-semibold py-2 shadow-sm"
+                style={{ backgroundColor: '#104652', fontSize: '0.84rem' }}
+              >
+                Masuk Akun
+              </Link>
+              <Link
+                to="/daftar"
+                className="btn btn-sm rounded-pill px-3 fw-semibold py-2"
+                style={{
+                  color: '#104652',
+                  borderColor: '#104652',
+                  backgroundColor: '#ffffff',
+                  fontSize: '0.84rem',
+                }}
+              >
+                Daftar
+              </Link>
             </div>
           </div>
-
-          <Link
-            to="/profil"
-            className="btn btn-sm text-white rounded-pill px-4 fw-semibold py-2 shadow-sm"
-            style={{ backgroundColor: '#104652', fontSize: '0.84rem' }}
-          >
-            Edit Profil
-          </Link>
-        </div>
+        )}
       </div>
 
       {/* 2. Grup: Akun & Keamanan */}
       <div className="mb-4">
         <div className="section-label">Akun & Keamanan</div>
         <div className="card-setting">
-          <Link to="/profil" className="setting-item setting-item-clickable">
-            <div className="d-flex align-items-center gap-3">
-              <div className="setting-icon-box">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                  <circle cx="12" cy="7" r="4" />
-                </svg>
-              </div>
-              <div>
-                <h6 className="setting-title fw-semibold mb-0" style={{ fontSize: '0.92rem' }}>
-                  Informasi Pribadi & Kontak
-                </h6>
-                <small className="text-muted" style={{ fontSize: '0.78rem' }}>
-                  Atur nama lengkap, alamat email, nomor telepon, dan foto profil
-                </small>
-              </div>
-            </div>
-            <span className="text-muted fw-bold fs-5">›</span>
-          </Link>
+          {isLoggedIn ? (
+            <>
+              <Link to="/profil" className="setting-item setting-item-clickable">
+                <div className="d-flex align-items-center gap-3">
+                  <div className="setting-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h6 className="setting-title fw-semibold mb-0" style={{ fontSize: '0.92rem' }}>
+                      Informasi Pribadi & Kontak
+                    </h6>
+                    <small className="text-muted" style={{ fontSize: '0.78rem' }}>
+                      Atur nama lengkap, alamat email, nomor telepon, dan foto profil
+                    </small>
+                  </div>
+                </div>
+                <span className="text-muted fw-bold fs-5">›</span>
+              </Link>
 
-          <button
-            type="button"
-            className="setting-item setting-item-clickable"
-            onClick={() => {
-              setErrorPassword('');
-              setShowModalPassword(true);
-            }}
-          >
-            <div className="d-flex align-items-center gap-3">
-              <div className="setting-icon-box">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                </svg>
-              </div>
-              <div>
-                <h6 className="setting-title fw-semibold mb-0" style={{ fontSize: '0.92rem' }}>
-                  Ubah Kata Sandi
-                </h6>
-                <small className="text-muted" style={{ fontSize: '0.78rem' }}>
-                  Perbarui kata sandi secara berkala untuk menjaga keamanan akun
-                </small>
-              </div>
-            </div>
-            <span className="text-muted fw-bold fs-5">›</span>
-          </button>
+              <button
+                type="button"
+                className="setting-item setting-item-clickable"
+                onClick={() => {
+                  setErrorPassword('');
+                  setShowModalPassword(true);
+                }}
+              >
+                <div className="d-flex align-items-center gap-3">
+                  <div className="setting-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h6 className="setting-title fw-semibold mb-0" style={{ fontSize: '0.92rem' }}>
+                      Ubah Kata Sandi
+                    </h6>
+                    <small className="text-muted" style={{ fontSize: '0.78rem' }}>
+                      Perbarui kata sandi secara berkala untuk menjaga keamanan akun
+                    </small>
+                  </div>
+                </div>
+                <span className="text-muted fw-bold fs-5">›</span>
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                className="setting-item setting-item-clickable"
+                onClick={() => setShowModalPerluLogin(true)}
+              >
+                <div className="d-flex align-items-center gap-3">
+                  <div className="setting-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="d-flex align-items-center gap-2 flex-wrap">
+                      <h6 className="setting-title fw-semibold mb-0" style={{ fontSize: '0.92rem' }}>
+                        Informasi Pribadi & Kontak
+                      </h6>
+                      <span
+                        className="badge rounded-pill"
+                        style={{
+                          backgroundColor: '#E2E8F0',
+                          color: '#475569',
+                          fontSize: '0.68rem',
+                        }}
+                      >
+                        Perlu Login
+                      </span>
+                    </div>
+                    <small className="text-muted" style={{ fontSize: '0.78rem' }}>
+                      Masuk ke akun untuk mengatur data diri, alamat domisili, dan dokumen penyewa
+                    </small>
+                  </div>
+                </div>
+                <span className="text-muted fw-bold fs-5">›</span>
+              </button>
+
+              <button
+                type="button"
+                className="setting-item setting-item-clickable"
+                onClick={() => setShowModalPerluLogin(true)}
+              >
+                <div className="d-flex align-items-center gap-3">
+                  <div className="setting-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="d-flex align-items-center gap-2 flex-wrap">
+                      <h6 className="setting-title fw-semibold mb-0" style={{ fontSize: '0.92rem' }}>
+                        Keamanan & Kata Sandi
+                      </h6>
+                      <span
+                        className="badge rounded-pill"
+                        style={{
+                          backgroundColor: '#E2E8F0',
+                          color: '#475569',
+                          fontSize: '0.68rem',
+                        }}
+                      >
+                        Perlu Login
+                      </span>
+                    </div>
+                    <small className="text-muted" style={{ fontSize: '0.78rem' }}>
+                      Tersedia setelah Anda masuk ke akun member Ryokou
+                    </small>
+                  </div>
+                </div>
+                <span className="text-muted fw-bold fs-5">›</span>
+              </button>
+            </>
+          )}
         </div>
       </div>
 
@@ -422,43 +595,138 @@ export default function Pengaturan() {
         </div>
       </div>
 
-      {/* 5. Grup: Sesi Akun */}
+      {/* 5. Grup: Sesi Akun (Log Out saat Login / Masuk Akun saat Guest) */}
       <div>
         <div className="section-label">Sesi Akun</div>
         <div className="card-setting">
-          <button
-            type="button"
-            className="setting-item setting-item-clickable text-danger"
-            onClick={() => setShowModalLogout(true)}
-          >
-            <div className="d-flex align-items-center gap-3">
-              <div
-                className="setting-icon-box"
-                style={{ backgroundColor: 'rgba(220, 53, 69, 0.1)' }}
-              >
-                <img
-                  src="/assets/icon-log-out.svg"
-                  width="18"
-                  style={{
-                    filter:
-                      'invert(24%) sepia(85%) saturate(7432%) hue-rotate(345deg) brightness(95%) contrast(102%)',
-                  }}
-                  alt="Log Out"
-                />
+          {isLoggedIn ? (
+            <button
+              type="button"
+              className="setting-item setting-item-clickable text-danger"
+              onClick={() => setShowModalLogout(true)}
+            >
+              <div className="d-flex align-items-center gap-3">
+                <div
+                  className="setting-icon-box"
+                  style={{ backgroundColor: 'rgba(220, 53, 69, 0.1)' }}
+                >
+                  <img
+                    src="/assets/icon-log-out.svg"
+                    width="18"
+                    style={{
+                      filter:
+                        'invert(24%) sepia(85%) saturate(7432%) hue-rotate(345deg) brightness(95%) contrast(102%)',
+                    }}
+                    alt="Log Out"
+                  />
+                </div>
+                <div>
+                  <h6 className="fw-semibold mb-0 text-danger" style={{ fontSize: '0.92rem' }}>
+                    Log Out Akun
+                  </h6>
+                  <small className="text-muted" style={{ fontSize: '0.78rem' }}>
+                    Keluar dari sesi akun saat ini di perangkat ini
+                  </small>
+                </div>
               </div>
-              <div>
-                <h6 className="fw-semibold mb-0 text-danger" style={{ fontSize: '0.92rem' }}>
-                  Log Out Akun
-                </h6>
-                <small className="text-muted" style={{ fontSize: '0.78rem' }}>
-                  Keluar dari sesi akun saat ini di perangkat ini
-                </small>
+              <span className="text-danger fw-bold fs-5">›</span>
+            </button>
+          ) : (
+            <Link to="/login" className="setting-item setting-item-clickable">
+              <div className="d-flex align-items-center gap-3">
+                <div
+                  className="setting-icon-box"
+                  style={{ backgroundColor: 'rgba(16, 70, 82, 0.12)', color: '#104652' }}
+                >
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                    <polyline points="10 17 15 12 10 7" />
+                    <line x1="15" y1="12" x2="3" y2="12" />
+                  </svg>
+                </div>
+                <div>
+                  <h6
+                    className="fw-semibold mb-0"
+                    style={{ fontSize: '0.92rem', color: '#104652' }}
+                  >
+                    Masuk ke Akun Ryokou
+                  </h6>
+                  <small className="text-muted" style={{ fontSize: '0.78rem' }}>
+                    Beralih dari mode tamu ke akun member untuk mulai menyewa unit motor
+                  </small>
+                </div>
               </div>
-            </div>
-            <span className="text-danger fw-bold fs-5">›</span>
-          </button>
+              <span className="fw-bold fs-5" style={{ color: '#104652' }}>
+                ›
+              </span>
+            </Link>
+          )}
         </div>
       </div>
+
+      {/* MODAL: PERLU LOGIN (KHUSUS GUEST) */}
+      {showModalPerluLogin && (
+        <div
+          className="modal fade show d-block"
+          tabIndex="-1"
+          style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }}
+          onClick={() => setShowModalPerluLogin(false)}
+        >
+          <div className="modal-dialog modal-dialog-centered" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-content border-0 shadow-lg rounded-4 p-4 text-center">
+              <div className="modal-header border-0 pb-0 justify-content-end">
+                <button
+                  type="button"
+                  className="btn-close shadow-none"
+                  onClick={() => setShowModalPerluLogin(false)}
+                  aria-label="Close"
+                />
+              </div>
+              <div className="modal-body pt-0 px-3 pb-3">
+                <img
+                  src="/assets/1.logo-Ryokou.png"
+                  width="60"
+                  className="mb-3"
+                  alt="Logo Ryokou"
+                />
+                <h5 className="fw-bold text-dark mb-2">Fitur Khusus Akun Member</h5>
+                <p className="text-muted small mb-4">
+                  Anda sedang menggunakan <strong>Mode Tamu (Guest)</strong>. Silakan masuk atau
+                  daftar akun terlebih dahulu untuk mengelola informasi pribadi dan keamanan kata
+                  sandi.
+                </p>
+                <div className="d-grid gap-2">
+                  <Link
+                    to="/login"
+                    onClick={() => setShowModalPerluLogin(false)}
+                    className="btn text-white rounded-pill fw-semibold py-2 shadow-sm"
+                    style={{ backgroundColor: '#104652' }}
+                  >
+                    Masuk Sekarang
+                  </Link>
+                  <Link
+                    to="/daftar"
+                    onClick={() => setShowModalPerluLogin(false)}
+                    className="btn rounded-pill fw-semibold py-2"
+                    style={{ color: '#104652', borderColor: '#104652' }}
+                  >
+                    Daftar Akun Baru
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* MODAL: UBAH KATA SANDI */}
       {showModalPassword && (
