@@ -1,50 +1,43 @@
-# RYOKOU Admin — Versi React
+﻿# RYOKOU Admin React
 
-Frontend Admin Website RYOKOU untuk 4 halaman:
-- **Kelola Transaksi** (`/transaksi`) — daftar transaksi, tab detail (informasi, dokumen, konfirmasi motor, pembayaran & denda), status workflow, dan Transaksi Walk-in.
-- **Pengembalian** (`/pengembalian`)
-- **Riwayat Penyewaan** (`/riwayat`)
-- **Laporan Data Motor** (`/laporan-motor`)
+Admin React (`AdminReact/`) sekarang terhubung sebagai shell React untuk halaman Admin.
 
-## Menjalankan
+## Jalankan di localhost
 
 ```bash
+cd AdminReact
 npm install
 npm run dev
 ```
 
-Buka `http://localhost:5173`. Untuk build produksi: `npm run build`.
+Buka URL yang ditampilkan Vite (biasanya `http://localhost:5173`).
 
-## Tech stack
+Build produksi:
 
-- Frontend: React 18, Vite, React Router, CSS3, Bootstrap Icons.
-- Backend: **Node.js + Express (menyusul)**.
-- Database demo: **SQLite** disimulasikan lewat mock API berbasis `localStorage`.
-- Database produksi: Supabase/PostgreSQL (lihat `../Admin/docs/skema_database.sql`).
-
-## Mode API
-
-Secara default aplikasi memakai mock API:
-
-```js
-VITE_USE_MOCK=true
+```bash
+npm run build
+npm run preview
 ```
 
-Setelah backend Node.js dibuat, buat file `.env`:
+## Route React
 
-```env
-VITE_USE_MOCK=false
-VITE_API_BASE=http://localhost:3000/api
-```
+- `/dashboard` - Dashboard Admin (halaman Admin terhubung)
+- `/motor` - Kelola Data Motor
+- `/transaksi` - Kelola Transaksi (native React)
+- `/info` - Info Penyewaan
+- `/pembayaran` - Pembayaran
+- `/pengembalian` - Pengembalian (native React)
+- `/riwayat` - Riwayat Penyewaan (native React)
+- `/laporan-motor` - Laporan Data Motor (native React)
+- `/invoice` - Invoice
+- `/pegawai` - Kelola Data Pegawai
+- `/akun-customer` - Pengelolaan Akun Customer
+- `/pengaturan` - Pengaturan
 
-Komponen React tidak berubah—semua pemanggilan melewati `src/api/client.js`.
+## Catatan integrasi
 
-## Dokumen
-
-- `docs/ARSITEKTUR_REACT_NODEJS.md` — struktur folder, daftar endpoint rencana, DDL SQLite, dan langkah migrasi ke backend.
-- `../Admin/docs/PRD_Admin_Website_Pengembalian_Riwayat_Laporan.md` — PRD lengkap, user flow, dan aturan bisnis.
-- `../Admin/docs/skema_database.sql` — skema Supabase untuk produksi.
-
-## Catatan
-
-Halaman lain di sidebar masih berupa placeholder. Data contoh dapat direset dengan menghapus kunci `ryokou_react_sqlite_demo_v1` di `localStorage` browser.
+- Halaman Admin HTML/CSS/JS dari folder `Admin/` dilayani pada path `/admin/...` oleh konfigurasi Vite dan ditampilkan lewat wrapper React `AdminFrame`.
+- Layout shell React memiliki stylesheet sendiri (`src/styles/react-shell.css`); stylesheet halaman Admin lama hanya dipakai di dalam iframe.
+- Halaman native React yang sudah ada tetap dipakai untuk Transaksi, Pengembalian, Riwayat, dan Laporan Data Motor.
+- Data kanonik Admin tetap berasal dari script Admin yang ada (`ryokou-store.js`) pada halaman yang di-frame.
+- Untuk migrasi penuh native React, pindahkan logic/data tiap halaman dari `Admin/html|js` ke komponen React dan sambungkan ke store/API bersama.

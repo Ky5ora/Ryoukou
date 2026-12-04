@@ -1,0 +1,57 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verifikasi OTP | RYOKOU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/auth.css">
+  <script src="../js/react-embed.js"></script>
+  <link rel="stylesheet" href="../css/react-embed.css" />
+</head>
+<body class="otp-page">
+  <aside class="otp-toast-card" id="otpToast" role="status" aria-live="polite">
+    <div class="otp-toast-header">
+      <span class="otp-toast-badge">Kode OTP (Demo)</span>
+      <small class="otp-toast-time">Baru saja</small>
+    </div>
+    <p class="otp-toast-caption">Kode OTP Anda:</p>
+    <strong class="otp-toast-code" id="otpDemoCode">------</strong>
+  </aside>
+  <main class="auth-page">
+    <section class="auth-brand">
+      <h1 class="welcome">Selamat Datang!</h1>
+      <p class="brand-title">Rental Motor<span>Ryokou</span></p>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-panel-inner">
+        <div class="auth-logo">
+          <img src="../assets/ryokou-logo.png" alt="Logo RYOKOU">
+          <span>RYO<strong>KOU</strong></span>
+        </div>
+        <div class="auth-form otp-form-wrap">
+        <h2>Verifikasi Kode OTP</h2>
+        <p class="auth-subtitle">Masukkan 6 digit kode untuk melanjutkan.</p>
+        <div class="otp-email-display">Akun: <span id="otpEmailDisplay">admin001@gmail.com</span></div>
+        <form id="otpForm" data-demo="otp">
+          <label class="otp-label" for="otpCode">Kode OTP</label>
+          <input id="otpCode" class="otp-code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢" required aria-describedby="otpHelp">
+          <small id="otpHelp" class="otp-help">Kode demo ditampilkan di notifikasi pojok kanan atas; kode tidak dikirim melalui email.</small>
+          <div class="otp-error d-none" id="otpError" role="alert">Kode OTP tidak sesuai. Periksa kembali kode yang dimasukkan.</div>
+          <button class="auth-btn" type="submit">VERIFIKASI SEKARANG</button>
+        </form>
+        <div class="auth-links"><a href="1.login.html">Kembali ke halaman login</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="../js/ryokou-store.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>
+
+

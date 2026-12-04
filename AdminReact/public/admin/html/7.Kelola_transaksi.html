@@ -1,0 +1,411 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelola Transaksi | RYOKOU</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/kelola_transaksi.css">
+  <link rel="stylesheet" href="../css/admin-sidebar.css">
+  <script src="../js/react-embed.js"></script>
+  <link rel="stylesheet" href="../css/react-embed.css" />
+</head>
+
+<body data-active-page="7.Kelola_transaksi.html" data-sidebar-mode="drawer">
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <!-- Sidebar dipisah ke file sendiri: js/admin-sidebar-component.js -->
+  <div id="admin-sidebar-root"></div>
+
+
+  <!-- MAIN -->
+  <main class="main-area">
+
+    <header class="topbar">
+      <button class="icon-btn sidebar-toggle" id="sidebarToggle" type="button" aria-label="Buka menu">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+
+      <div class="top-search">
+        <i class="bi bi-search"></i>
+        <input id="globalSearch" placeholder="Cari transaksi, pelanggan, atau motor...">
+      </div>
+
+      <div class="profile-wrap">
+        <button class="profile-button" id="profileButton">
+          <span class="avatar-small">A1</span>
+          <span class="profile-text"><b>Admin_001</b><small>Admin/Owner</small></span>
+          <i class="bi bi-chevron-down"></i>
+        </button>
+        <div class="profile-menu" id="profileMenu">
+          <div class="profile-menu-head">
+            <span class="avatar-large">A1</span>
+            <div><b>Admin_001</b><small>admin001@gmail.com</small><em>Admin/Owner</em></div>
+          </div>
+          <a class="profile-settings-link" href="Pengaturan.html"><i class="bi bi-gear"></i> Pengaturan</a>
+          <button id="profileLogout"><i class="bi bi-box-arrow-right"></i> Keluar dari Admin</button>
+        </div>
+      </div>
+    </header>
+
+
+    <!-- LIST -->
+    <section class="page-content" id="listPage">
+
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">OPERASIONAL / TRANSAKSI</p>
+          <h1>Kelola Transaksi</h1>
+          <p>Pantau seluruh penyewaan dan kelola status transaksi RYOKOU.</p>
+        </div>
+        <button class="btn-primary" type="button" id="walkinBtn">
+          <i class="bi bi-plus-lg"></i> Transaksi Walk-In
+        </button>
+      </div>
+
+      <!-- RINGKASAN -->
+      <div class="summary-grid">
+        <div class="summary-card">
+          <span class="summary-icon teal"><i class="bi bi-collection"></i></span>
+          <div>
+            <small>TOTAL TRANSAKSI</small>
+            <strong id="totalCount">10</strong>
+            <span>semua penyewaan</span>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <span class="summary-icon gold"><i class="bi bi-hourglass-split"></i></span>
+          <div>
+            <small>MENUNGGU VERIFIKASI</small>
+            <strong id="waitingCount">5</strong>
+            <span>perlu ditinjau</span>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <span class="summary-icon blue"><i class="bi bi-scooter"></i></span>
+          <div>
+            <small>UNIT SEDANG DISEWA</small>
+            <strong id="rentedCount">42</strong>
+            <span>armada aktif</span>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <span class="summary-icon green"><i class="bi bi-cash-coin"></i></span>
+          <div>
+            <small>TOTAL DENDA TERCATAT</small>
+            <strong id="fineCount">Rp 1.250.000</strong>
+            <span>dari seluruh transaksi</span>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- FILTER -->
+      <div class="filter-bar">
+        <div class="filter-search">
+          <i class="bi bi-search"></i>
+          <input id="tableSearch" placeholder="Cari ID, pelanggan, atau motor...">
+        </div>
+
+        <select id="statusFilter" aria-label="Filter status">
+          <option value="">Semua Status</option>
+          <option>Menunggu</option>
+          <option>Diproses</option>
+          <option>Terkonfirmasi</option>
+          <option>Selesai</option>
+          <option>Dibatalkan</option>
+        </select>
+
+        <select id="dateFilter" aria-label="Filter tanggal">
+          <option value="">Semua Tanggal</option>
+          <option value="2026-11">November 2026</option>
+          <option value="2026-10">Oktober 2026</option>
+        </select>
+
+        <button class="btn-ghost" type="button" id="resetBtn"><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
+      </div>
+
+
+      <!-- TABEL -->
+      <section class="table-card">
+        <div class="table-card-head">
+          <div>
+            <h2>Daftar Transaksi</h2>
+            <span id="rowInfo">Menampilkan 1 - 10 dari 13 data</span>
+          </div>
+          <button class="btn-ghost" type="button" id="exportBtn"><i class="bi bi-download"></i> Ekspor CSV</button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="transaction-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>ID Transaksi</th>
+                <th>Nama Pelanggan</th>
+                <th>Unit Motor</th>
+                <th>Tanggal Sewa</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="transactionRows"></tbody>
+          </table>
+        </div>
+
+        <div class="table-foot">
+          <span id="pageInfo">Halaman 1 dari 1</span>
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </section>
+
+    </section>
+
+
+    <!-- FORM TRANSAKSI WALK-IN -->
+    <section class="page-content form-page d-none" id="formPage">
+      <div class="form-card">
+        <button class="back-link" type="button" id="backToList">
+          <i class="bi bi-arrow-left"></i> Kembali ke Daftar Transaksi
+        </button>
+
+        <div class="form-head">
+          <h2>Transaksi Walk-In</h2>
+          <p>Catat penyewaan pelanggan yang datang langsung ke rental RYOKOU.</p>
+        </div>
+
+        <form id="transactionForm">
+          <div class="form-section">
+            <h3><span>1</span> Data Pelanggan</h3>
+            <div class="form-grid">
+              <div>
+                <label for="customerName">Nama Lengkap <em>*</em></label>
+                <input class="form-control" id="customerName" placeholder="Nama pelanggan" required>
+              </div>
+              <div>
+                <label for="customerPhone">Nomor HP <em>*</em></label>
+                <input class="form-control" id="customerPhone" placeholder="08xx-xxxx-xxxx" required>
+              </div>
+              <div class="wide">
+                <label for="customerAddress">Alamat <em>*</em></label>
+                <textarea class="form-control" id="customerAddress" rows="2" placeholder="Alamat lengkap" required></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3><span>2</span> Bukti Pendukung</h3>
+            <label class="upload-box">
+              <i class="bi bi-cloud-arrow-up"></i>
+              <b>Upload KTP / SIM</b>
+              <small>JPG/PNG/PDF, maksimal 2 MB</small>
+              <input type="file" accept="image/*,.pdf" id="walkinKtp">
+            </label>
+          </div>
+
+          <div class="form-section">
+            <h3><span>3</span> Pilih Motor</h3>
+            <select class="form-select" id="motorSelect"></select>
+            <div class="motor-info" id="motorInfo"></div>
+          </div>
+
+          <div class="form-section">
+            <h3><span>4</span> Waktu Sewa</h3>
+            <div class="form-grid three">
+              <div>
+                <label for="walkinStart">Mulai Sewa</label>
+                <input class="form-control" type="datetime-local" id="walkinStart" value="2026-11-29T09:00">
+              </div>
+              <div>
+                <label for="walkinDays">Durasi</label>
+                <select class="form-select" id="walkinDays">
+                  <option value="1">1 Hari</option>
+                  <option value="2">2 Hari</option>
+                  <option value="3">3 Hari</option>
+                  <option value="5">5 Hari</option>
+                  <option value="7">7 Hari</option>
+                </select>
+              </div>
+              <div>
+                <label for="walkinBranch">Cabang</label>
+                <select class="form-select" id="walkinBranch"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3><span>5</span> Rincian Biaya</h3>
+            <div class="cost-line"><span>Harga Sewa / Hari</span><b id="walkinPrice">Rp 0</b></div>
+            <div class="cost-line"><span>Biaya Layanan</span><b id="walkinService">Rp 10.000</b></div>
+            <div class="cost-line total"><span>Total Biaya</span><strong id="walkinTotal">Rp 0</strong></div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-ghost" id="cancelForm">Batal</button>
+            <button type="submit" class="btn-primary"><i class="bi bi-save"></i> Simpan Transaksi</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+
+<!-- DETAIL DRAWER -->
+<div class="drawer-backdrop d-none" id="detailDrawer">
+  <aside class="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <div>
+        <p class="eyebrow">DETAIL TRANSAKSI</p>
+        <h2 id="drawerTitle">TRX-001</h2>
+        <div class="drawer-pills">
+          <span class="status-pill" id="drawerStatus">Menunggu</span>
+          <span class="payment-pill" id="drawerPayment">Belum Lunas</span>
+        </div>
+      </div>
+      <button class="icon-btn" type="button" id="closeDrawer" aria-label="Tutup"><i class="bi bi-x-lg"></i></button>
+    </div>
+
+    <div class="detail-tabs" id="detailTabs">
+      <button class="detail-tab active" type="button" data-tab="info">Informasi Transaksi</button>
+      <button class="detail-tab" type="button" data-tab="docs">Dokumen Data</button>
+      <button class="detail-tab" type="button" data-tab="motor">Konfirmasi Motor</button>
+      <button class="detail-tab" type="button" data-tab="payment">Pembayaran &amp; Denda</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- INFORMASI -->
+      <section class="tab-pane active" data-pane="info">
+        <h3>Data Pelanggan</h3>
+        <div class="customer-block">
+          <span class="customer-photo"><i class="bi bi-person-fill"></i></span>
+          <div class="customer-data">
+            <b id="detailCustomer">â€”</b>
+            <span><i class="bi bi-telephone"></i><em id="detailPhone">â€”</em></span>
+            <span><i class="bi bi-geo-alt"></i><em id="detailAddress">Jl. example No. 1, Malang</em></span>
+          </div>
+        </div>
+
+        <h3>Detail Penyewaan</h3>
+        <div class="rental-block">
+          <span class="motor-picture"><i class="bi bi-scooter"></i></span>
+          <div class="rental-data">
+            <div><span>Motor</span><b id="detailMotor">â€”</b></div>
+            <div><span>Tanggal Sewa</span><b id="detailDate">â€”</b></div>
+            <div><span>Lokasi</span><b>Rental Motor RYOKOU</b></div>
+            <div><span>Total Biaya</span><b id="detailPrice">â€”</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOKUMEN -->
+      <section class="tab-pane" data-pane="docs">
+        <h3>Dokumen Identitas (KTP)</h3>
+        <div class="doc-row">
+          <span class="doc-thumb"><i class="bi bi-file-earmark-image"></i></span>
+          <div class="doc-info"><b>ktp penguna.jpg</b><small>JPG â€¢ 1,8 MB</small></div>
+          <button class="small-outline" type="button" data-preview="ktp">Lihat</button>
+          <button class="small-outline verify-btn" type="button" data-verify="ktp">Verifikasi</button>
+        </div>
+
+        <h3>Foto Pengguna</h3>
+        <div class="doc-row">
+          <span class="doc-thumb"><i class="bi bi-image"></i></span>
+          <div class="doc-info"><b>foto penguna.jpg</b><small>JPG â€¢ 2,1 MB</small></div>
+          <button class="small-outline" type="button" data-preview="foto">Lihat</button>
+          <button class="small-outline verify-btn" type="button" data-verify="foto">Verifikasi</button>
+        </div>
+
+        <h3>Foto SIM C</h3>
+        <div class="doc-row">
+          <span class="doc-thumb"><i class="bi bi-file-earmark-image"></i></span>
+          <div class="doc-info"><b>SIM C.jpg</b><small>JPG â€¢ 2,2 MB</small></div>
+          <button class="small-outline" type="button" data-preview="sim">Lihat</button>
+          <button class="small-outline verify-btn" type="button" data-verify="sim">Verifikasi</button>
+        </div>
+      </section>
+
+      <!-- KONFIRMASI MOTOR -->
+      <section class="tab-pane" data-pane="motor">
+        <h3>Foto Motor Saat Serah Terima</h3>
+        <div class="photo-grid" data-group="serah">
+          <button class="photo-tile" type="button" data-photo="depan"><i class="bi bi-camera"></i><span>Depan</span></button>
+          <button class="photo-tile" type="button" data-photo="belakang"><i class="bi bi-camera"></i><span>Belakang</span></button>
+          <button class="photo-tile" type="button" data-photo="kiri"><i class="bi bi-camera"></i><span>Kiri</span></button>
+          <button class="photo-tile" type="button" data-photo="kanan"><i class="bi bi-camera"></i><span>Kanan</span></button>
+        </div>
+
+        <h3>Foto Motor Saat Pengembalian</h3>
+        <div class="photo-grid" data-group="kembali">
+          <button class="photo-tile" type="button" data-photo="depan"><i class="bi bi-camera"></i><span>Depan</span></button>
+          <button class="photo-tile" type="button" data-photo="belakang"><i class="bi bi-camera"></i><span>Belakang</span></button>
+          <button class="photo-tile" type="button" data-photo="kiri"><i class="bi bi-camera"></i><span>Kiri</span></button>
+          <button class="photo-tile" type="button" data-photo="kanan"><i class="bi bi-camera"></i><span>Kanan</span></button>
+        </div>
+
+        <h3>Kondisi Saat Unit Saat Ini</h3>
+        <div class="form-grid two">
+          <div>
+            <label for="inspectionKm">Kilometer</label>
+            <input class="form-control" id="inspectionKm" placeholder="Contoh: 12.450 km">
+          </div>
+          <div>
+            <label for="inspectionCondition">Kondisi</label>
+            <select class="form-select" id="inspectionCondition">
+              <option>Baik</option>
+              <option>Cukup</option>
+              <option>Ada Kerusakan</option>
+            </select>
+          </div>
+          <div class="wide">
+            <label for="inspectionNote">Catatan Pemeriksaan</label>
+            <textarea class="form-control" id="inspectionNote" rows="2" placeholder="Catatan kondisi motor"></textarea>
+          </div>
+        </div>
+        <button class="btn-ghost mt-3" type="button" id="saveInspection">Simpan Pemeriksaan</button>
+      </section>
+
+      <!-- PEMBAYARAN -->
+      <section class="tab-pane" data-pane="payment">
+        <div class="total-box muted"><span>Status Pembayaran</span><select id="paymentStatus"><option>Belum Lunas</option><option>Lunas</option></select></div>
+        <div class="total-box muted"><span>Metode Pembayaran</span><select id="paymentMethodSelect"><option>Tunai</option><option>QRIS</option><option>Transfer</option></select></div>
+
+        <h3>Denda (Jika Ada)</h3>
+        <div class="fine-row"><label>Keterlambatan<small>Per jam keterlambatan</small></label><input class="form-control" id="fineLate" type="number" min="0" value="0"></div>
+        <div class="fine-row"><label>Pelanggaran Wilayah<small>Biaya pelanggaran area</small></label><input class="form-control" id="fineRegion" type="number" min="0" value="0"></div>
+        <div class="fine-row"><label>Kerusakan Unit<small>Biaya perbaikan/pergantian</small></label><input class="form-control" id="fineDamage" type="number" min="0" value="0"></div>
+
+        <div class="total-box"><span>Total Denda</span><strong id="fineTotal">Rp 0</strong></div>
+        <div class="total-box"><span>Total Pembayaran</span><strong id="grandTotal">Rp 0</strong></div>
+      </section>
+    </div>
+
+    <div class="drawer-actions" id="drawerActions"></div>
+  </aside>
+</div>
+
+<input type="file" id="photoInput" class="hidden-input" accept="image/*">
+
+<div class="toast-message" id="toastMessage"></div>
+
+<script src="../js/ryokou-store.js"></script>
+  <script src="../js/admin-sidebar-component.js"></script>
+<script src="../js/admin-sidebar.js"></script>
+<script src="../js/kelola_transaksi.js"></script>
+</body>
+</html>
+
+

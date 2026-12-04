@@ -1,42 +1,39 @@
 import React from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
+import Dashboard from './pages/Dashboard';
+import KelolaDataMotor from './pages/KelolaDataMotor';
+import KelolaTransaksi from './pages/KelolaTransaksi';
+import InfoPenyewaan from './pages/InfoPenyewaan';
+import Pembayaran from './pages/Pembayaran';
 import Pengembalian from './pages/Pengembalian';
 import RiwayatPenyewaan from './pages/RiwayatPenyewaan';
 import LaporanDataMotor from './pages/LaporanDataMotor';
-import KelolaTransaksi from './pages/KelolaTransaksi';
-
-function Placeholder({ title }) {
-  return (
-    <main className="content">
-      <div className="card placeholder">
-        <div>
-          <i className="bi bi-cone-striped" style={{ fontSize: 42, color: 'var(--teal)' }} />
-          <h2 style={{ margin: '12px 0 6px' }}>{title}</h2>
-          <p>Halaman ini belum dipindahkan ke React. Fokus saat ini adalah Pengembalian, Riwayat Penyewaan, dan Laporan Data Motor.</p>
-          <a className="btn primary" href="/pengembalian">Kembali ke Pengembalian</a>
-        </div>
-      </div>
-    </main>
-  );
-}
+import Invoice from './pages/Invoice';
+import KelolaDataPegawai from './pages/KelolaDataPegawai';
+import PengelolaanAkunCustomer from './pages/PengelolaanAkunCustomer';
+import Pengaturan from './pages/Pengaturan';
+import Login from './pages/Login';
 
 export default function App() {
   return (
     <Routes>
+      <Route path="/login" element={<Login />} />
       <Route element={<Layout />}>
-        <Route path="/" element={<Navigate to="/pengembalian" replace />} />
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/motor" element={<KelolaDataMotor />} />
+        <Route path="/transaksi" element={<KelolaTransaksi />} />
+        <Route path="/info" element={<InfoPenyewaan />} />
+        <Route path="/pembayaran" element={<Pembayaran />} />
         <Route path="/pengembalian" element={<Pengembalian />} />
         <Route path="/riwayat" element={<RiwayatPenyewaan />} />
         <Route path="/laporan-motor" element={<LaporanDataMotor />} />
-        <Route path="/dashboard" element={<Placeholder title="Dashboard" />} />
-        <Route path="/motor" element={<Placeholder title="Kelola Data Motor" />} />
-        <Route path="/transaksi" element={<KelolaTransaksi />} />
-        <Route path="/info" element={<Placeholder title="Info Penyewaan" />} />
-        <Route path="/pembayaran" element={<Placeholder title="Pembayaran" />} />
-        <Route path="/invoice" element={<Placeholder title="Invoice" />} />
-        <Route path="/pengaturan" element={<Placeholder title="Pengaturan" />} />
-        <Route path="*" element={<Navigate to="/pengembalian" replace />} />
+        <Route path="/invoice" element={<Invoice />} />
+        <Route path="/pegawai" element={<KelolaDataPegawai />} />
+        <Route path="/akun-customer" element={<PengelolaanAkunCustomer />} />
+        <Route path="/pengaturan" element={<Pengaturan />} />
+        <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Route>
     </Routes>
   );

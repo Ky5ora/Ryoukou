@@ -1,0 +1,35 @@
+﻿/* React embed mode: hide Admin chrome when rendered inside AdminReact iframe */
+html.react-embed, html.react-embed body { background: #F4F7F8 !important; margin: 0 !important; }
+html.react-embed #admin-sidebar-root,
+html.react-embed .admin-sidebar,
+html.react-embed .admin-sidebar-overlay,
+html.react-embed #sidebarOverlay,
+html.react-embed .sidebar-overlay,
+html.react-embed #adminSidebarBackdrop,
+html.react-embed nav.sidebar,
+html.react-embed aside.sidebar,
+html.react-embed .workflow-sidebar,
+html.react-embed #sidebar { display: none !important; width: 0 !important; min-width: 0 !important; }
+
+html.react-embed #toggleSidebarBtn,
+html.react-embed .burger,
+html.react-embed .mobile-menu-btn,
+html.react-embed .menu-toggle,
+html.react-embed #menuToggle { display: none !important; }
+
+html.react-embed body > .flex.min-h-screen > .flex-1 > header,
+html.react-embed body > .flex.min-h-screen > header,
+html.react-embed body header.sticky.top-0,
+html.react-embed .topbar,
+html.react-embed .workflow-topbar,
+html.react-embed header.workflow-topbar { display: none !important; }
+
+html.react-embed body > .flex.min-h-screen { display: block !important; min-height: 100vh !important; width: 100% !important; }
+html.react-embed body > .flex.min-h-screen > .flex-1 { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+html.react-embed body > .flex.min-h-screen > .flex-1 > main { min-height: 100vh !important; width: 100% !important; max-width: 100% !important; }
+
+html.react-embed .workflow-layout { display: block !important; min-height: 100vh !important; width: 100% !important; }
+html.react-embed .workflow-main { width: 100% !important; max-width: 100% !important; margin: 0 !important; min-height: 100vh !important; }
+html.react-embed .workflow-content { width: 100% !important; max-width: 100% !important; min-height: 100vh !important; }
+html.react-embed .shell { display: block !important; }
+html.react-embed .shell .main-wrap { width: 100% !important; margin: 0 !important; }
