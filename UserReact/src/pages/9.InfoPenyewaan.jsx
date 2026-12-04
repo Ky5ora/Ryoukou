@@ -303,42 +303,46 @@ export default function InfoPenyewaan() {
     setInputHariPerpanjang(String(hariPerpanjangValid));
   };
 
-  // Eksekusi Perpanjang Sewa
+  // Arahkan Perpanjang Sewa ke Halaman 10.Pembayaran
   const handleEksekusiPerpanjang = () => {
     if (indexPerpanjangAktif === null) return;
 
     const targetMotor = listSewa[indexPerpanjangAktif];
-    const updated = listSewa.map((item, idx) => {
-      if (idx === indexPerpanjangAktif) {
-        return {
-          ...item,
-          durasi: (Number(item.durasi) || 1) + hariPerpanjangValid,
-          waktuAkhirSewa: (item.waktuAkhirSewa || Date.now()) + hariPerpanjangValid * 86400000,
-        };
-      }
-      return item;
-    });
+    if (!targetMotor) return;
 
-    if (targetMotor) {
-      const biayaTambahan =
-        hariPerpanjangValid *
-        (Number(targetMotor.hargaPerHari) || getInfoMotor(targetMotor.motor).harga);
-      tambahNotifikasi({
-        judul: 'Perpanjangan Masa Sewa Berhasil',
-        pesan: `Durasi sewa ${targetMotor.motor} (${targetMotor.idTransaksi || 'RYK-AKTIF'}) diperpanjang +${hariPerpanjangValid} hari (Rp ${biayaTambahan.toLocaleString('id-ID')}).`,
-        kategori: 'sewa',
-        badgeText: 'Perpanjangan Aktif',
-        badgeType: 'aktif',
-        iconType: 'success',
-        actionLabel: 'Cek Jadwal Terbaru →',
-        actionLink: '/info-penyewaan',
-      });
-    }
+    const info = getInfoMotor(targetMotor.motor);
+    const hargaPerHari = Number(targetMotor.hargaPerHari) || info.harga;
+    const biayaTambahan = hariPerpanjangValid * hargaPerHari;
+    const batasLama = Number(targetMotor.waktuAkhirSewa) || Date.now();
+    const batasBaru = batasLama + hariPerpanjangValid * 86400000;
 
-    setListSewa(updated);
-    simpanListPenyewaanKeStorage(updated);
+    const draftPerpanjangan = {
+      ...targetMotor,
+      isPerpanjangan: true,
+      dariPerpanjang: true,
+      dariPending: false,
+      tipeTransaksi: 'perpanjangan',
+      indexSewaAktif: indexPerpanjangAktif,
+      idTransaksiAsal: targetMotor.idTransaksi || '',
+      idTransaksi: `RYK-EXT-${Date.now().toString().slice(-6)}`,
+      motor: targetMotor.motor,
+      foto: targetMotor.foto || info.img,
+      logo: targetMotor.logo || info.logo,
+      platNomor: targetMotor.platNomor || 'N 4521 AB',
+      durasi: hariPerpanjangValid,
+      tambahanHari: hariPerpanjangValid,
+      durasiSebelumnya: Number(targetMotor.durasi) || 1,
+      hargaPerHari,
+      totalBiaya: biayaTambahan,
+      waktuAkhirSewaLama: batasLama,
+      waktuAkhirSewaBaru: batasBaru,
+      status: 'Menunggu Pembayaran Perpanjangan',
+    };
+
+    localStorage.setItem('ryokou_draft_pesanan', JSON.stringify(draftPerpanjangan));
     setShowModalKonfirmasiPerpanjang(false);
     setIndexPerpanjangAktif(null);
+    navigate('/pembayaran');
   };
 
   // Eksekusi Kembalikan Motor (10 Detik Verifikasi -> Pindah ke Riwayat)
@@ -857,7 +861,7 @@ export default function InfoPenyewaan() {
         </div>
       )}
 
-      {/* MODAL: KONFIRMASI PERPANJANG */}
+      {/* MODAL: KONFIRMASI PERPANJANG -> ARAHKAN KE PEMBAYARAN */}
       {itemPerpanjang && showModalKonfirmasiPerpanjang && (
         <div
           className="modal fade show d-block"
@@ -884,7 +888,7 @@ export default function InfoPenyewaan() {
                     className="mb-2"
                   />
                 </div>
-                <h5 className="fw-bold text-dark mb-2">Yakin Ingin Memperpanjang?</h5>
+                <h5 className="fw-bold text-dark mb-2">Lanjut ke Pembayaran Perpanjangan?</h5>
                 <p className="text-muted small mb-4">
                   Anda akan memperpanjang sewa{' '}
                   <strong className="text-dark">{itemPerpanjang.motor}</strong> selama{' '}
@@ -893,7 +897,7 @@ export default function InfoPenyewaan() {
                   <span className="fw-bold" style={{ color: '#104652' }}>
                     Rp {biayaTambahanPerpanjang.toLocaleString('id-ID')}
                   </span>
-                  .
+                  . Silakan selesaikan pembayaran di halaman berikutnya.
                 </p>
                 <div className="d-grid gap-2">
                   <button
@@ -902,7 +906,7 @@ export default function InfoPenyewaan() {
                     className="btn text-white rounded-pill fw-semibold py-2"
                     style={{ backgroundColor: '#104652' }}
                   >
-                    Ya, Lanjutkan
+                    Ya, Lanjut ke Pembayaran
                   </button>
                   <button
                     type="button"

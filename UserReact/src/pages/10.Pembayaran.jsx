@@ -77,7 +77,7 @@ export default function Pembayaran() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Ambil data pesanan dari navigasi DetailProduk (location.state) atau dari draft pending (localStorage)
+  // Ambil data pesanan dari navigasi DetailProduk (location.state) atau dari draft (pending / perpanjangan)
   const dataPesanan = useMemo(() => {
     const stateData = location.state;
     if (stateData?.motor) {
@@ -95,6 +95,7 @@ export default function Pembayaran() {
         jamSelesai: stateData.jamSelesai || '',
         lokasi: stateData.lokasi || null,
         dariPending: false,
+        isPerpanjangan: false,
       };
     }
 
@@ -102,13 +103,17 @@ export default function Pembayaran() {
       const draft = JSON.parse(localStorage.getItem('ryokou_draft_pesanan'));
       if (draft) {
         const fallback = getInfoMotor(draft.motor);
+        const isPerpanjangan = Boolean(draft.isPerpanjangan || draft.dariPerpanjang);
         return {
           motor: draft.motor || fallback.nama,
-          durasi: Number(draft.durasi) || 1,
+          durasi: Number(draft.tambahanHari || draft.durasi) || 1,
           hargaPerHari: Number(draft.hargaPerHari) || fallback.harga,
           foto: draft.foto || fallback.img,
           logo: draft.logo || fallback.logo,
           idTransaksi: draft.idTransaksi,
+          idTransaksiAsal: draft.idTransaksiAsal || '',
+          indexSewaAktif:
+            typeof draft.indexSewaAktif === 'number' ? draft.indexSewaAktif : null,
           platNomor: draft.platNomor,
           tanggalMulai: draft.tanggalMulai || draft.tglMulai || '',
           tanggalSelesai: draft.tanggalSelesai || draft.tglSelesai || '',
@@ -116,6 +121,10 @@ export default function Pembayaran() {
           jamSelesai: draft.jamSelesai || '',
           lokasi: draft.lokasi || null,
           dariPending: Boolean(draft.dariPending),
+          isPerpanjangan,
+          durasiSebelumnya: Number(draft.durasiSebelumnya) || 1,
+          waktuAkhirSewaLama: Number(draft.waktuAkhirSewaLama) || null,
+          waktuAkhirSewaBaru: Number(draft.waktuAkhirSewaBaru) || null,
         };
       }
     } catch {
@@ -130,6 +139,7 @@ export default function Pembayaran() {
       foto: defaultMotor.img,
       logo: defaultMotor.logo,
       dariPending: false,
+      isPerpanjangan: false,
     };
   }, [location.state]);
 
@@ -156,9 +166,73 @@ export default function Pembayaran() {
       .catch((err) => console.error('Gagal menyalin:', err));
   };
 
-  // Simpan Transaksi (Aktif atau Pending) lalu arahkan ke 9.InfoPenyewaan (/info-penyewaan)
+  // Simpan Transaksi (Sewa Baru, Pending, atau Perpanjangan Sewa Aktif)
   const prosesTransaksi = (statusPesanan) => {
     const info = getInfoMotor(dataPesanan.motor);
+    const listSewa = getListPenyewaan();
+
+    // KHUSUS ALUR PERPANJANGAN SEWA DARI 9.InfoPenyewaan
+    if (dataPesanan.isPerpanjangan) {
+      const tambahanHari = Number(dataPesanan.durasi) || 1;
+      let targetIdx = -1;
+
+      if (dataPesanan.idTransaksiAsal) {
+        targetIdx = listSewa.findIndex(
+          (item) => item.idTransaksi === dataPesanan.idTransaksiAsal
+        );
+      }
+      if (
+        targetIdx === -1 &&
+        dataPesanan.indexSewaAktif !== null &&
+        dataPesanan.indexSewaAktif >= 0 &&
+        dataPesanan.indexSewaAktif < listSewa.length
+      ) {
+        targetIdx = dataPesanan.indexSewaAktif;
+      }
+      if (targetIdx === -1) {
+        targetIdx = listSewa.findIndex(
+          (item) =>
+            item.motor === dataPesanan.motor &&
+            !item.status?.toLowerCase().includes('pending')
+        );
+      }
+
+      if (targetIdx !== -1) {
+        const existing = listSewa[targetIdx];
+        const batasDasar =
+          Number(existing.waktuAkhirSewa) ||
+          Number(dataPesanan.waktuAkhirSewaLama) ||
+          Date.now();
+
+        listSewa[targetIdx] = {
+          ...existing,
+          durasi: (Number(existing.durasi) || 1) + tambahanHari,
+          waktuAkhirSewa: batasDasar + tambahanHari * 86400000,
+          status: 'Aktif',
+          sedangVerifikasi: false,
+        };
+        localStorage.setItem('ryokou_penyewaan_aktif', JSON.stringify(listSewa));
+      }
+
+      tambahNotifikasi({
+        judul: 'Perpanjangan Masa Sewa Berhasil',
+        pesan: `Pembayaran ${totalFormatted} diterima! Durasi sewa ${dataPesanan.motor} (${
+          dataPesanan.idTransaksiAsal || dataPesanan.idTransaksi || 'RYK-AKTIF'
+        }) diperpanjang +${tambahanHari} hari.`,
+        kategori: 'sewa',
+        badgeText: 'Perpanjangan Aktif',
+        badgeType: 'aktif',
+        iconType: 'success',
+        actionLabel: 'Cek Jadwal Terbaru →',
+        actionLink: '/info-penyewaan',
+      });
+
+      localStorage.removeItem('ryokou_draft_pesanan');
+      navigate('/info-penyewaan');
+      return;
+    }
+
+    // ALUR SEWA BARU / PELUNASAN PENDING
     const platList = ['AB', 'XY', 'JK', 'F'];
     const isAktif = statusPesanan === 'Aktif';
     const idTransaksi =
@@ -186,7 +260,6 @@ export default function Pembayaran() {
       waktuSewa: new Date().toISOString(),
     };
 
-    const listSewa = getListPenyewaan();
     const idxExist = listSewa.findIndex((item) => item.idTransaksi === idTransaksi);
     if (idxExist !== -1) {
       listSewa[idxExist] = transaksiBaru;
@@ -235,8 +308,15 @@ export default function Pembayaran() {
     navigate('/info-penyewaan');
   };
 
-  // Batalkan Pesanan -> Hapus Card Spesifik & Pulihkan Status Unit
+  // Batalkan Pesanan atau Batalkan Perpanjangan
   const handleBatalkanPesanan = () => {
+    // Jika membatalkan perpanjangan, biarkan sewa utama tetap aktif
+    if (dataPesanan.isPerpanjangan) {
+      localStorage.removeItem('ryokou_draft_pesanan');
+      navigate('/info-penyewaan');
+      return;
+    }
+
     const listSewa = getListPenyewaan();
     const adaPending = Boolean(dataPesanan.dariPending || listSewa.length > 0);
 
@@ -276,22 +356,35 @@ export default function Pembayaran() {
     navigate(adaPending ? '/info-penyewaan' : '/katalog');
   };
 
+  const formatTanggalWaktu = {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  };
+
   return (
     <div className="pembayaran-wrapper">
       {/* Bar Atas Halaman Pembayaran: Judul & Tombol Tunda Pembayaran */}
-      <div className="d-flex align-items-center justify-content-between mb-3">
+      <div className="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
         <h5 className="fw-bold mb-0" style={{ color: '#104652' }}>
-          Pembayaran Rental Motor
+          {dataPesanan.isPerpanjangan
+            ? 'Pembayaran Perpanjangan Sewa'
+            : 'Pembayaran Rental Motor'}
         </h5>
-        <button
-          type="button"
-          onClick={() => prosesTransaksi('Pending (Belum Dibayar)')}
-          className="btn btn-white bg-white border rounded-pill px-3 py-1 shadow-sm d-flex align-items-center gap-2 small fw-semibold"
-          title="Tunda Pesanan (Pending)"
-        >
-          <img src="/assets/icon-tunda-pembayaran.svg" width="16" alt="Tunda Pesanan" />
-          <span className="text-dark">Bayar Nanti</span>
-        </button>
+
+        {!dataPesanan.isPerpanjangan && (
+          <button
+            type="button"
+            onClick={() => prosesTransaksi('Pending (Belum Dibayar)')}
+            className="btn btn-white bg-white border rounded-pill px-3 py-1 shadow-sm d-flex align-items-center gap-2 small fw-semibold"
+            title="Tunda Pesanan (Pending)"
+          >
+            <img src="/assets/icon-tunda-pembayaran.svg" width="16" alt="Tunda Pesanan" />
+            <span className="text-dark">Bayar Nanti</span>
+          </button>
+        )}
       </div>
 
       <div className="row g-4">
@@ -301,9 +394,23 @@ export default function Pembayaran() {
             <h5 className="fw-bold mb-3" style={{ color: '#104652' }}>
               Syarat & Dokumen Jaminan
             </h5>
-            <p className="text-muted small mb-4">
-              Mohon siapkan dokumen fisik berikut saat pengambilan motor di titik pertemuan.
-            </p>
+
+            {dataPesanan.isPerpanjangan ? (
+              <div
+                className="alert border-0 rounded-3 py-2 px-3 small mb-4"
+                style={{ backgroundColor: '#E6F4F1', color: '#0E4B5B' }}
+              >
+                ✓ <strong>Dokumen Sudah Terverifikasi:</strong> Karena ini adalah transaksi{' '}
+                <strong>perpanjangan sewa</strong> untuk unit{' '}
+                <strong>{dataPesanan.motor}</strong>
+                {dataPesanan.platNomor ? ` (${dataPesanan.platNomor})` : ''}, Anda tidak perlu
+                menyerahkan ulang dokumen fisik ke titik pertemuan.
+              </div>
+            ) : (
+              <p className="text-muted small mb-4">
+                Mohon siapkan dokumen fisik berikut saat pengambilan motor di titik pertemuan.
+              </p>
+            )}
 
             <div className="d-flex flex-column gap-3">
               <div className="d-flex align-items-center gap-3 p-3 bg-light rounded-3 border">
@@ -371,9 +478,19 @@ export default function Pembayaran() {
         {/* Kolom Kanan: Review Pesanan & Pembayaran */}
         <div className="col-lg-5">
           <div className="card border-0 shadow-sm rounded-4 p-4 bg-white">
-            <h5 className="fw-bold mb-3" style={{ color: '#104652' }}>
-              Review Pesanan & Bayar
-            </h5>
+            <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
+              <h5 className="fw-bold mb-0" style={{ color: '#104652' }}>
+                Review Pesanan & Bayar
+              </h5>
+              {dataPesanan.isPerpanjangan && (
+                <span
+                  className="badge rounded-pill px-2 py-1 fw-semibold"
+                  style={{ backgroundColor: '#E6F4F1', color: '#104652', fontSize: '0.72rem' }}
+                >
+                  Perpanjangan Sewa
+                </span>
+              )}
+            </div>
 
             {/* Ringkasan Motor */}
             <div className="d-flex align-items-center gap-3 p-3 bg-light rounded-3 mb-4 border">
@@ -385,14 +502,34 @@ export default function Pembayaran() {
               />
               <div>
                 <strong className="d-block text-dark small">{dataPesanan.motor}</strong>
-                <span className="text-muted d-block" style={{ fontSize: '0.75rem' }}>
-                  Durasi: {dataPesanan.durasi} Hari
-                </span>
-                {dataPesanan.tanggalMulai && (
-                  <span className="text-muted d-block" style={{ fontSize: '0.72rem' }}>
-                    Jadwal: {dataPesanan.tanggalMulai}
-                    {dataPesanan.jamMulai ? ` (${dataPesanan.jamMulai})` : ''}
-                  </span>
+                {dataPesanan.isPerpanjangan ? (
+                  <>
+                    <span className="text-muted d-block" style={{ fontSize: '0.75rem' }}>
+                      Tambahan Durasi: <strong className="text-dark">+{dataPesanan.durasi} Hari</strong>{' '}
+                      (Total {dataPesanan.durasiSebelumnya + dataPesanan.durasi} Hari)
+                    </span>
+                    {dataPesanan.waktuAkhirSewaBaru && (
+                      <span className="text-success d-block fw-semibold" style={{ fontSize: '0.72rem' }}>
+                        Batas Baru:{' '}
+                        {new Date(dataPesanan.waktuAkhirSewaBaru).toLocaleDateString(
+                          'id-ID',
+                          formatTanggalWaktu
+                        )}
+                      </span>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <span className="text-muted d-block" style={{ fontSize: '0.75rem' }}>
+                      Durasi: {dataPesanan.durasi} Hari
+                    </span>
+                    {dataPesanan.tanggalMulai && (
+                      <span className="text-muted d-block" style={{ fontSize: '0.72rem' }}>
+                        Jadwal: {dataPesanan.tanggalMulai}
+                        {dataPesanan.jamMulai ? ` (${dataPesanan.jamMulai})` : ''}
+                      </span>
+                    )}
+                  </>
                 )}
                 <strong className="d-block text-dark mt-1" style={{ fontSize: '0.9rem' }}>
                   {totalFormatted}
@@ -504,7 +641,9 @@ export default function Pembayaran() {
 
             {/* Total Pembayaran */}
             <div className="d-flex justify-content-between align-items-center mb-3 p-3 bg-light rounded-3 border">
-              <span className="small text-secondary fw-semibold">Total Pembayaran:</span>
+              <span className="small text-secondary fw-semibold">
+                {dataPesanan.isPerpanjangan ? 'Total Biaya Perpanjangan:' : 'Total Pembayaran:'}
+              </span>
               <h5 className="fw-bold text-dark mb-0">{totalFormatted}</h5>
             </div>
 
@@ -515,7 +654,9 @@ export default function Pembayaran() {
                 onClick={() => prosesTransaksi('Aktif')}
                 className="btn btn-selesaikan-bayar w-100 py-2 text-white fw-semibold rounded-3 shadow-sm"
               >
-                Konfirmasi & Selesaikan Pembayaran
+                {dataPesanan.isPerpanjangan
+                  ? 'Konfirmasi & Bayar Perpanjangan'
+                  : 'Konfirmasi & Selesaikan Pembayaran'}
               </button>
               <button
                 type="button"
@@ -523,7 +664,7 @@ export default function Pembayaran() {
                 className="btn btn-outline-danger w-100 py-2 fw-semibold rounded-3 shadow-sm"
                 style={{ fontSize: '0.9rem' }}
               >
-                Batalkan Pesanan
+                {dataPesanan.isPerpanjangan ? 'Batalkan Perpanjangan' : 'Batalkan Pesanan'}
               </button>
             </div>
           </div>
