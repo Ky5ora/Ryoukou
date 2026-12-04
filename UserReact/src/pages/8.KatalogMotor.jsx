@@ -154,10 +154,10 @@ const DAFTAR_UNIT_KATALOG = [
 function ambilDaftarSewaAktif() {
   try {
     const activeRentals = JSON.parse(localStorage.getItem('ryokou_active_rentals'));
-    if (Array.isArray(activeRentals)) return activeRentals;
+    if (Array.isArray(activeRentals) && activeRentals.length > 0) return activeRentals;
 
     const penyewaanAktif = JSON.parse(localStorage.getItem('ryokou_penyewaan_aktif'));
-    if (Array.isArray(penyewaanAktif)) return penyewaanAktif;
+    if (Array.isArray(penyewaanAktif) && penyewaanAktif.length > 0) return penyewaanAktif;
   } catch {
     // Abaikan jika JSON rusak
   }
@@ -185,11 +185,13 @@ export default function KatalogMotor() {
     window.addEventListener('rentalUpdated', refreshStatusUnit);
     window.addEventListener('storage', refreshStatusUnit);
     window.addEventListener('focus', refreshStatusUnit);
+    window.addEventListener('visibilitychange', refreshStatusUnit);
 
     return () => {
       window.removeEventListener('rentalUpdated', refreshStatusUnit);
       window.removeEventListener('storage', refreshStatusUnit);
       window.removeEventListener('focus', refreshStatusUnit);
+      window.removeEventListener('visibilitychange', refreshStatusUnit);
     };
   }, []);
 

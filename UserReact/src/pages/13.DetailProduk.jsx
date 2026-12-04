@@ -47,8 +47,15 @@ export default function DetailProduk() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  // Cari data motor berdasarkan ID di URL (default ke motor pertama jika tidak ketemu)
-  const motor = motors.find((item) => item.id === id) || motors[0];
+  // Cari data motor berdasarkan ID di URL & pastikan harga BeAT Deluxe Hitam = 83.000
+  const rawMotor = motors.find((item) => item.id === id) || motors[0];
+  const motor =
+    rawMotor?.id === 'beat-deluxe-hitam' ||
+    `${rawMotor?.nama || ''} ${rawMotor?.varian || ''}`
+      .toLowerCase()
+      .includes('beat deluxe hitam')
+      ? { ...rawMotor, harga: 83000 }
+      : rawMotor;
 
   // State tab Deskripsi / Spesifikasi
   const [activeTab, setActiveTab] = useState('deskripsi');

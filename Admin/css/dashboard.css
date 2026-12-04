@@ -34,11 +34,13 @@ body {
 .dashboard-stat-icon.available { background:#e5f8ef; color:#10a16d; }
 .dashboard-stat-icon.rented { background:#fff4df; color:#d18a10; }
 .dashboard-stat-icon.repair { background:#ffeded; color:#e24a50; }
+.revenue-bar-button[aria-pressed="true"] { outline:2px solid #10B981; outline-offset:3px; }
 .status-donut-chart {
   position:relative;
   display:flex;
-  width:256px;
-  height:256px;
+  width:min(300px, 100%);
+  height:auto;
+  aspect-ratio:1;
   margin:8px auto;
   align-items:center;
   justify-content:center;

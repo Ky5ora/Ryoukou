@@ -104,12 +104,12 @@ const REKOMENDASI_RUTE = [
   },
 ];
 
-// Normalisasi nama motor agar variasi penulisan tetap cocok dengan stok armada
+// Normalisasi nama motor agar variasi penulisan tetap cocok dengan master armada
 function normalizeMotorName(rawName = '') {
   const lower = rawName.toLowerCase().trim();
   if (!lower) return '';
-  if (lower.includes('beat deluxe hitam')) return 'Honda BeAT Deluxe Hitam';
   if (lower.includes('beat deluxe hijau')) return 'Honda BeAT Deluxe Hijau';
+  if (lower.includes('beat deluxe')) return 'Honda BeAT Deluxe Hitam';
   if (lower.includes('beat street cokelat') || lower.includes('beat street coklat')) {
     return 'Honda BeAT Street Cokelat';
   }
@@ -124,10 +124,21 @@ function normalizeMotorName(rawName = '') {
 function readJsonArray(key) {
   try {
     const parsed = JSON.parse(localStorage.getItem(key));
-    return Array.isArray(parsed) ? parsed : [];
+    if (!parsed) return [];
+    return Array.isArray(parsed) ? parsed : [parsed];
   } catch {
     return [];
   }
+}
+
+function readAllHistoryRentals() {
+  const hAktivitas = readJsonArray('ryokou_riwayat_aktivitas');
+  if (hAktivitas.length > 0) return hAktivitas;
+
+  const hLegacy1 = readJsonArray('ryokou_rental_history');
+  if (hLegacy1.length > 0) return hLegacy1;
+
+  return readJsonArray('ryokou_riwayat');
 }
 
 export default function Dashboard() {
@@ -140,32 +151,35 @@ export default function Dashboard() {
   const [activeRentals, setActiveRentals] = useState(() =>
     readJsonArray('ryokou_active_rentals')
   );
-  const [historyRentals, setHistoryRentals] = useState(() => {
-    const h1 = readJsonArray('ryokou_rental_history');
-    const h2 = readJsonArray('ryokou_riwayat');
-    return h1.length > 0 ? h1 : h2;
-  });
+  const [penyewaanAktifList, setPenyewaanAktifList] = useState(() =>
+    readJsonArray('ryokou_penyewaan_aktif')
+  );
+  const [historyRentals, setHistoryRentals] = useState(() => readAllHistoryRentals());
 
   const isLoggedIn = Boolean(
     localStorage.getItem('namaPengguna') || localStorage.getItem('username')
   );
 
-  // Sinkronisasi otomatis setiap kali ada transaksi sewa baru, perpanjangan, atau pengembalian
+  // Sinkronisasi real-time setiap ada transaksi sewa, pelunasan pending, atau pengembalian
   useEffect(() => {
     const syncArmadaData = () => {
       setActiveRentals(readJsonArray('ryokou_active_rentals'));
-      const h1 = readJsonArray('ryokou_rental_history');
-      const h2 = readJsonArray('ryokou_riwayat');
-      setHistoryRentals(h1.length > 0 ? h1 : h2);
+      setPenyewaanAktifList(readJsonArray('ryokou_penyewaan_aktif'));
+      setHistoryRentals(readAllHistoryRentals());
     };
 
     syncArmadaData();
+    const intervalSync = setInterval(syncArmadaData, 1000);
+
     window.addEventListener('storage', syncArmadaData);
     window.addEventListener('focus', syncArmadaData);
+    window.addEventListener('visibilitychange', syncArmadaData);
     window.addEventListener('rentalUpdated', syncArmadaData);
     return () => {
+      clearInterval(intervalSync);
       window.removeEventListener('storage', syncArmadaData);
       window.removeEventListener('focus', syncArmadaData);
+      window.removeEventListener('visibilitychange', syncArmadaData);
       window.removeEventListener('rentalUpdated', syncArmadaData);
     };
   }, []);
@@ -178,19 +192,46 @@ export default function Dashboard() {
     leaderboardTop6,
     laporanSeri,
   } = useMemo(() => {
-    // Hitung unit yang sedang disewa saat ini (mengurangi stok ready)
+    // 1. Hitung unit yang sedang dibooking/disewa saat ini (mengurangi stok ready)
     const sedangDisewaMap = {};
     activeRentals.forEach((item) => {
-      const nama = normalizeMotorName(item.nama || item.namaMotor);
+      const nama = normalizeMotorName(item.nama || item.namaMotor || item.motor);
       if (nama) {
         sedangDisewaMap[nama] = (sedangDisewaMap[nama] || 0) + 1;
       }
     });
 
-    // Hitung total tambahan transaksi (aktif + riwayat selesai) untuk leaderboard
-    const tambahanSewaMap = { ...sedangDisewaMap };
+    // 2. Hitung jumlah penyewaan aktif yang sudah dibayar (bukan status pending)
+    const sewaAktifTerbayarMap = {};
+    const transaksiSudahDihitung = new Set();
+
+    penyewaanAktifList.forEach((item) => {
+      const statusLower = (item.status || '').toLowerCase();
+      if (statusLower.includes('pending')) return;
+
+      const nama = normalizeMotorName(item.motor || item.nama || item.namaMotor);
+      if (!nama) return;
+
+      if (item.idTransaksi) {
+        transaksiSudahDihitung.add(item.idTransaksi);
+      }
+      sewaAktifTerbayarMap[nama] = (sewaAktifTerbayarMap[nama] || 0) + 1;
+    });
+
+    // Fallback jika ryokou_active_rentals terisi tanpa ryokou_penyewaan_aktif
+    if (penyewaanAktifList.length === 0 && activeRentals.length > 0) {
+      Object.entries(sedangDisewaMap).forEach(([nama, count]) => {
+        sewaAktifTerbayarMap[nama] = count;
+      });
+    }
+
+    // 3. Gabungkan dengan seluruh riwayat penyewaan yang sudah selesai
+    const tambahanSewaMap = { ...sewaAktifTerbayarMap };
     historyRentals.forEach((item) => {
-      const nama = normalizeMotorName(item.nama || item.namaMotor);
+      const noTrx = item.noTransaksi || item.idTransaksi;
+      if (noTrx && transaksiSudahDihitung.has(noTrx)) return;
+
+      const nama = normalizeMotorName(item.nama || item.namaMotor || item.motor);
       if (nama) {
         tambahanSewaMap[nama] = (tambahanSewaMap[nama] || 0) + 1;
       }
@@ -292,7 +333,7 @@ export default function Dashboard() {
         },
       },
     };
-  }, [activeRentals, historyRentals]);
+  }, [activeRentals, penyewaanAktifList, historyRentals]);
 
   // Filter pencarian cepat pada daftar Leaderboard
   const filteredLeaderboard = leaderboardTop6.filter((item) =>
