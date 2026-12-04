@@ -46,6 +46,13 @@ function getPreferensiFromStorage() {
   }
 }
 
+function getInisialNama(nama = '') {
+  const parts = nama.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'RY';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[1][0]).toUpperCase();
+}
+
 export default function Pengaturan() {
   const navigate = useNavigate();
 
@@ -67,12 +74,6 @@ export default function Pengaturan() {
       localStorage.getItem('teleponPengguna') ||
       localStorage.getItem('telpPengguna') ||
       ''
-  );
-  const [fotoProfil, setFotoProfil] = useState(
-    () =>
-      localStorage.getItem('fotoProfilPengguna') ||
-      localStorage.getItem('fotoProfil') ||
-      '/assets/icon-profil-user.svg'
   );
 
   // State Preferensi Switch
@@ -111,11 +112,6 @@ export default function Pengaturan() {
         localStorage.getItem('teleponPengguna') ||
           localStorage.getItem('telpPengguna') ||
           ''
-      );
-      setFotoProfil(
-        localStorage.getItem('fotoProfilPengguna') ||
-          localStorage.getItem('fotoProfil') ||
-          '/assets/icon-profil-user.svg'
       );
     };
 
@@ -183,7 +179,6 @@ export default function Pengaturan() {
       'emailPengguna',
       'telpPengguna',
       'teleponPengguna',
-      'fotoProfilPengguna',
       'adaNotifikasiBaru',
     ].forEach((k) => localStorage.removeItem(k));
 
@@ -220,13 +215,27 @@ export default function Pengaturan() {
         {isLoggedIn ? (
           <div className="d-flex align-items-center justify-content-between flex-wrap gap-3">
             <div className="d-flex align-items-center gap-3">
-              <img
-                src={fotoProfil}
-                width="64"
-                height="64"
-                className="rounded-circle border p-1 bg-white object-fit-cover shadow-sm"
-                alt="Profil"
-              />
+              <div
+                className="d-flex align-items-center justify-content-center rounded-circle border shadow-sm flex-shrink-0"
+                style={{
+                  width: '64px',
+                  height: '64px',
+                  background: 'linear-gradient(145deg, #F8FAFC 0%, #E2E8F0 100%)',
+                  borderColor: 'rgba(16, 70, 82, 0.25)',
+                }}
+              >
+                <span
+                  className="user-select-none"
+                  style={{
+                    fontSize: '1.25rem',
+                    fontWeight: 800,
+                    color: '#104652',
+                    letterSpacing: '0.5px',
+                  }}
+                >
+                  {getInisialNama(namaAkun)}
+                </span>
+              </div>
               <div>
                 <div className="d-flex align-items-center gap-2 flex-wrap mb-1">
                   <h6 className="fw-bold text-dark mb-0">{namaAkun}</h6>
@@ -321,7 +330,7 @@ export default function Pengaturan() {
                       Informasi Pribadi & Kontak
                     </h6>
                     <small className="text-muted" style={{ fontSize: '0.78rem' }}>
-                      Atur nama lengkap, alamat email, nomor telepon, dan foto profil
+                      Atur nama lengkap, alamat email, nomor telepon, dan dokumen penyewa
                     </small>
                   </div>
                 </div>

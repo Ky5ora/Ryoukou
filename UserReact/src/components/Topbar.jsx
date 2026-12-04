@@ -7,9 +7,9 @@ function cekStatusLogin() {
   );
 }
 
-function ambilDataProfilTopbar() {
+function ambilNamaProfilTopbar() {
   if (!cekStatusLogin()) {
-    return { nama: '', fotoProfil: '' };
+    return '';
   }
 
   let daftarAkun = [];
@@ -23,16 +23,12 @@ function ambilDataProfilTopbar() {
   const akunDb =
     daftarAkun.find((a) => a.email?.toLowerCase() === emailAktif.toLowerCase()) || {};
 
-  const nama =
+  return (
     localStorage.getItem('namaPengguna') ||
     localStorage.getItem('username') ||
     akunDb.nama ||
-    '';
-
-  const fotoProfil =
-    localStorage.getItem('fotoProfilPengguna') || akunDb.fotoProfil || '';
-
-  return { nama, fotoProfil };
+    ''
+  );
 }
 
 function getInisialNama(nama = '') {
@@ -48,8 +44,7 @@ export default function Topbar({ searchQuery = '', setSearchQuery = () => {} }) 
   const [adaNotifBaru, setAdaNotifBaru] = useState(
     localStorage.getItem('adaNotifikasiBaru') === 'true'
   );
-  const [profilAktif, setProfilAktif] = useState(() => ambilDataProfilTopbar());
-  const [errFotoProfil, setErrFotoProfil] = useState(false);
+  const [namaProfil, setNamaProfil] = useState(() => ambilNamaProfilTopbar());
   const [errIconGuest, setErrIconGuest] = useState(false);
   const [errIconSearch, setErrIconSearch] = useState(false);
   const [errIconTunda, setErrIconTunda] = useState(false);
@@ -78,18 +73,14 @@ export default function Topbar({ searchQuery = '', setSearchQuery = () => {} }) 
     const syncProfilDanAuth = () => {
       const logged = cekStatusLogin();
       setIsLoggedIn(logged);
-      setErrFotoProfil(false);
-      setProfilAktif(logged ? ambilDataProfilTopbar() : { nama: '', fotoProfil: '' });
+      setNamaProfil(logged ? ambilNamaProfilTopbar() : '');
     };
 
     const syncPreviewNama = (e) => {
       if (!cekStatusLogin()) return;
       const namaPreview = e?.detail?.nama;
       if (typeof namaPreview === 'string') {
-        setProfilAktif((prev) => ({
-          ...prev,
-          nama: namaPreview,
-        }));
+        setNamaProfil(namaPreview);
       }
     };
 
@@ -114,8 +105,6 @@ export default function Topbar({ searchQuery = '', setSearchQuery = () => {} }) 
   } else if (location.pathname.includes('/riwayat')) {
     placeholderText = 'Cari Riwayat Sewa...';
   }
-
-  const punyaFoto = Boolean(profilAktif.fotoProfil && !errFotoProfil);
 
   return (
     <div className="topbar-wrapper mb-3 mb-md-4">
@@ -248,33 +237,22 @@ export default function Topbar({ searchQuery = '', setSearchQuery = () => {} }) 
                   width: '40px',
                   height: '40px',
                   minWidth: '40px',
-                  background: punyaFoto
-                    ? '#ffffff'
-                    : 'linear-gradient(145deg, #F8FAFC 0%, #E2E8F0 100%)',
-                  borderColor: punyaFoto ? '#104652' : 'rgba(16, 70, 82, 0.25)',
+                  background: 'linear-gradient(145deg, #F8FAFC 0%, #E2E8F0 100%)',
+                  borderColor: 'rgba(16, 70, 82, 0.25)',
                 }}
-                title={profilAktif.nama ? `Profil (${profilAktif.nama})` : 'Profil Pengguna'}
+                title={namaProfil ? `Profil (${namaProfil})` : 'Profil Pengguna'}
               >
-                {punyaFoto ? (
-                  <img
-                    src={profilAktif.fotoProfil}
-                    alt={profilAktif.nama || 'Foto Profil'}
-                    className="w-100 h-100 rounded-circle object-fit-cover"
-                    onError={() => setErrFotoProfil(true)}
-                  />
-                ) : (
-                  <span
-                    className="user-select-none"
-                    style={{
-                      fontSize: '0.84rem',
-                      fontWeight: 800,
-                      color: '#104652',
-                      letterSpacing: '0.5px',
-                    }}
-                  >
-                    {getInisialNama(profilAktif.nama)}
-                  </span>
-                )}
+                <span
+                  className="user-select-none"
+                  style={{
+                    fontSize: '0.84rem',
+                    fontWeight: 800,
+                    color: '#104652',
+                    letterSpacing: '0.5px',
+                  }}
+                >
+                  {getInisialNama(namaProfil)}
+                </span>
               </Link>
             </div>
           )}

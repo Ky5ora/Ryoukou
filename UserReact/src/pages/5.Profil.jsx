@@ -41,45 +41,12 @@ function ambilDataAwalPengguna() {
       akunDb.alamat ||
       registered.alamat ||
       '',
-    fotoProfil:
-      localStorage.getItem('fotoProfilPengguna') ||
-      akunDb.fotoProfil ||
-      registered.fotoProfil ||
-      '',
     fotoIdentitas:
       localStorage.getItem('dokumenIdentitasPengguna') ||
       akunDb.fotoIdentitas ||
       registered.fotoIdentitas ||
       '',
   };
-}
-
-// Kompresi & auto-crop persegi foto agar ringan disimpan di localStorage
-function prosesGambarProfil(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const img = new Image();
-      img.onload = () => {
-        const size = 256;
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-
-        const minSide = Math.min(img.width, img.height);
-        const sx = (img.width - minSide) / 2;
-        const sy = (img.height - minSide) / 2;
-
-        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-        resolve(canvas.toDataURL('image/jpeg', 0.84));
-      };
-      img.onerror = () => reject(new Error('Gagal memproses file gambar.'));
-      img.src = event.target?.result;
-    };
-    reader.onerror = () => reject(new Error('Gagal membaca file.'));
-    reader.readAsDataURL(file);
-  });
 }
 
 function getInisialNama(nama = '') {
@@ -104,7 +71,6 @@ function hitungKekuatanSandi(sandi) {
 
 export default function Profil() {
   const dataAwal = useMemo(() => ambilDataAwalPengguna(), []);
-  const fileInputRef = useRef(null);
   const dokumenInputRef = useRef(null);
 
   const [tabAktif, setTabAktif] = useState('info'); // 'info' | 'keamanan' | 'kelengkapan'
@@ -112,7 +78,6 @@ export default function Profil() {
   const [email, setEmail] = useState(dataAwal.email);
   const [telepon, setTelepon] = useState(dataAwal.telepon);
   const [alamat, setAlamat] = useState(dataAwal.alamat);
-  const [fotoProfil, setFotoProfil] = useState(dataAwal.fotoProfil);
   const [dokumenIdentitas, setDokumenIdentitas] = useState(dataAwal.fotoIdentitas);
 
   const [passwordBaru, setPasswordBaru] = useState('');
@@ -150,7 +115,7 @@ export default function Profil() {
     }
   }, []);
 
-  // Checklist kelengkapan profil (Dokumen Penyewa menggantikan Foto Profil)
+  // Checklist kelengkapan profil
   const checklistProfil = useMemo(() => {
     const items = [
       {
@@ -226,49 +191,6 @@ export default function Profil() {
         detail: { nama: nilaiBaru },
       })
     );
-  };
-
-  // Handler Unggah Foto Profil
-  const handlePilihFoto = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    setPesanError('');
-    if (!file.type.startsWith('image/')) {
-      setPesanError('Format file foto profil harus berupa gambar (JPG, PNG, atau WebP).');
-      return;
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-      setPesanError('Ukuran gambar maksimal 5 MB.');
-      return;
-    }
-
-    try {
-      const dataUrl = await prosesGambarProfil(file);
-      setFotoProfil(dataUrl);
-      localStorage.setItem('fotoProfilPengguna', dataUrl);
-      sinkronkanKeDatabaseAkun({ fotoProfil: dataUrl });
-      window.dispatchEvent(new Event('profilUpdated'));
-
-      setPesanSukses('Foto profil berhasil diperbarui!');
-      setTimeout(() => setPesanSukses(''), 3500);
-    } catch {
-      setPesanError('Gagal memproses foto profil. Silakan coba gambar lain.');
-    } finally {
-      e.target.value = '';
-    }
-  };
-
-  // Handler Hapus Foto Profil
-  const handleHapusFoto = () => {
-    setFotoProfil('');
-    localStorage.removeItem('fotoProfilPengguna');
-    sinkronkanKeDatabaseAkun({ fotoProfil: '' });
-    window.dispatchEvent(new Event('profilUpdated'));
-
-    setPesanSukses('Foto profil dikembalikan ke avatar default.');
-    setTimeout(() => setPesanSukses(''), 3000);
   };
 
   // Handler Unggah File Dokumen Penyewa (KTP / KTM / SIM C / PDF)
@@ -365,7 +287,6 @@ export default function Profil() {
       email: emailBersih,
       telepon: teleponBersih,
       alamat: alamatBersih,
-      fotoProfil,
       fotoIdentitas: dokumenIdentitas,
       ...(passwordBaru.trim() ? { password: passwordBaru.trim() } : {}),
     });
@@ -410,7 +331,7 @@ export default function Profil() {
             Profil Pengguna
           </h4>
           <p className="text-muted mb-0" style={{ fontSize: '0.8rem' }}>
-            Kelola foto profil, informasi kontak, alamat domisili, dan keamanan akun RYOKOU Anda
+            Kelola informasi kontak, alamat domisili, dokumen penyewa, dan keamanan akun RYOKOU Anda
           </p>
         </div>
 
@@ -472,91 +393,11 @@ export default function Profil() {
             </div>
 
             <div className="profil-showcase-body">
-              {/* Input File Foto Profil Tersembunyi */}
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/png, image/jpeg, image/webp"
-                className="d-none"
-                onChange={handlePilihFoto}
-              />
-
-              {/* Lingkaran Avatar + Tombol Kamera */}
+              {/* Lingkaran Avatar Inisial */}
               <div className="profil-avatar-wrapper">
-                <div
-                  className="profil-avatar-circle"
-                  onClick={() => fileInputRef.current?.click()}
-                  title="Klik untuk mengganti foto profil"
-                >
-                  {fotoProfil ? (
-                    <img src={fotoProfil} alt={nama} className="profil-avatar-img" />
-                  ) : (
-                    <span className="profil-avatar-initials">{getInisialNama(nama)}</span>
-                  )}
-
-                  <div className="profil-avatar-hover-mask">
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                      <circle cx="12" cy="13" r="4" />
-                    </svg>
-                    <span>Ganti Foto</span>
-                  </div>
+                <div className="profil-avatar-circle">
+                  <span className="profil-avatar-initials">{getInisialNama(nama)}</span>
                 </div>
-
-                <button
-                  type="button"
-                  className="btn-avatar-camera"
-                  onClick={() => fileInputRef.current?.click()}
-                  title="Unggah foto profil baru"
-                  aria-label="Unggah foto profil"
-                >
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                    <circle cx="12" cy="13" r="4" />
-                  </svg>
-                </button>
-              </div>
-
-              {/* Aksi cepat foto profil */}
-              <div className="d-flex justify-content-center align-items-center gap-2 mb-2">
-                <button
-                  type="button"
-                  className="btn btn-link p-0 text-decoration-none fw-semibold"
-                  style={{ fontSize: '0.73rem', color: '#104652' }}
-                  onClick={() => fileInputRef.current?.click()}
-                >
-                  {fotoProfil ? 'Ubah Foto Profil' : '+ Unggah Foto Profil'}
-                </button>
-                {fotoProfil && (
-                  <>
-                    <span className="text-muted">•</span>
-                    <button
-                      type="button"
-                      className="btn-hapus-foto"
-                      onClick={handleHapusFoto}
-                    >
-                      Hapus
-                    </button>
-                  </>
-                )}
               </div>
 
               <h5 className="fw-bold text-dark mb-1" style={{ fontSize: '1.1rem' }}>

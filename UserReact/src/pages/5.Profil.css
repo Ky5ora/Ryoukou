@@ -9,7 +9,7 @@
     flex-direction: column;
 }
 
-/* ================= KARTU KIRI: COVER & AVATAR INTERAKTIF ================= */
+/* ================= KARTU KIRI: COVER & AVATAR INISIAL ================= */
 .profil-page .profil-showcase-card {
     background-color: #ffffff;
     border: 1px solid #E2E8F0;
@@ -76,7 +76,7 @@
 .profil-page .profil-avatar-wrapper {
     width: 114px;
     height: 114px;
-    margin: -57px auto 12px auto;
+    margin: -57px auto 14px auto;
     position: relative;
     z-index: 3;
 }
@@ -92,19 +92,7 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    cursor: pointer;
     position: relative;
-    transition: transform 0.22s ease;
-}
-
-.profil-page .profil-avatar-circle:hover {
-    transform: scale(1.03);
-}
-
-.profil-page .profil-avatar-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
 }
 
 .profil-page .profil-avatar-initials {
@@ -113,51 +101,6 @@
     color: #104652;
     letter-spacing: 1px;
     user-select: none;
-}
-
-.profil-page .profil-avatar-hover-mask {
-    position: absolute;
-    inset: 0;
-    background-color: rgba(16, 70, 82, 0.72);
-    color: #ffffff;
-    font-size: 0.7rem;
-    font-weight: 600;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-}
-
-.profil-page .profil-avatar-circle:hover .profil-avatar-hover-mask {
-    opacity: 1;
-}
-
-.profil-page .btn-avatar-camera {
-    position: absolute;
-    bottom: 2px;
-    right: 2px;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background-color: #F6D057;
-    color: #104652;
-    border: 3px solid #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
-    cursor: pointer;
-    transition: all 0.2s ease;
-    padding: 0;
-}
-
-.profil-page .btn-avatar-camera:hover {
-    background-color: #104652;
-    color: #ffffff;
-    transform: scale(1.08);
 }
 
 .profil-page .btn-hapus-foto {
