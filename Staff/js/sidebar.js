@@ -1,12 +1,14 @@
 /**
- * sidebar.js – sidebar RYOKOU yang dipakai bersama di semua halaman.
+ * sidebar.js – sidebar pegawai RYOKOU yang dipakai bersama di semua halaman pegawai.
  *
  * Cara pakai (di dalam <div class="flex min-h-screen ..."> menggantikan seluruh <aside>):
- *   <script src="../js/sidebar.js" data-role="staff" data-active="pembayaran"></script>
+ *   <script src="../js/sidebar.js" data-active="pembayaran"></script>
  *
  * Wajib ditaruh SEBELUM dashboard.js / script halaman lain, karena script lain
  * mencari #sidebar, #closeMobileSidebarBtn, #mobileBackdrop, dll. saat dimuat.
  * Tidak memakai fetch(), jadi tetap jalan saat dibuka lewat file:///.
+ *
+ * Sidebar admin ada di file terpisah, bukan di sini.
  */
 (() => {
   'use strict';
@@ -18,48 +20,32 @@
     pembayaran:   '2.pembayaran.html',
     pengembalian: '3.pengembalian.html',
     riwayat:      '4.riwayat_penyewaan.html',
-    laporan:      '../../Admin/html/12.Laporan_data_motor.html',
+    invoice:      '6.invoice.html',
     pengaturan:   '5.pengaturan.html',
   };
 
   /* ================= 2. Ikon ================= */
   const ICONS = {
     dashboard:    '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
-    motor:        '<circle cx="5.5" cy="17.5" r="3"/><circle cx="18.5" cy="17.5" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 17.5h5l2.5-6h-5l-2 3.5H5.5M14 11.5l-1.5-3.5H10m6 3.5l2.5 6"/>',
-    transaksi:    '<path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/>',
     penyewaan:    '<rect x="3" y="4" width="18" height="18" rx="2.5"/><path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18M9 15h.01M12 15h.01M15 15h.01"/>',
     pembayaran:   '<rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/><path stroke-linecap="round" d="M6 12h.01M18 12h.01"/>',
     pengembalian: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/>',
     riwayat:      '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/>',
-    laporan:      '<path stroke-linecap="round" stroke-linejoin="round" d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/>',
+    invoice:      '<path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path stroke-linecap="round" d="M9 8h6M9 12h6"/>',
     pengaturan:   '<circle cx="12" cy="12" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>',
   };
 
-  /* ================= 3. Menu per role ================= */
-  const MENUS = {
-    staff: {
-      utama: [
-        ['dashboard',    'Dashboard'],
-        ['penyewaan',    'Info Penyewaan'],
-        ['pembayaran',   'Pembayaran'],
-        ['pengembalian', 'Pengembalian'],
-        ['riwayat',      'Riwayat Penyewaan'],
-      ],
-      lainnya: [['pengaturan', 'Pengaturan']],
-    },
-    admin: {
-      utama: [
-        ['dashboard',    'Dashboard'],
-        ['motor',        'Kelola Data Motor'],
-        ['transaksi',    'Kelola Transaksi'],
-        ['penyewaan',    'Info Penyewaan'],
-        ['pembayaran',   'Pembayaran'],
-        ['pengembalian', 'Pengembalian'],
-        ['riwayat',      'Riwayat Penyewaan'],
-        ['laporan',      'Laporan Data Motor'],
-      ],
-      lainnya: [],
-    },
+  /* ================= 3. Menu pegawai (urutan tampil) ================= */
+  const MENU = {
+    utama: [
+      ['dashboard',    'Dashboard'],
+      ['penyewaan',    'Info Penyewaan'],
+      ['pembayaran',   'Pembayaran'],
+      ['pengembalian', 'Pengembalian'],
+      ['riwayat',      'Riwayat Penyewaan'],
+      ['invoice',      'Invoice'],
+    ],
+    lainnya: [['pengaturan', 'Pengaturan']],
   };
 
   /* ================= 4. Logo ================= */
@@ -94,9 +80,7 @@
 
   /* ================= 5. Builder ================= */
   const script = document.currentScript;
-  const role   = script.dataset.role   || 'staff';
   const active = script.dataset.active || '';
-  const menu   = MENUS[role] || MENUS.staff;
 
   // Hindari backdrop ganda kalau halaman lama masih menyisakan markup-nya.
   document.querySelectorAll('#mobileBackdrop').forEach((el) => el.remove());
@@ -132,14 +116,13 @@
 
     <div class="px-3.5 mt-2">
       ${sectionTitle('MENU UTAMA')}
-      <nav class="space-y-1.5" id="mainNav">${menu.utama.map(item).join('')}</nav>
+      <nav class="space-y-1.5" id="mainNav">${MENU.utama.map(item).join('')}</nav>
     </div>
 
-    ${menu.lainnya.length ? `
     <div class="px-3.5 mt-7">
       ${sectionTitle('LAINNYA')}
-      <nav class="space-y-1.5">${menu.lainnya.map(item).join('')}</nav>
-    </div>` : ''}
+      <nav class="space-y-1.5">${MENU.lainnya.map(item).join('')}</nav>
+    </div>
   </div>
 
   <div class="p-3.5">

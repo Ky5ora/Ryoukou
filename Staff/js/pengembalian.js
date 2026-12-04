@@ -4,6 +4,37 @@
   /* ===== Konfigurasi tarif – mengikuti data pengembalian kanonik ===== */
   const DENDA_PER_SISI_RUSAK = 50000;
 
+  /* ===== Foto motor =====
+   * Kunci = potongan nama motor (huruf kecil). Dicocokkan dengan "mengandung",
+   * jadi 'vario 125' cocok untuk "Honda Vario 125 Street 2024".
+   * Taruh file foto di assets/motor/. Bila tidak ada yang cocok / file gagal
+   * dimuat, dipakai placeholder.svg. */
+  const FOTO_PLACEHOLDER = '../assets/motor/placeholder.svg';
+  const FOTO_MOTOR = {
+    'vario 125': '../assets/motor/vario-125.jpg',
+    'nmax':      '../assets/motor/nmax-155.jpg',
+    'scoopy':    '../assets/motor/scoopy.jpg',
+    'pcx':       '../assets/motor/pcx-160.jpg',
+    'aerox':     '../assets/motor/aerox-155.jpg',
+    'beat':      '../assets/motor/beat.jpg',
+  };
+
+  /* ===== AWAL: pencocokan foto ===== */
+  function fotoUntuk(namaMotor) {
+    const nama = String(namaMotor || '').toLowerCase();
+    const key = Object.keys(FOTO_MOTOR).find((k) => nama.includes(k));
+    return key ? FOTO_MOTOR[key] : FOTO_PLACEHOLDER;
+  }
+  /* ===== AKHIR: pencocokan foto ===== */
+
+  function setFotoMotor(namaMotor, urlLangsung) {
+    const img = document.getElementById('rtPhoto');
+    if (!img) return;                                   // halaman lama yang masih memakai SVG
+    img.alt = `Foto ${namaMotor || 'motor'}`;
+    img.onerror = () => { img.onerror = null; img.src = FOTO_PLACEHOLDER; };
+    img.src = urlLangsung || fotoUntuk(namaMotor);      // urlLangsung = activeReturn.photo bila ada
+  }
+
   const $  = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const rp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
@@ -57,6 +88,7 @@
     set('rtTransactionId', activeReturn.id);
     set('rtPlate', activeReturn.plate);
     set('rtMotor', activeReturn.motor);
+    setFotoMotor(activeReturn.motor, activeReturn.photo);   // ← foto motor
     set('rtCustomer', activeReturn.customer);
     set('rtPhone', fmtPhone(activeReturn.phone));
     set('rtDuration', `${fmtDate(activeReturn.start)} - ${fmtDate(activeReturn.deadline)} (${days} Hari)`);

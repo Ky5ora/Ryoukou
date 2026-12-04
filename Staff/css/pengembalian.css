@@ -47,6 +47,7 @@
 .rt-unit{display:grid;grid-template-columns:190px 1fr;gap:16px;margin-top:16px;padding:12px;border-radius:12px;background:var(--rt-box)}
 .rt-photo{position:relative;border-radius:8px;overflow:hidden;min-height:118px}
 .rt-photo svg{position:absolute;inset:0;width:100%;height:100%}
+.rt-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .rt-plate{position:absolute;left:6px;bottom:6px;padding:2px 7px;border-radius:3px;background:#0b1d22;color:#fff;font:700 8px ui-monospace,Menlo,monospace}
 .rt-eyebrow{font-size:9px;font-weight:700;letter-spacing:.04em;color:var(--rt-orn)}
 .rt-unit h3{margin-top:3px;font-size:15px;font-weight:700}

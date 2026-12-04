@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice | RYOKOU Pegawai</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Hanya ikon Bootstrap (tanpa Bootstrap CSS, supaya tidak bentrok dengan Tailwind) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans: ['"Plus Jakarta Sans"', "sans-serif"] },
+        colors: { brand: { dark: "#0C4651", darker: "#093841", light: "#16606E", gold: "#F4CE5C", cream: "#F5F2DC", bg: "#F4F7F8" } },
+      } },
+    };
+  </script>
+
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/invoice.css" />
+</head>
+<body class="bg-[#F4F7F8] text-[#111827] antialiased selection:bg-[#0C4651] selection:text-white">
+
+  <div class="flex min-h-screen w-full overflow-x-clip">
+
+    <!-- SIDEBAR PEGAWAI + BACKDROP (sidebar.js). Invoice bagian dari alur pembayaran → menu Pembayaran menyala. -->
+    <script src="../js/sidebar.js" data-role="staff" data-active="invoice"></script>
+
+    <div class="flex-1 flex flex-col min-w-0 w-full">
+
+      <!-- Top Header Bar (sama dengan halaman pegawai lain) -->
+      <header class="bg-white border-b border-gray-100 px-4 sm:px-7 py-3.5 flex items-center justify-between gap-4 sticky top-0 z-20 w-full">
+        <div class="flex items-center gap-3 flex-1 max-w-2xl">
+          <button id="toggleSidebarBtn" type="button" title="Buka / Tutup Menu Sidebar" class="p-2.5 rounded-xl bg-[#F3F2F0] hover:bg-[#E7E5E2] text-[#0C4651] transition-colors shrink-0 flex items-center justify-center">
+            <svg id="toggleIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="16" rx="2.5" /><line x1="9" y1="4" x2="9" y2="20" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l-2 2 2 2" />
+            </svg>
+            <svg id="toggleIconClosed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="16" rx="2.5" /><line x1="9" y1="4" x2="9" y2="20" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10l2 2-2 2" />
+            </svg>
+          </button>
+          <div class="relative flex-1">
+            <svg class="w-[18px] h-[18px] text-gray-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" /><path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+            </svg>
+            <input id="searchInput" type="text" placeholder="Pencarian"
+              class="w-full bg-[#F3F2F0] hover:bg-[#ECEAE7] focus:bg-white focus:ring-2 focus:ring-[#0C4651]/20 focus:border-[#0C4651] border border-transparent rounded-xl pl-11 pr-4 py-2.5 text-[13.5px] text-gray-800 placeholder-gray-400 outline-none transition-all" />
+          </div>
+        </div>
+
+        <div class="relative shrink-0">
+          <button id="profileTrigger" class="flex items-center gap-3 py-1 px-2 rounded-xl hover:bg-gray-50 transition-colors text-left">
+            <div class="w-10 h-10 rounded-full bg-[#0C4651] text-white font-bold text-[13.5px] flex items-center justify-center shrink-0">P1</div>
+            <div class="hidden sm:block leading-tight">
+              <div class="text-[13px] font-bold text-gray-900">Pegawai_001</div>
+              <div class="text-[11px] font-medium text-gray-500">Staff</div>
+            </div>
+            <svg id="profileChevron" class="w-4 h-4 text-gray-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div id="profilePopover" class="hidden absolute right-0 mt-2.5 w-64 bg-white rounded-2xl shadow-xl border border-gray-100 p-5 z-50">
+            <div class="flex items-center gap-3.5 pb-4 border-b border-gray-100">
+              <div class="w-11 h-11 rounded-full bg-[#0C4651] text-white font-bold text-[14px] flex items-center justify-center shrink-0">P1</div>
+              <div class="min-w-0">
+                <div class="text-[14px] font-bold text-gray-900 truncate">Pegawai_001</div>
+                <div class="text-[11.5px] text-gray-400 truncate">pegawai001@gmail.com</div>
+                <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#15803D] text-[10.5px] font-bold">Staff</span>
+              </div>
+            </div>
+            <button id="popoverLogoutBtn" class="mt-3.5 w-full flex items-center gap-2.5 px-2 py-2 rounded-lg text-[13px] font-semibold text-[#EF4444] hover:bg-red-50 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+              Keluar Sistem
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================== VIEW: INVOICE ==================== -->
+      <main id="view-invoice" class="w-full p-4 sm:p-6 lg:px-7 lg:py-6 flex-1">
+
+        <div class="iv-noprint max-w-[860px] mx-auto mb-4 flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h1 class="text-[24px] font-bold text-[#0C4651] leading-tight">Invoice Penyewaan</h1>
+            <p class="mt-1 text-[12.5px] text-gray-500">Kelola dan bagikan bukti tagihan penyewaan kepada pelanggan.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="iv-btn" id="printInvoice"><i class="bi bi-printer"></i> Cetak / PDF</button>
+            <button type="button" class="iv-btn iv-btn--primary" id="shareInvoice"><i class="bi bi-whatsapp"></i> Kirim ke User</button>
+          </div>
+        </div>
+
+        <!-- Kertas invoice (id & struktur dipertahankan agar invoice.js tetap berfungsi) -->
+        <div class="invoice-paper" id="invoicePaper">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="invoice-brand">
+              <img src="../assets/ryokou-logo.png" alt="Logo RYOKOU" />
+              <div>
+                <h2>RYOKOU</h2>
+                <small>OTO RENT · MALANG</small>
+                <p>Rental motor terpercaya untuk perjalanan Anda</p>
+              </div>
+            </div>
+            <div class="invoice-title">
+              <h1>INVOICE</h1>
+              <small id="invoiceCode">INV-TRX-001</small>
+              <span class="workflow-status" id="invoicePaymentStatus">Belum Lunas</span>
+            </div>
+          </div>
+
+          <hr class="invoice-divider" />
+
+          <div class="invoice-meta">
+            <div>
+              <h3>Ditagihkan Kepada</h3>
+              <p><strong id="invoiceCustomer">Hash Aurelia</strong></p>
+              <p id="invoicePhone">0812 8888 7777</p>
+              <p>Malang, Jawa Timur</p>
+            </div>
+            <div>
+              <h3>Detail Invoice</h3>
+              <p>No. Transaksi: <strong id="invoiceTransaction">TRX-001</strong></p>
+              <p>Tanggal Invoice: <strong id="invoiceDate">22 November 2026</strong></p>
+              <p>Metode Pembayaran: <strong id="invoiceMethod">QRIS</strong></p>
+            </div>
+          </div>
+
+          <div class="invoice-scroll">
+            <table class="invoice-table">
+              <thead><tr><th>Deskripsi</th><th>Periode</th><th>Jumlah</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong id="invoiceMotor">Honda Beat Deluxe 2023/2024 (B 1234 KZ)</strong><small id="invoicePickup">Rental Motor RYOKOU - Malang</small></td>
+                  <td id="invoiceDuration">2 Hari · 26 Apr 2025</td>
+                  <td id="invoiceSubtotal">Rp 70.000</td>
+                </tr>
+                <tr><td>Biaya layanan</td><td>—</td><td id="invoiceService">Rp 10.000</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="invoice-total">
+            <div><span>Subtotal</span><strong id="invoiceSubtotalTotal">Rp 70.000</strong></div>
+            <div><span>Biaya layanan</span><strong id="invoiceServiceTotal">Rp 10.000</strong></div>
+            <div class="grand"><span>Total Tagihan</span><strong id="invoiceTotal">Rp 80.000</strong></div>
+          </div>
+
+          <div class="invoice-footer">Terima kasih telah menggunakan layanan RYOKOU Oto Rent. Simpan invoice ini sebagai bukti transaksi penyewaan.</div>
+        </div>
+
+        <!-- Kirim via WhatsApp -->
+        <div class="iv-card iv-noprint">
+          <div class="grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
+            <div>
+              <label for="recipientPhone">Nomor WhatsApp Pelanggan</label>
+              <input id="recipientPhone" class="iv-input" type="tel" placeholder="Contoh: 081234567890" value="081288887777" />
+              <p class="iv-err" id="waError" role="alert" hidden></p>
+              <small>WhatsApp akan terbuka dengan pesan invoice yang sudah disiapkan. Pegawai tetap menekan tombol Kirim di WhatsApp.</small>
+            </div>
+            <button type="button" class="iv-btn iv-btn--primary md:min-w-[220px]" id="sendWhatsApp"><i class="bi bi-whatsapp"></i> Bagikan via WhatsApp</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- invoice.js berdiri sendiri (data contoh di dalamnya). Skrip sidebar/profil admin diganti sidebar.js + dashboard.js -->
+  <script src="../js/dashboard.js"></script>
+  <script src="../js/invoice.js"></script>
+</body>
+</html>
