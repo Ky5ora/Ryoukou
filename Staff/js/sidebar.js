@@ -35,7 +35,8 @@
     pengaturan:   '<circle cx="12" cy="12" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>',
   };
 
-  /* ================= 3. Menu pegawai (urutan tampil) ================= */
+  /* ================= 3. Menu pegawai (urutan tampil) =================
+   Pengaturan dipindah ke menu profil (lihat profile.js). */
   const MENU = {
     utama: [
       ['dashboard',    'Dashboard'],
@@ -45,7 +46,6 @@
       ['riwayat',      'Riwayat Penyewaan'],
       ['invoice',      'Invoice'],
     ],
-    lainnya: [['pengaturan', 'Pengaturan']],
   };
 
   /* ================= 4. Logo ================= */
@@ -105,10 +105,21 @@
 <aside id="sidebar" class="sidebar-expanded fixed lg:sticky top-0 left-0 z-40 h-screen bg-[#0C4651] text-white flex flex-col justify-between shrink-0 select-none shadow-xl lg:shadow-none -translate-x-full lg:translate-x-0">
   <div>
     <div id="brandHeader" class="flex items-center justify-between px-5 pt-6 pb-5">
-      <div class="flex items-center gap-3.5 min-w-0">
+      <div id="brandBlock" class="flex items-center gap-3.5 min-w-0">
         <div class="w-12 h-12 shrink-0 flex items-center justify-center" title="RYOKOU Oto Rent">${LOGO}</div>
         <span class="sidebar-label text-[#F4CE5C] font-extrabold text-[20px] tracking-wider uppercase truncate">RYOKOU</span>
       </div>
+      <!-- Tombol buka/tutup (desktop): ikon kotak di samping logo; saat sidebar menutup, logo hilang & diganti ikon burger -->
+      <button id="sidebarInnerToggle" type="button" title="Buka / Tutup Menu Sidebar" aria-label="Buka / Tutup Menu Sidebar"
+              class="hidden lg:flex shrink-0 items-center justify-center w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4CE5C]/60">
+        <svg id="innerIconPanel" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="9" y1="4" x2="9" y2="20"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l-2 2 2 2"/>
+        </svg>
+        <svg id="innerIconBurger" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
       <button id="closeMobileSidebarBtn" type="button" class="lg:hidden p-1.5 rounded-lg text-white/75 hover:text-white hover:bg-white/10 transition" aria-label="Tutup Menu">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
@@ -119,10 +130,6 @@
       <nav class="space-y-1.5" id="mainNav">${MENU.utama.map(item).join('')}</nav>
     </div>
 
-    <div class="px-3.5 mt-7">
-      ${sectionTitle('LAINNYA')}
-      <nav class="space-y-1.5">${MENU.lainnya.map(item).join('')}</nav>
-    </div>
   </div>
 
   <div class="p-3.5">
@@ -134,4 +141,36 @@
 </aside>`;
 
   script.insertAdjacentHTML('beforebegin', html);
+
+  /* Tombol di samping logo meneruskan klik ke #toggleSidebarBtn (tersembunyi di desktop),
+     jadi logika buka/tutup di dashboard.js tetap dipakai tanpa perubahan. */
+  const sidebar   = document.getElementById('sidebar');
+  const header    = document.getElementById('brandHeader');
+  const brand     = document.getElementById('brandBlock');
+  const innerBtn  = document.getElementById('sidebarInnerToggle');
+  const iconPanel = document.getElementById('innerIconPanel');
+  const iconBurger = document.getElementById('innerIconBurger');
+  const desktop   = window.matchMedia('(min-width: 1024px)');
+
+  innerBtn.addEventListener('click', () => {
+    document.getElementById('toggleSidebarBtn')?.click();
+  });
+
+  /* Deteksi sidebar sedang menyusut lewat lebarnya (tidak bergantung nama class di dashboard.css).
+     Menyusut: logo + nama disembunyikan, tombol jadi ikon burger di tengah. */
+  const COLLAPSED_MAX = 160; // px; sidebar terbuka biasanya jauh lebih lebar dari ini
+  const sync = () => {
+    const collapsed = desktop.matches && sidebar.offsetWidth < COLLAPSED_MAX;
+    brand.classList.toggle('hidden', collapsed);
+    iconPanel.classList.toggle('hidden', collapsed);
+    iconBurger.classList.toggle('hidden', !collapsed);
+    header.classList.toggle('justify-center', collapsed);
+    header.classList.toggle('justify-between', !collapsed);
+    header.classList.toggle('px-3', collapsed);
+    header.classList.toggle('px-5', !collapsed);
+  };
+  if ('ResizeObserver' in window) new ResizeObserver(sync).observe(sidebar);
+  sidebar.addEventListener('transitionend', sync);
+  desktop.addEventListener('change', sync);
+  sync();
 })();

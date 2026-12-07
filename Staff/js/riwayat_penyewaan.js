@@ -81,6 +81,15 @@
 
     const accuracy = total ? (onTime / total) * 100 : 0;
     set('kpiAccuracy', `${accuracy.toFixed(accuracy === 100 ? 0 : 1)}%`);
+    set('kpiOnTimeUnits', `${onTime} Unit`);
+
+    const meter = document.querySelector('.rw-meter');
+    if (meter) {
+      const rounded = Math.round(accuracy);
+      meter.setAttribute('aria-label', `${rounded} persen`);
+      const fill = meter.querySelector('i');
+      if (fill) fill.style.width = `${accuracy}%`;
+    }
 
     const paid = transactions.filter(item => item.payment === 'Lunas').length;
     set('kpiDigital', `${paid} / ${transactions.length || total}`);
@@ -97,7 +106,16 @@
 
   const f = { q: $('#fSearch'), plat: $('#fPlat'), status: $('#fStatus'), metode: $('#fMetode'), bulan: $('#fBulan') };
   const rowsEl = $('#rows'), pager = $('#pager'), info = $('#pageInfo');
+  const periodLabel = $('#periodLabel');
   let page = 1;
+
+  const PERIOD_TEXT = { '2026-10': '1 Okt 2026 – 31 Okt 2026' };
+  const updatePeriodLabel = () => {
+    if (!periodLabel) return;
+    const icon = periodLabel.querySelector('svg');
+    periodLabel.textContent = PERIOD_TEXT[f.bulan.value] || 'Semua Periode';
+    if (icon) periodLabel.prepend(icon);
+  };
 
   /* isi opsi plat & metode dari data */
   const fill = (sel, vals) => [...new Set(vals)].sort().forEach((v) => sel.add(new Option(v, v)));
@@ -146,10 +164,10 @@
     pager.innerHTML = h;
   }
 
-  Object.values(f).forEach((el) => el.addEventListener(el === f.q ? 'input' : 'change', () => { page = 1; render(); }));
+  Object.values(f).forEach((el) => el.addEventListener(el === f.q ? 'input' : 'change', () => { page = 1; updatePeriodLabel(); render(); }));
   $('#fReset').addEventListener('click', () => {
     f.q.value = ''; f.plat.value = ''; f.status.value = ''; f.metode.value = ''; f.bulan.value = '2026-10';
-    page = 1; render();
+    page = 1; updatePeriodLabel(); render();
   });
   pager.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-p]');
@@ -189,5 +207,6 @@
   $('#printBtn').addEventListener('click', () => window.print());
 
   renderKpis();
+  updatePeriodLabel();
   render();
 })();

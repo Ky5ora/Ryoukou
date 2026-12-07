@@ -11,12 +11,8 @@
    * dimuat, dipakai placeholder.svg. */
   const FOTO_PLACEHOLDER = '../assets/motor/placeholder.svg';
   const FOTO_MOTOR = {
-    'vario 125': '../assets/motor/vario-125.jpg',
-    'nmax':      '../assets/motor/nmax-155.jpg',
-    'scoopy':    '../assets/motor/scoopy.jpg',
-    'pcx':       '../assets/motor/pcx-160.jpg',
-    'aerox':     '../assets/motor/aerox-155.jpg',
-    'beat':      '../assets/motor/beat.jpg',
+    'vario 125': '../assets/motor/honda-vario.png',
+    'beat':      '../assets/motor/beat-biru.png',
   };
 
   /* ===== AWAL: pencocokan foto ===== */
