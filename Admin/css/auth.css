@@ -278,22 +278,6 @@ body {
   text-decoration: underline;
 }
 
-.security-note {
-  position: absolute;
-  right: 0;
-  bottom: 30px;
-  left: 0;
-  color: #999;
-  font-size: 7px;
-  text-align: center;
-}
-
-.security-note span {
-  margin-right: 4px;
-  color: #10a547;
-  font-size: 12px;
-}
-
 .form-label-small {
   font-size: 10px !important;
 }
@@ -341,6 +325,7 @@ body {
 
 .otp-code-input::placeholder {
   color: #d7d7d7;
+  font-size: 15px;
 }
 
 .otp-help {
@@ -462,11 +447,6 @@ body {
 
   .auth-logo span {
     font-size: 30px;
-  }
-
-  .security-note {
-    position: static;
-    margin-top: 28px;
   }
 
   .otp-page .otp-toast-card {

@@ -101,6 +101,7 @@ let state = { search: '', status: '', month: '', page: 1 };
 
 const $ = id => document.getElementById(id);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
+const globalSearch = $('globalSearch');
 
 function toast(message) {
   const el = $('toastMessage');
@@ -386,7 +387,7 @@ function submitForm(event) {
   saveTransactions();
   state = { search: '', status: '', month: '', page: 1 };
   $('tableSearch').value = '';
-  $('globalSearch').value = '';
+  if (globalSearch) globalSearch.value = '';
   $('statusFilter').value = '';
   $('dateFilter').value = '';
   showList();
@@ -419,17 +420,19 @@ function exportCsv() {
 function bindEvents() {
   $('tableSearch').addEventListener('input', e => {
     state.search = e.target.value;
-    $('globalSearch').value = state.search;
+    if (globalSearch) globalSearch.value = state.search;
     state.page = 1;
     renderRows();
   });
 
-  $('globalSearch').addEventListener('input', e => {
-    state.search = e.target.value;
-    $('tableSearch').value = state.search;
-    state.page = 1;
-    renderRows();
-  });
+  if (globalSearch) {
+    globalSearch.addEventListener('input', e => {
+      state.search = e.target.value;
+      $('tableSearch').value = state.search;
+      state.page = 1;
+      renderRows();
+    });
+  }
 
   $('statusFilter').addEventListener('change', e => {
     state.status = e.target.value;
@@ -446,7 +449,7 @@ function bindEvents() {
   $('resetBtn').addEventListener('click', () => {
     state = { search: '', status: '', month: '', page: 1 };
     $('tableSearch').value = '';
-    $('globalSearch').value = '';
+    if (globalSearch) globalSearch.value = '';
     $('statusFilter').value = '';
     $('dateFilter').value = '';
     renderRows();
