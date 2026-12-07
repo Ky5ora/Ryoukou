@@ -38,7 +38,11 @@ function getInisialNama(nama = '') {
   return (parts[0][0] + parts[1][0]).toUpperCase();
 }
 
-export default function Topbar({ searchQuery = '', setSearchQuery = () => {} }) {
+export default function Topbar({
+  searchQuery = '',
+  setSearchQuery = () => {},
+  hideSearch,
+}) {
   const location = useLocation();
   const [isLoggedIn, setIsLoggedIn] = useState(() => cekStatusLogin());
   const [adaNotifBaru, setAdaNotifBaru] = useState(
@@ -53,9 +57,18 @@ export default function Topbar({ searchQuery = '', setSearchQuery = () => {} }) 
   const isProfil = location.pathname.includes('/profil');
   const isPengaturan = location.pathname.includes('/pengaturan');
   const isInfoPenyewaan = location.pathname.includes('/info-penyewaan');
+  const isDetailProduk = location.pathname.startsWith('/motor');
+  const isPembayaran = location.pathname.includes('/pembayaran');
 
   const showWelcome = isDashboard || isProfil;
-  const showSearch = !isProfil && !isPengaturan && !isInfoPenyewaan;
+  const showSearch =
+    typeof hideSearch === 'boolean'
+      ? !hideSearch
+      : !isProfil &&
+        !isPengaturan &&
+        !isInfoPenyewaan &&
+        !isDetailProduk &&
+        !isPembayaran;
 
   useEffect(() => {
     const syncNotif = () => {
