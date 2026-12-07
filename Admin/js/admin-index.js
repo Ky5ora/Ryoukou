@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
       'use strict';
 
       const PAGES = {
@@ -177,13 +177,13 @@
           trigger.setAttribute('aria-expanded', 'false');
         }
       });
-
-      document.getElementById('globalSearch').addEventListener('keydown', (event) => {
+      const globalSearch = document.getElementById('globalSearch');
+      if (globalSearch) globalSearch.addEventListener('keydown', (event) => {
         if (event.key !== 'Enter') return;
         const term = event.target.value.trim().toLowerCase();
         if (!term) return;
         const found = Object.keys(PAGES).find((key) => PAGES[key].title.toLowerCase().includes(term));
-        if (found) navigate(found, true);
+        if (found) showPage(found);
       });
 
       window.addEventListener('message', (event) => {

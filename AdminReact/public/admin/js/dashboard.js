@@ -5,7 +5,7 @@ const dashboardFallbackTransactions = [
   { no: 3,  user: "Jett Oktavia",     motor: "Honda Beat Deluxe 2026", date: "20 Oktober 2026", status: "Aktif",   total: "Rp 150.000" },
   { no: 4,  user: "Phoenix Saputra",  motor: "Honda Beat Street 2024", date: "21 Oktober 2026", status: "Selesai", total: "Rp 180.000" },
   { no: 5,  user: "Sova Mahendra",    motor: "Honda Beat Street 2025", date: "22 Oktober 2026", status: "Selesai", total: "Rp 200.000" },
-  { no: 6,  user: "Omen Blackwood",   motor: "Honda Scoopy Prestige 2023", date: "23 Oktober 2026", status: "Aktif",   total: "Rp 83.000" },
+  { no: 6,  user: "Omen Blackwood",   motor: "Honda Scoopy Prestige 2023", date: "23 Oktober 2026", status: "Belum Lunas", total: "Rp 83.000" },
   { no: 7,  user: "Raze Oktaviani",   motor: "Honda Vario CBS 2023", date: "24 Oktober 2026", status: "Aktif",   total: "Rp 130.000" },
   { no: 8,  user: "Chamber Alfarizi", motor: "Honda Vario ABS 2022", date: "25 Oktober 2026", status: "Aktif",   total: "Rp 150.000" },
   { no: 9,  user: "Yoru Maulana",     motor: "Honda Trial by CRF 2024", date: "26 Oktober 2026", status: "Selesai", total: "Rp 180.000" },
@@ -27,14 +27,19 @@ function buildDashboardTransactions() {
   const store = window.RyokouStore;
   const list = store ? store.getTransactions() : [];
   if (!Array.isArray(list) || !list.length) return dashboardFallbackTransactions;
-  return list.map((item, index) => ({
-    no: index + 1,
-    user: item.name,
-    motor: item.motor,
-    date: dashboardDate(item.start),
-    status: item.status === "Selesai" ? "Selesai" : "Aktif",
-    total: "Rp " + Number(item.price || 0).toLocaleString("id-ID")
-  }));
+  return list.map((item, index) => {
+    const status = item.payment === "Belum Lunas"
+      ? "Belum Lunas"
+      : (item.status === "Selesai" ? "Selesai" : "Aktif");
+    return {
+      no: index + 1,
+      user: item.name,
+      motor: item.motor,
+      date: dashboardDate(item.start),
+      status,
+      total: "Rp " + Number(item.price || 0).toLocaleString("id-ID")
+    };
+  });
 }
 
 const transactionsData = buildDashboardTransactions();
@@ -55,7 +60,7 @@ const revenueData = [
 // ==================== RENDER GRAFIK BATANG PENDAPATAN ====================
 function renderRevenueBars() {
   const container = document.getElementById("revenueBarsContainer");
-  container.innerHTML = revenueData.map(item => {
+  container.innerHTML = revenueData.map((item, index) => {
     const barColor = item.highlight
       ? "bg-[#083B44] ring-2 ring-[#10B981]/60"
       : item.label === "6 Sep"
@@ -74,9 +79,9 @@ function renderRevenueBars() {
           ${formattedRp}
         </div>
         <div class="w-full max-w-[26px] flex-1 flex items-end mb-6">
-          <div style="height: ${item.pct}%" class="w-full rounded-t-lg ${barColor} transition-all duration-300 relative cursor-pointer">
+          <button type="button" data-revenue-index="${index}" aria-pressed="false" aria-label="Lihat pendapatan ${item.label}: ${formattedRp}" class="revenue-bar-button w-full rounded-t-lg ${barColor} transition-all duration-300 relative cursor-pointer border-0 p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]" style="height: ${item.pct}%">
             ${dotMarkup}
-          </div>
+          </button>
         </div>
         <span class="absolute bottom-0 text-[10.5px] font-semibold ${item.highlight ? "text-[#0C4651] font-bold" : "text-gray-400"} whitespace-nowrap">
           ${item.label}
@@ -85,6 +90,22 @@ function renderRevenueBars() {
     `;
   }).join("");
 }
+
+document.getElementById("revenueBarsContainer").addEventListener("click", event => {
+  const bar = event.target.closest("[data-revenue-index]");
+  if (!bar) return;
+
+  const item = revenueData[Number(bar.dataset.revenueIndex)];
+  if (!item) return;
+
+  document.querySelectorAll("#revenueBarsContainer [data-revenue-index]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button === bar));
+  });
+
+  const selection = document.getElementById("revenueSelection");
+  selection.textContent = `Pendapatan ${item.label}: Rp ${item.value.toLocaleString("id-ID")}`;
+  selection.classList.remove("hidden");
+});
 
 // ==================== PAGINASI & PENCARIAN TABEL TRANSAKSI ====================
 let currentPage = 1;
@@ -125,7 +146,9 @@ function renderTable() {
     tbody.innerHTML = pageItems.map(item => {
       const badgeClass = item.status === "Aktif"
         ? "bg-[#DCFCE7] text-[#15803D]"
-        : "bg-[#DBEAFE] text-[#2563EB]";
+        : item.status === "Belum Lunas"
+          ? "bg-[#FEF3C7] text-[#B45309]"
+          : "bg-[#DBEAFE] text-[#2563EB]";
 
       return `
         <tr class="hover:bg-gray-50/80 transition-colors">

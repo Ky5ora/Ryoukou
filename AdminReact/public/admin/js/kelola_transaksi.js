@@ -1,4 +1,4 @@
-/* RYOKOU Admin Website — Kelola Transaksi (desain baru) */
+/* RYOKOU Admin Website â€” Kelola Transaksi (desain baru) */
 
 const STORAGE_KEY = 'ryokouAdminTransactions_v3';
 const INVOICE_KEY = 'ryokouInvoiceData';
@@ -21,13 +21,13 @@ const clone = value => JSON.parse(JSON.stringify(value));
 const pad = value => String(value).padStart(2, '0');
 
 function fmtDate(value) {
-  if (!value) return '—';
+  if (!value) return 'â€”';
   const d = new Date(value);
   return `${pad(d.getDate())} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
 }
 
 function fmtDateTime(value) {
-  if (!value) return '—';
+  if (!value) return 'â€”';
   const d = new Date(value);
   return `${fmtDate(value)}, ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
@@ -328,7 +328,7 @@ function fillBranches() {
 
 function fillMotors() {
   $('motorSelect').innerHTML = '<option value="">Pilih motor</option>' +
-    MOTORS.map(m => `<option value="${m.plate}">${m.name} — ${money(m.price)} / hari</option>`).join('');
+    MOTORS.map(m => `<option value="${m.plate}">${m.name} â€” ${money(m.price)} / hari</option>`).join('');
   updateCost();
 }
 

@@ -55,7 +55,7 @@ const revenueData = [
 // ==================== RENDER GRAFIK BATANG PENDAPATAN ====================
 function renderRevenueBars() {
   const container = document.getElementById("revenueBarsContainer");
-  container.innerHTML = revenueData.map(item => {
+  container.innerHTML = revenueData.map((item, index) => {
     const barColor = item.highlight
       ? "bg-[#083B44] ring-2 ring-[#10B981]/60"
       : item.label === "6 Sep"
@@ -74,9 +74,9 @@ function renderRevenueBars() {
           ${formattedRp}
         </div>
         <div class="w-full max-w-[26px] flex-1 flex items-end mb-6">
-          <div style="height: ${item.pct}%" class="w-full rounded-t-lg ${barColor} transition-all duration-300 relative cursor-pointer">
+          <button type="button" data-revenue-index="${index}" aria-pressed="false" aria-label="Lihat pendapatan ${item.label}: ${formattedRp}" class="revenue-bar-button w-full rounded-t-lg ${barColor} transition-all duration-300 relative cursor-pointer border-0 p-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]" style="height: ${item.pct}%">
             ${dotMarkup}
-          </div>
+          </button>
         </div>
         <span class="absolute bottom-0 text-[10.5px] font-semibold ${item.highlight ? "text-[#0C4651] font-bold" : "text-gray-400"} whitespace-nowrap">
           ${item.label}
@@ -85,6 +85,22 @@ function renderRevenueBars() {
     `;
   }).join("");
 }
+
+document.getElementById("revenueBarsContainer").addEventListener("click", event => {
+  const bar = event.target.closest("[data-revenue-index]");
+  if (!bar) return;
+
+  const item = revenueData[Number(bar.dataset.revenueIndex)];
+  if (!item) return;
+
+  document.querySelectorAll("#revenueBarsContainer [data-revenue-index]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button === bar));
+  });
+
+  const selection = document.getElementById("revenueSelection");
+  selection.textContent = `Pendapatan ${item.label}: Rp ${item.value.toLocaleString("id-ID")}`;
+  selection.classList.remove("hidden");
+});
 
 // ==================== PAGINASI & PENCARIAN TABEL TRANSAKSI ====================
 let currentPage = 1;

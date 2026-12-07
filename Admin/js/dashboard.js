@@ -5,7 +5,7 @@ const dashboardFallbackTransactions = [
   { no: 3,  user: "Jett Oktavia",     motor: "Honda Beat Deluxe 2026", date: "20 Oktober 2026", status: "Aktif",   total: "Rp 150.000" },
   { no: 4,  user: "Phoenix Saputra",  motor: "Honda Beat Street 2024", date: "21 Oktober 2026", status: "Selesai", total: "Rp 180.000" },
   { no: 5,  user: "Sova Mahendra",    motor: "Honda Beat Street 2025", date: "22 Oktober 2026", status: "Selesai", total: "Rp 200.000" },
-  { no: 6,  user: "Omen Blackwood",   motor: "Honda Scoopy Prestige 2023", date: "23 Oktober 2026", status: "Aktif",   total: "Rp 83.000" },
+  { no: 6,  user: "Omen Blackwood",   motor: "Honda Scoopy Prestige 2023", date: "23 Oktober 2026", status: "Belum Lunas", total: "Rp 83.000" },
   { no: 7,  user: "Raze Oktaviani",   motor: "Honda Vario CBS 2023", date: "24 Oktober 2026", status: "Aktif",   total: "Rp 130.000" },
   { no: 8,  user: "Chamber Alfarizi", motor: "Honda Vario ABS 2022", date: "25 Oktober 2026", status: "Aktif",   total: "Rp 150.000" },
   { no: 9,  user: "Yoru Maulana",     motor: "Honda Trial by CRF 2024", date: "26 Oktober 2026", status: "Selesai", total: "Rp 180.000" },
@@ -27,14 +27,19 @@ function buildDashboardTransactions() {
   const store = window.RyokouStore;
   const list = store ? store.getTransactions() : [];
   if (!Array.isArray(list) || !list.length) return dashboardFallbackTransactions;
-  return list.map((item, index) => ({
-    no: index + 1,
-    user: item.name,
-    motor: item.motor,
-    date: dashboardDate(item.start),
-    status: item.status === "Selesai" ? "Selesai" : "Aktif",
-    total: "Rp " + Number(item.price || 0).toLocaleString("id-ID")
-  }));
+  return list.map((item, index) => {
+    const status = item.payment === "Belum Lunas"
+      ? "Belum Lunas"
+      : (item.status === "Selesai" ? "Selesai" : "Aktif");
+    return {
+      no: index + 1,
+      user: item.name,
+      motor: item.motor,
+      date: dashboardDate(item.start),
+      status,
+      total: "Rp " + Number(item.price || 0).toLocaleString("id-ID")
+    };
+  });
 }
 
 const transactionsData = buildDashboardTransactions();
@@ -141,7 +146,9 @@ function renderTable() {
     tbody.innerHTML = pageItems.map(item => {
       const badgeClass = item.status === "Aktif"
         ? "bg-[#DCFCE7] text-[#15803D]"
-        : "bg-[#DBEAFE] text-[#2563EB]";
+        : item.status === "Belum Lunas"
+          ? "bg-[#FEF3C7] text-[#B45309]"
+          : "bg-[#DBEAFE] text-[#2563EB]";
 
       return `
         <tr class="hover:bg-gray-50/80 transition-colors">

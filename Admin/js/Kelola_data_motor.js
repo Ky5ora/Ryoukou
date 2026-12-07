@@ -207,7 +207,7 @@
           </div>
           <div>
             <div class="text-[14px] font-extrabold text-gray-900">${m.name}</div>
-            <div class="text-[12px] text-gray-500">${m.plate} • ${m.price}/hari</div>
+            <div class="text-[12px] text-gray-500">${m.plate} â€¢ ${m.price}/hari</div>
             <div class="text-[11px] text-gray-400 mt-0.5">Terdaftar: ${m.date}</div>
           </div>
         </div>
@@ -282,7 +282,7 @@
       filterStartDate = startDateInput.value;
       filterEndDate = endDateInput.value;
       if (filterStartDate && filterEndDate) {
-        calendarLabel.textContent = `${formatIndoDate(filterStartDate)} – ${formatIndoDate(filterEndDate)}`;
+        calendarLabel.textContent = `${formatIndoDate(filterStartDate)} â€“ ${formatIndoDate(filterEndDate)}`;
       } else if (filterStartDate) {
         calendarLabel.textContent = `Mulai ${formatIndoDate(filterStartDate)}`;
       } else if (filterEndDate) {
@@ -353,13 +353,16 @@
       currentPage = 1;
       renderMotorTable();
     });
-
-    document.getElementById("globalSearchInput").addEventListener("input", (e) => {
-      tableSearchQuery = e.target.value;
-      document.getElementById("tableSearchInput").value = tableSearchQuery;
-      currentPage = 1;
-      renderMotorTable();
-    });
+    const globalSearchInput = document.getElementById("globalSearchInput");
+    if (globalSearchInput) {
+      globalSearchInput.addEventListener("input", (e) => {
+        tableSearchQuery = e.target.value;
+        const tableInput = document.getElementById("tableSearchInput");
+        if (tableInput) tableInput.value = tableSearchQuery;
+        currentPage = 1;
+        renderMotorTable();
+      });
+    }
 
     // ==================== FORM TAMBAH MOTOR BARU ====================
     let uploadedMotorImage = "";
@@ -456,7 +459,7 @@
       const txList = transactions.map((item, index) => {
         const start = new Date(item.start);
         const dateLabel = Number.isNaN(start.getTime())
-          ? (item.start || "—")
+          ? (item.start || "â€”")
           : `${start.getDate()} ${monthNames[start.getMonth()]} ${start.getFullYear()}`;
         return {
           no: index + 1,
