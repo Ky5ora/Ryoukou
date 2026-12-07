@@ -8,7 +8,7 @@
 
 .invoice-paper{max-width:860px;margin-inline:auto;padding:32px;border-radius:16px;background:#fff;box-shadow:0 1px 3px rgba(15,76,87,.1);color:#11252b}
 .invoice-brand{display:flex;align-items:center;gap:14px}
-.invoice-brand img{width:60px;height:60px;object-fit:contain}
+.invoice-brand img,.invoice-brand .iv-logo{width:60px;height:60px;flex:none;object-fit:contain}
 .invoice-brand h2{font-size:22px;font-weight:800;letter-spacing:.5px;color:var(--iv-teal);line-height:1.1}
 .invoice-brand small{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;color:#b45309}
 .invoice-brand p{margin-top:4px;font-size:10px;color:var(--iv-mut)}

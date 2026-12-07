@@ -28,36 +28,35 @@
 
   <div class="flex min-h-screen w-full overflow-x-clip">
 
-    <!-- SIDEBAR PEGAWAI + BACKDROP (sidebar.js). Invoice bagian dari alur pembayaran → menu Pembayaran menyala. -->
+    <!-- SIDEBAR PEGAWAI + BACKDROP (sidebar.js) -->
     <script src="../js/sidebar.js" data-role="staff" data-active="invoice"></script>
 
     <div class="flex-1 flex flex-col min-w-0 w-full">
 
-    <div class="flex-1 flex flex-col min-w-0 w-full">
-      <!-- Top Header Bar (Disesuaikan dengan tombol toggle sidebar dari dashboard) -->
+      <!-- Top Header Bar -->
       <header class="bg-white border-b border-gray-100 px-4 sm:px-7 py-3.5 flex items-center justify-between gap-4 sticky top-0 z-20 w-full">
         <div class="flex items-center gap-3 flex-1 max-w-2xl">
-          <!-- Tombol Buka/Tutup Sidebar (hanya tampil di HP; di desktop klik logo/nama RYOKOU di sidebar) -->
+          <!-- Tombol Buka/Tutup Sidebar (hanya tampil di HP; di desktop pakai tombol di sidebar) -->
           <button id="toggleSidebarBtn" type="button" title="Buka / Tutup Menu Sidebar" class="lg:hidden p-2.5 rounded-xl bg-[#F3F2F0] hover:bg-[#E7E5E2] text-[#0C4651] transition-colors shrink-0 flex items-center justify-center">
             <svg id="toggleIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="16" rx="2.5" />
-              <line x1="9" y1="4" x2="9" y2="20" />
+              <rect x="3" y="4" width="18" height="16" rx="2.5" /><line x1="9" y1="4" x2="9" y2="20" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l-2 2 2 2" />
             </svg>
             <svg id="toggleIconClosed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="16" rx="2.5" />
-              <line x1="9" y1="4" x2="9" y2="20" />
+              <rect x="3" y="4" width="18" height="16" rx="2.5" /><line x1="9" y1="4" x2="9" y2="20" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 10l2 2-2 2" />
             </svg>
           </button>
         </div>
 
+        <!-- Profil (profile.js) -->
         <script src="../js/profile.js" data-name="Pegawai_001" data-email="pegawai001@gmail.com" data-role="Staff" data-initials="P1"></script>
       </header>
 
-      <!-- ==================== VIEW: INVOICE ==================== -->
+      <!-- ==================== VIEW: INVOICE (struktur = halaman admin) ==================== -->
       <main id="view-invoice" class="w-full p-4 sm:p-6 lg:px-7 lg:py-6 flex-1">
 
+        <!-- Heading + tombol aksi -->
         <div class="iv-noprint max-w-[860px] mx-auto mb-4 flex flex-wrap items-start justify-between gap-4">
           <div>
             <h1 class="text-[24px] font-bold text-[#0C4651] leading-tight">Invoice Penyewaan</h1>
@@ -69,36 +68,62 @@
           </div>
         </div>
 
-        <!-- Kertas invoice (id & struktur dipertahankan agar invoice.js tetap berfungsi) -->
+        <!-- Kertas invoice (ID & struktur sama dengan admin, supaya invoice.js tetap berfungsi) -->
         <div class="invoice-paper" id="invoicePaper">
-          <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="invoice-brand">
-              <img src="../assets/ryokou-logo.png" alt="Logo RYOKOU" />
+              <svg class="iv-logo" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo RYOKOU Oto Rent">
+                <defs><path id="ivTopArc" d="M 46,96 A 64,64 0 0,1 174,96"/></defs>
+                <path d="M110,8 C122,8 128,18 140,21 C152,24 164,20 173,29 C182,38 179,50 185,61 C191,72 203,77 205,89 C207,101 199,111 199,123 C199,135 207,145 204,157 C201,169 189,173 182,183 C175,193 177,205 166,211 C155,217 144,210 132,213 C120,216 116,224 110,224 C104,224 100,216 88,213 C76,210 65,217 54,211 C43,205 45,193 38,183 C31,173 19,169 16,157 C13,145 21,135 21,123 C21,111 13,101 15,89 C17,77 29,72 35,61 C41,50 38,38 47,29 C56,20 68,24 80,21 C92,18 98,8 110,8 Z" transform="scale(0.92) translate(9.5, 5)" fill="#0C4651" stroke="#F5F2DC" stroke-width="4.5"/>
+                <text fill="#F4CE5C" font-size="16" font-weight="800" letter-spacing="3.5" font-family="Plus Jakarta Sans, sans-serif"><textPath href="#ivTopArc" startOffset="50%" text-anchor="middle">OTO RENT</textPath></text>
+                <g stroke="#F5F2DC" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="83" cy="70" r="8.5"/><circle cx="137" cy="70" r="8.5"/>
+                  <path d="M91.5,70 Q98,70 101,75"/><path d="M128.5,70 Q122,70 119,75"/>
+                  <rect x="85" y="82" width="12" height="6" rx="2.5"/><rect x="123" y="82" width="12" height="6" rx="2.5"/>
+                  <path d="M101,75 C101,64 119,64 119,75"/>
+                  <circle cx="110" cy="86" r="11" fill="#0C4651"/><circle cx="110" cy="86" r="4.5"/>
+                  <path d="M96,90 C91,99 90,115 94,126 L126,126 C130,115 129,99 124,90"/><path d="M97,94 L110,114 L123,94"/>
+                  <rect x="86" y="106" width="6" height="17" rx="3"/><rect x="128" y="106" width="6" height="17" rx="3"/>
+                  <path d="M99,122 C99,112 121,112 121,122 Z" fill="#0C4651"/>
+                  <rect x="102" y="122" width="16" height="23" rx="7" fill="#0C4651"/>
+                  <line x1="110" y1="123" x2="110" y2="144" stroke-width="3"/>
+                  <line x1="103" y1="130" x2="107" y2="130" stroke-width="2.5"/><line x1="113" y1="130" x2="117" y2="130" stroke-width="2.5"/>
+                  <line x1="103" y1="137" x2="107" y2="137" stroke-width="2.5"/><line x1="113" y1="137" x2="117" y2="137" stroke-width="2.5"/>
+                </g>
+                <rect x="36" y="114" width="44" height="24" rx="5" fill="#0C4651" stroke="#F5F2DC" stroke-width="3.2"/>
+                <text x="58" y="131" fill="#F4CE5C" font-size="13.5" font-weight="800" text-anchor="middle" letter-spacing="0.8">ESTD</text>
+                <rect x="140" y="114" width="44" height="24" rx="5" fill="#0C4651" stroke="#F5F2DC" stroke-width="3.2"/>
+                <text x="162" y="131" fill="#F4CE5C" font-size="13.5" font-weight="800" text-anchor="middle" letter-spacing="0.5">2023</text>
+                <circle cx="57" cy="161" r="3.5" fill="#F5F2DC"/>
+                <text x="110" y="167" fill="#F4CE5C" font-size="22" font-weight="800" text-anchor="middle" letter-spacing="1.5">RYOKOU</text>
+                <circle cx="163" cy="161" r="3.5" fill="#F5F2DC"/>
+                <text x="110" y="185" fill="#F4CE5C" font-size="11.5" font-weight="800" text-anchor="middle" letter-spacing="1">BY : M<tspan dy="-3" font-size="8">2</tspan></text>
+              </svg>
               <div>
                 <h2>RYOKOU</h2>
                 <small>OTO RENT · MALANG</small>
-                <p>Rental motor terpercaya untuk perjalanan Anda</p>
+                <div class="mt-1 text-[9px] text-gray-500">Rental motor terpercaya untuk perjalanan Anda</div>
               </div>
             </div>
             <div class="invoice-title">
               <h1>INVOICE</h1>
-              <small id="invoiceCode">INV-TRX-001</small>
-              <span class="workflow-status" id="invoicePaymentStatus">Belum Lunas</span>
+              <small id="invoiceCode">INV-PSN-001</small>
+              <div class="mt-2"><span class="workflow-status" id="invoicePaymentStatus">Belum Lunas</span></div>
             </div>
           </div>
 
-          <hr class="invoice-divider" />
+          <hr class="invoice-divider my-4" />
 
           <div class="invoice-meta">
             <div>
               <h3>Ditagihkan Kepada</h3>
               <p><strong id="invoiceCustomer">Hash Aurelia</strong></p>
-              <p id="invoicePhone">0812 8888 7777</p>
+              <p id="invoicePhone">0811 2345 6789</p>
               <p>Malang, Jawa Timur</p>
             </div>
-            <div>
+            <div class="md:text-right">
               <h3>Detail Invoice</h3>
-              <p>No. Transaksi: <strong id="invoiceTransaction">TRX-001</strong></p>
+              <p>No. Transaksi: <strong id="invoiceTransaction">PSN-001</strong></p>
               <p>Tanggal Invoice: <strong id="invoiceDate">22 November 2026</strong></p>
               <p>Metode Pembayaran: <strong id="invoiceMethod">QRIS</strong></p>
             </div>
@@ -106,33 +131,36 @@
 
           <div class="invoice-scroll">
             <table class="invoice-table">
-              <thead><tr><th>Deskripsi</th><th>Periode</th><th>Jumlah</th></tr></thead>
+              <thead><tr><th>Deskripsi</th><th>Periode</th><th class="text-right">Jumlah</th></tr></thead>
               <tbody>
                 <tr>
-                  <td><strong id="invoiceMotor">Honda Beat Deluxe 2023/2024 (B 1234 KZ)</strong><small id="invoicePickup">Rental Motor RYOKOU - Malang</small></td>
-                  <td id="invoiceDuration">2 Hari · 26 Apr 2025</td>
-                  <td id="invoiceSubtotal">Rp 70.000</td>
+                  <td>
+                    <strong id="invoiceMotor">Honda Vario 125 Street 2024 (N 4421 MN)</strong>
+                    <div class="mt-1 text-[9px] text-gray-500" id="invoicePickup">Rental Motor RYOKOU - Malang</div>
+                  </td>
+                  <td id="invoiceDuration">1 Hari · 18 Okt 2026</td>
+                  <td class="text-right" id="invoiceSubtotal">Rp 83.000</td>
                 </tr>
-                <tr><td>Biaya layanan</td><td>—</td><td id="invoiceService">Rp 10.000</td></tr>
+                <tr><td>Biaya layanan</td><td>—</td><td class="text-right" id="invoiceService">Rp 10.000</td></tr>
               </tbody>
             </table>
           </div>
 
-          <div class="invoice-total">
-            <div><span>Subtotal</span><strong id="invoiceSubtotalTotal">Rp 70.000</strong></div>
+          <div class="invoice-total mt-3">
+            <div><span>Subtotal</span><strong id="invoiceSubtotalTotal">Rp 83.000</strong></div>
             <div><span>Biaya layanan</span><strong id="invoiceServiceTotal">Rp 10.000</strong></div>
-            <div class="grand"><span>Total Tagihan</span><strong id="invoiceTotal">Rp 80.000</strong></div>
+            <div class="grand"><span>Total Tagihan</span><strong id="invoiceTotal">Rp 93.000</strong></div>
           </div>
 
           <div class="invoice-footer">Terima kasih telah menggunakan layanan RYOKOU Oto Rent. Simpan invoice ini sebagai bukti transaksi penyewaan.</div>
         </div>
 
         <!-- Kirim via WhatsApp -->
-        <div class="iv-card iv-noprint">
+        <div class="iv-card iv-noprint mt-3">
           <div class="grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
             <div>
               <label for="recipientPhone">Nomor WhatsApp Pelanggan</label>
-              <input id="recipientPhone" class="iv-input" type="tel" placeholder="Contoh: 081234567890" value="081288887777" />
+              <input id="recipientPhone" class="iv-input" type="tel" placeholder="Contoh: 081234567890" value="081123456789" />
               <p class="iv-err" id="waError" role="alert" hidden></p>
               <small>WhatsApp akan terbuka dengan pesan invoice yang sudah disiapkan. Pegawai tetap menekan tombol Kirim di WhatsApp.</small>
             </div>
@@ -143,7 +171,8 @@
     </div>
   </div>
 
-  <!-- invoice.js berdiri sendiri (data contoh di dalamnya). Skrip sidebar/profil admin diganti sidebar.js + dashboard.js -->
+  <!-- ryokou-store.js dimuat seperti di admin, supaya invoice dari Riwayat / Pengembalian bisa dibaca -->
+  <script src="../../Admin/js/ryokou-store.js"></script>
   <script src="../js/dashboard.js"></script>
   <script src="../js/invoice.js"></script>
 </body>

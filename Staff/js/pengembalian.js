@@ -1,237 +1,248 @@
+/**
+ * pengembalian.js – halaman Pengembalian pegawai (layout mengikuti halaman admin).
+ *
+ * DATA: saat ini memakai contoh data di RETURNS (jadwal dibuat relatif terhadap waktu sekarang).
+ * Untuk menghubungkan ke data asli, ganti isi RETURNS dengan data dari ryokou-store.js,
+ * selama bentuk objeknya sama (lihat contoh di bawah).
+ */
 (() => {
   'use strict';
 
-  /* ===== Konfigurasi tarif – mengikuti data pengembalian kanonik ===== */
-  const DENDA_PER_SISI_RUSAK = 50000;
+  /* ================= 1. Data contoh (GANTI dengan data asli) ================= */
+  const H = 3600 * 1000;
+  const now = Date.now();
+  const at = (offsetHours) => new Date(now + offsetHours * H);
 
-  /* ===== Foto motor =====
-   * Kunci = potongan nama motor (huruf kecil). Dicocokkan dengan "mengandung",
-   * jadi 'vario 125' cocok untuk "Honda Vario 125 Street 2024".
-   * Taruh file foto di assets/motor/. Bila tidak ada yang cocok / file gagal
-   * dimuat, dipakai placeholder.svg. */
-  const FOTO_PLACEHOLDER = '../assets/motor/placeholder.svg';
-  const FOTO_MOTOR = {
-    'vario 125': '../assets/motor/honda-vario.png',
-    'beat':      '../assets/motor/beat-biru.png',
-  };
+  const RETURNS = [
+    { id: 'PSN-001', customer: 'Hash Aurelia',   phone: '0811 2345 6789', guarantee: 'KTP (fisik)', motor: 'Honda Vario 125 Street', plate: 'N 4421 MN', branch: 'Malang · Lowokwaru', start: at(-46), due: at(2),   location: 'Pool RYOKOU Lowokwaru', rent: 166000, rate: 20000, base: 'Terjadwal' },
+    { id: 'PSN-002', customer: 'Bima Pratama',   phone: '0812 7788 9900', guarantee: 'SIM (fisik)', motor: 'Yamaha NMAX 155',        plate: 'N 3310 BK', branch: 'Batu · Sarimun',     start: at(-72), due: at(-5),  location: 'Pool RYOKOU Sarimun',   rent: 330000, rate: 30000, base: 'Terjadwal' },
+    { id: 'PSN-003', customer: 'Siti Rahmawati', phone: '0813 4455 6677', guarantee: 'KTP (fisik)', motor: 'Honda Beat Street',      plate: 'N 2205 CD', branch: 'Malang · Klojen',    start: at(-26), due: at(-1),  location: 'Pool RYOKOU Klojen',    rent: 90000,  rate: 15000, base: 'Menunggu Pemeriksaan' },
+    { id: 'PSN-004', customer: 'Rizky Hidayat',  phone: '0857 1200 3344', guarantee: 'KTP (fisik)', motor: 'Honda Scoopy',           plate: 'N 5517 EF', branch: 'Batu · Diponegoro',  start: at(-50), due: at(22),  location: 'Pool RYOKOU Diponegoro',rent: 210000, rate: 20000, base: 'Terjadwal' },
+    { id: 'PSN-005', customer: 'Dewi Anggraini', phone: '0819 3030 4040', guarantee: 'SIM (fisik)', motor: 'Yamaha Aerox 155',       plate: 'N 6642 GH', branch: 'Malang · Lowokwaru', start: at(-30), due: at(-0.5),location: 'Pool RYOKOU Lowokwaru', rent: 150000, rate: 25000, base: 'Dalam Pemeriksaan' },
+    { id: 'PSN-006', customer: 'Andi Wijaya',    phone: '0821 9090 1212', guarantee: 'KTP (fisik)', motor: 'Honda Vario 160',        plate: 'N 7788 JK', branch: 'Batu · Sarimun',     start: at(-96), due: at(-24), location: 'Pool RYOKOU Sarimun',   rent: 380000, rate: 25000, base: 'Selesai' },
+  ];
 
-  /* ===== AWAL: pencocokan foto ===== */
-  function fotoUntuk(namaMotor) {
-    const nama = String(namaMotor || '').toLowerCase();
-    const key = Object.keys(FOTO_MOTOR).find((k) => nama.includes(k));
-    return key ? FOTO_MOTOR[key] : FOTO_PLACEHOLDER;
-  }
-  /* ===== AKHIR: pencocokan foto ===== */
+  const POLICY = { regionFine: 300000, toleranceMin: 15 };
 
-  function setFotoMotor(namaMotor, urlLangsung) {
-    const img = document.getElementById('rtPhoto');
-    if (!img) return;                                   // halaman lama yang masih memakai SVG
-    img.alt = `Foto ${namaMotor || 'motor'}`;
-    img.onerror = () => { img.onerror = null; img.src = FOTO_PLACEHOLDER; };
-    img.src = urlLangsung || fotoUntuk(namaMotor);      // urlLangsung = activeReturn.photo bila ada
-  }
-
+  /* ================= 2. Helper ================= */
   const $  = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const rp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+  const rupiah = (n) => 'Rp ' + Math.round(n || 0).toLocaleString('id-ID');
+  const pad = (n) => String(n).padStart(2, '0');
+  const toInput = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const fmtDate = (d) => d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+  const fmtDT = (d) => `${fmtDate(d)}, ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const sameDay = (a, b) => a.toDateString() === b.toDateString();
 
-  const store = window.RyokouStore;
-  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-  const pad = value => String(value).padStart(2, '0');
-  const fmtDate = value => {
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return value || '—';
-    return `${pad(date.getDate())} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
-  };
-  const fmtTime = value => {
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return '—';
-    return `${pad(date.getHours())}:${pad(date.getMinutes())} WIB`;
-  };
-  const fmtPhone = value => String(value || '—').replace(/^(\d{4})(\d{4})(\d+)$/, '$1-$2-$3');
-
-  const fallbackReturn = {
-    id: 'TRX-001', customer: 'Hash Aurelia', phone: '081123456789',
-    motor: 'Honda Vario 125 Street 2024', plate: 'N 4421 MN', branch: 'Batu · Sarimun',
-    start: '2026-11-23T16:00', deadline: '2026-11-25T16:00', returnAt: '2026-11-25T18:30',
-    status: 'Menunggu Pemeriksaan', lateRate: 10000
+  const statusOf = (r) => (r.base === 'Terjadwal' && r.due.getTime() < Date.now()) ? 'Terlambat' : r.base;
+  const STATUS_CLS = {
+    'Terjadwal':            'bg-[#E6F2F4] text-[#0C4651]',
+    'Menunggu Pemeriksaan': 'bg-[#FEF3C7] text-[#B45309]',
+    'Dalam Pemeriksaan':    'bg-[#E0E7FF] text-[#4338CA]',
+    'Terlambat':            'bg-[#FEE2E2] text-[#DC2626]',
+    'Selesai':              'bg-[#DCFCE7] text-[#15803D]',
   };
 
-  function loadReturn() {
-    const list = store ? store.getReturns() : [];
-    const requested = new URLSearchParams(window.location.search).get('id');
-    if (requested) {
-      const found = list.find(item => item.id === requested);
-      if (found) return found;
+  const el = {
+    rows: $('#rpReturnRows'), info: $('#rpReturnInfo'),
+    search: $('#rpReturnSearch'), status: $('#rpReturnStatus'), branch: $('#rpReturnBranch'),
+    chips: $$('[data-return-chip]'),
+    actual: $('#returnActual'), deadline: $('#returnDeadline'), lateInfo: $('#rpLateInfo'),
+    proxyForm: $('#rpProxyForm'), byProxy: $('#returnByProxy'),
+    region: $('#fineRegion'), damage: $('#fineDamage'),
+    finish: $('#finishReturnBtn'), toast: $('#rpToast'),
+  };
+
+  let selectedId = null;
+  let chipFilter = '';
+  let toastTimer;
+
+  const toast = (msg) => {
+    el.toast.textContent = msg;
+    el.toast.classList.remove('opacity-0', 'translate-y-2');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.toast.classList.add('opacity-0', 'translate-y-2'), 2600);
+  };
+
+  const selected = () => RETURNS.find((r) => r.id === selectedId);
+
+  /* ================= 3. Statistik ================= */
+  const renderStats = () => {
+    const today = new Date();
+    $('#rpReturnToday').textContent   = RETURNS.filter((r) => sameDay(r.due, today) && r.base !== 'Selesai').length;
+    $('#rpReturnWaiting').textContent = RETURNS.filter((r) => ['Menunggu Pemeriksaan', 'Dalam Pemeriksaan'].includes(statusOf(r))).length;
+    $('#rpReturnLate').textContent    = RETURNS.filter((r) => statusOf(r) === 'Terlambat').length;
+    $('#rpReturnDone').textContent    = RETURNS.filter((r) => r.base === 'Selesai').length;
+  };
+
+  /* ================= 4. Antrean ================= */
+  const filtered = () => {
+    const q = el.search.value.trim().toLowerCase();
+    const st = el.status.value || chipFilter;
+    return RETURNS.filter((r) =>
+      (!q || [r.id, r.customer, r.plate].some((v) => v.toLowerCase().includes(q))) &&
+      (!st || statusOf(r) === st) &&
+      (!el.branch.value || r.branch === el.branch.value)
+    );
+  };
+
+  const renderRows = () => {
+    const list = filtered();
+    el.rows.innerHTML = list.length ? list.map((r) => {
+      const st = statusOf(r);
+      return `
+      <tr data-id="${r.id}" class="cursor-pointer hover:bg-[#F4F7F8] transition-colors ${r.id === selectedId ? 'bg-[#E6F2F4]/60' : ''}">
+        <td class="py-3.5 px-4 text-[#0C4651]">${r.id}</td>
+        <td class="py-3.5 px-4">${r.customer}</td>
+        <td class="py-3.5 px-4">${r.motor}<div class="text-[11px] font-medium text-gray-400">${r.plate}</div></td>
+        <td class="py-3.5 px-4 font-medium text-gray-600">${r.branch}</td>
+        <td class="py-3.5 px-4 font-medium text-gray-600">${fmtDT(r.due)}</td>
+        <td class="py-3.5 px-4 text-center"><span class="rp-pill ${STATUS_CLS[st]}">${st}</span></td>
+        <td class="py-3.5 px-4 text-center"><button type="button" data-open="${r.id}" class="rp-btn !py-1.5 !px-3 !text-[11.5px]">${r.base === 'Selesai' ? 'Lihat' : 'Periksa'}</button></td>
+      </tr>`;
+    }).join('') : `<tr><td colspan="7" class="py-10 text-center text-[13px] font-medium text-gray-400">Tidak ada data yang cocok.</td></tr>`;
+    el.info.textContent = `Menampilkan ${list.length} data`;
+  };
+
+  const syncChips = () => el.chips.forEach((c) => c.classList.toggle('active', c.dataset.returnChip === (el.status.value || chipFilter)));
+
+  /* ================= 5. Formulir ================= */
+  const setField = (name, val) => $$(`[data-return-field="${name}"]`).forEach((n) => { n.textContent = val; });
+
+  const fillDetail = (r) => {
+    const st = statusOf(r);
+    setField('id', r.id); setField('customer', r.customer); setField('phone', r.phone);
+    setField('guarantee', r.guarantee); setField('motor', r.motor); setField('plate', r.plate);
+    setField('branch', r.branch); setField('period', `${fmtDate(r.start)} – ${fmtDate(r.due)}`);
+    setField('location', r.location); setField('rentTotal', rupiah(r.rent)); setField('lateRate', rupiah(r.rate));
+    setField('pillStatus', st);
+    $('#rpReturnStatusPill').className = `rp-pill ${STATUS_CLS[st]}`;
+    el.deadline.value = toInput(r.due);
+    el.finish.disabled = r.base === 'Selesai';
+  };
+
+  const resetForm = () => {
+    el.actual.value = '';
+    $('#returnBySelf').checked = true;
+    ['proxyName', 'proxyRelation', 'proxyLetter', 'proxyProof', 'returnOdometer', 'returnNote', 'damageNote'].forEach((id) => { $('#' + id).value = ''; });
+    $('#returnCondition').selectedIndex = 0; $('#returnFuel').selectedIndex = 0;
+    el.region.checked = false; el.damage.value = 0; $('#repairApproval').checked = false;
+    $$('.rp-photo').forEach((p) => { p.classList.remove('filled'); $('input', p).value = ''; $('img', p).removeAttribute('src'); });
+    toggleProxy(); recalc();
+  };
+
+  const selectReturn = (id, scroll = true) => {
+    selectedId = id;
+    fillDetail(selected());
+    resetForm();
+    renderRows();
+    if (scroll) $('#rpReturnForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const toggleProxy = () => el.proxyForm.classList.toggle('hidden', !el.byProxy.checked);
+
+  /* ================= 6. Denda ================= */
+  const lateHours = (r) => {
+    if (!r || !el.actual.value) return 0;
+    const diffMin = (new Date(el.actual.value) - r.due) / 60000;
+    return diffMin > POLICY.toleranceMin ? Math.ceil(diffMin / 60) : 0;
+  };
+
+  const recalc = () => {
+    const r = selected();
+    if (!r) return;
+    const hrs = lateHours(r);
+    const late = hrs * r.rate;
+    const region = el.region.checked ? POLICY.regionFine : 0;
+    const damage = Math.max(0, Number(el.damage.value) || 0);
+    const total = late + region + damage;
+
+    $$('[data-fine-field="hours"]').forEach((n) => { n.textContent = `${hrs} jam`; });
+    $$('[data-fine-field="late"]').forEach((n) => { n.textContent = rupiah(late); });
+    $$('[data-fine-field="region"]').forEach((n) => { n.textContent = rupiah(region); });
+    $$('[data-fine-field="fineTotal"]').forEach((n) => { n.textContent = rupiah(total); });
+    $$('[data-fine-field="grandTotal"]').forEach((n) => { n.textContent = rupiah(r.rent + total); });
+
+    el.lateInfo.className = 'rp-alert mt-3' + (hrs ? ' bad' : '');
+    $('span', el.lateInfo).textContent = hrs
+      ? `Terlambat ${hrs} jam. Denda otomatis ${rupiah(late)} (${rupiah(r.rate)} × ${hrs} jam).`
+      : (el.actual.value
+          ? 'Pengembalian tepat waktu. Tidak ada denda keterlambatan.'
+          : 'Belum ada keterlambatan. Isi waktu pengembalian aktual untuk menghitung denda otomatis.');
+    return { hrs, late, region, damage, total };
+  };
+
+  /* ================= 7. Aksi ================= */
+  const validate = () => {
+    if (!el.actual.value) return 'Isi waktu pengembalian aktual terlebih dahulu.';
+    if (el.byProxy.checked) {
+      if (!$('#proxyName').value.trim() || !$('#proxyRelation').value.trim()) return 'Lengkapi nama dan hubungan penerima kuasa.';
+      if (!$('#proxyLetter').files.length || !$('#proxyProof').files.length) return 'Lampirkan surat pertanggungjawaban dan bukti penyewa tidak hadir.';
     }
-    return list[0] || fallbackReturn;
-  }
+    if ($$('.rp-photo.filled').length < 4) return 'Unggah foto motor dari 4 sisi.';
+    return '';
+  };
 
-  const activeReturn = loadReturn();
-  const TARIF_TELAT_PER_JAM = Number(activeReturn.lateRate || 20000);
+  const finish = () => {
+    const r = selected();
+    if (!r) return toast('Pilih transaksi dari antrean terlebih dahulu.');
+    const err = validate();
+    if (err) return toast(err);
+    r.base = 'Selesai';
+    r.result = recalc();
+    fillDetail(r); renderRows(); renderStats();
+    toast(`Pengembalian ${r.id} diselesaikan. Total denda ${rupiah(r.result.total)}.`);
+  };
 
-  const lateInput  = $('#lateHours');
-  const sides      = $$('.rt-side');
-  const fineBox    = $('.rt-fine');
-  const toast      = $('#toast');
+  const saveDraft = () => {
+    const r = selected();
+    if (!r) return toast('Pilih transaksi dari antrean terlebih dahulu.');
+    if (r.base === 'Terjadwal' || statusOf(r) === 'Terlambat') r.base = 'Dalam Pemeriksaan';
+    fillDetail(r); renderRows(); renderStats();
+    toast('Draft pemeriksaan disimpan.');
+  };
 
-  /* ---------- Isi data pengembalian dari store ---------- */
-  function fillReturnData() {
-    const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
-    const days = Math.max(1, Math.round((new Date(activeReturn.deadline) - new Date(activeReturn.start)) / 86400000));
-    const returnedOnTime = activeReturn.returnAt && new Date(activeReturn.returnAt) <= new Date(activeReturn.deadline);
+  const exportCsv = () => {
+    const list = filtered();
+    const head = ['ID', 'Pelanggan', 'Motor', 'No. Polisi', 'Cabang', 'Jadwal Kembali', 'Status'];
+    const body = list.map((r) => [r.id, r.customer, r.motor, r.plate, r.branch, fmtDT(r.due), statusOf(r)]);
+    const csv = [head, ...body].map((row) => row.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'daftar-pengembalian.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast(`${list.length} data diekspor.`);
+  };
 
-    set('rtTransactionId', activeReturn.id);
-    set('rtPlate', activeReturn.plate);
-    set('rtMotor', activeReturn.motor);
-    setFotoMotor(activeReturn.motor, activeReturn.photo);   // ← foto motor
-    set('rtCustomer', activeReturn.customer);
-    set('rtPhone', fmtPhone(activeReturn.phone));
-    set('rtDuration', `${fmtDate(activeReturn.start)} - ${fmtDate(activeReturn.deadline)} (${days} Hari)`);
-    set('rtTiming', activeReturn.returnAt
-      ? `${returnedOnTime ? 'Tepat Waktu' : 'Terlambat'} (${fmtTime(activeReturn.returnAt)})`
-      : `Jadwal ${fmtTime(activeReturn.deadline)}`);
-    set('rtLateRate', `${rp(TARIF_TELAT_PER_JAM)} / jam`);
-
-    const callLink = document.getElementById('rtCallLink');
-    if (callLink) {
-      const tel = String(activeReturn.phone || '').replace(/[^\d]/g, '').replace(/^0/, '62');
-      callLink.setAttribute('href', `tel:+${tel}`);
-    }
-    const intlPhone = fmtPhone(activeReturn.phone).replace(/^0/, '');
-    set('rtCallText', `Hubungi Penyewa Asli (${activeReturn.customer}: +62 ${intlPhone})`);
-
-    const note = document.getElementById('adminNote');
-    if (note && !note.dataset.touched) {
-      note.value = `Surat kuasa bermaterai telah diverifikasi. Penyewa asli ${activeReturn.customer} telah dikonfirmasi via panggilan video. Identitas pihak perwakilan cocok dengan KTP.`;
-    }
-
-    if (lateInput && activeReturn.returnAt) {
-      const lateMs = new Date(activeReturn.returnAt) - new Date(activeReturn.deadline);
-      lateInput.value = String(Math.max(0, Math.round(lateMs / 3600000)));
-    }
-  }
-
-  fillReturnData();
-
-  /* ---------- Kalkulator denda ---------- */
-  function recalc() {
-    const hours = Math.min(99, Math.max(0, parseInt(lateInput.value, 10) || 0));
-    const bad   = sides.filter((s) => s.classList.contains('is-bad')).length;
-    const late  = hours * TARIF_TELAT_PER_JAM;
-    const dmg   = bad * DENDA_PER_SISI_RUSAK;
-    const total = late + dmg;
-
-    $('#lateFee').textContent   = rp(late);
-    $('#fineTotal').textContent = rp(total);
-    fineBox.classList.toggle('is-bad', total > 0);
-
-    const parts = [];
-    if (hours) parts.push(`Keterlambatan ${hours} jam`);
-    if (bad)   parts.push(`${bad} sisi bodi perlu dicatat`);
-    $('#fineNote').textContent = parts.length ? parts.join(' + ') : 'Tidak ada denda bodi maupun keterlambatan jam';
-    $('#fineSub').textContent  = total ? 'Dibebankan ke penyewa' : 'Bebas Biaya Tambahan';
-
-    const badge = $('#checkBadge');
-    badge.textContent = bad ? `${bad} Sisi Bermasalah` : 'Semua Lolos Checklist';
-    badge.classList.toggle('is-bad', bad > 0);
-  }
-
-  lateInput.addEventListener('input', recalc);
-
-  sides.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const bad = btn.classList.toggle('is-bad');
-      btn.setAttribute('aria-pressed', String(bad));
-      $('.rt-side__d', btn).innerHTML = bad ? 'Ada kerusakan / lecet' : btn.dataset.ok;
-      recalc();
-    });
+  /* ================= 8. Event ================= */
+  el.rows.addEventListener('click', (e) => {
+    const tr = e.target.closest('tr[data-id]');
+    if (tr) selectReturn(tr.dataset.id);
   });
+  [el.search, el.status, el.branch].forEach((n) => n.addEventListener('input', () => {
+    if (n === el.status) chipFilter = '';
+    renderRows(); syncChips();
+  }));
+  el.chips.forEach((c) => c.addEventListener('click', () => {
+    chipFilter = c.dataset.returnChip; el.status.value = ''; renderRows(); syncChips();
+  }));
+  $$('input[name="returnBy"]').forEach((n) => n.addEventListener('change', toggleProxy));
+  [el.actual, el.region, el.damage].forEach((n) => n.addEventListener('input', recalc));
+  $$('.rp-photo').forEach((tile) => $('input', tile).addEventListener('change', (e) => {
+    const f = e.target.files[0];
+    if (!f) { tile.classList.remove('filled'); return; }
+    const img = $('img', tile);
+    img.src = URL.createObjectURL(f);
+    tile.classList.add('filled');
+  }));
+  $('#resetReturnBtn').addEventListener('click', () => { resetForm(); toast('Formulir diatur ulang.'); });
+  $('#saveReturnBtn').addEventListener('click', saveDraft);
+  el.finish.addEventListener('click', finish);
+  $('#rpReturnExport').addEventListener('click', exportCsv);
 
-  /* ---------- Keputusan validasi ---------- */
-  const radios  = $$('input[name="keputusan"]');
-  const note    = $('#adminNote');
-  const noteErr = $('#noteErr');
-  const btn     = $('#confirmBtn');
-  const label   = $('#confirmLabel');
-  const isReject = () => $('input[name="keputusan"]:checked').value === 'reject';
-
-  function syncDecision() {
-    const reject = isReject();
-    $$('.rt-opt').forEach((o) => o.classList.toggle('is-on', o.querySelector('input').checked));
-    btn.classList.toggle('rt-btn--danger', reject);
-    label.textContent = reject ? 'Tolak Delegasi & Tahan Jaminan' : 'Konfirmasi Validasi & Tutup Rental';
-    if (!reject) clearErr();
-  }
-  const clearErr = () => { note.classList.remove('is-invalid'); noteErr.hidden = true; };
-
-  radios.forEach((r) => r.addEventListener('change', syncDecision));
-  note.addEventListener('input', () => note.value.trim() && clearErr());
-
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.hidden = false;
-    clearTimeout(showToast.t);
-    showToast.t = setTimeout(() => (toast.hidden = true), 3000);
-  }
-
-  btn.addEventListener('click', () => {
-    if (isReject() && !note.value.trim()) {
-      note.classList.add('is-invalid');
-      noteErr.hidden = false;
-      note.focus();
-      return;
-    }
-    clearErr();
-
-    const rejected = isReject();
-    const hours = Math.min(99, Math.max(0, parseInt(lateInput.value, 10) || 0));
-    const badSides = sides.filter((s) => s.classList.contains('is-bad')).length;
-    const fine = hours * TARIF_TELAT_PER_JAM + badSides * DENDA_PER_SISI_RUSAK;
-
-    if (store) {
-      const transactions = store.getTransactions();
-      const trx = transactions.find(item => item.id === activeReturn.id);
-      if (trx) {
-        trx.status = rejected ? 'Terkonfirmasi' : 'Selesai';
-        trx.fines = { late: hours * TARIF_TELAT_PER_JAM, region: 0, damage: badSides * DENDA_PER_SISI_RUSAK };
-        store.saveTransactions(transactions);
-      }
-
-      const rentals = store.getRentals();
-      const rental = rentals.find(item => item.id === activeReturn.id);
-      if (rental) {
-        rental.status = rejected ? 'Dalam Penyewaan' : 'Selesai';
-        rental.fine = fine;
-        store.saveRentals(rentals);
-      }
-
-      const returns = store.getReturns();
-      const ret = returns.find(item => item.id === activeReturn.id);
-      if (ret) {
-        ret.status = rejected ? 'Menunggu Pemeriksaan' : 'Selesai';
-        ret.fine = fine;
-        ret.notes = note.value.trim();
-        store.saveReturns(returns);
-      }
-    }
-
-    showToast(rejected ? 'Delegasi ditolak. Jaminan ditahan.' : 'Pengembalian divalidasi. Rental ditutup.');
-  });
-
-  note.addEventListener('input', () => { note.dataset.touched = '1'; });
-
-  /* ---------- Modal pratinjau ---------- */
-  const modal = $('#docModal');
-  let opener = null;
-  const open = (title, from) => { opener = from; $('#docTitle').textContent = title; modal.hidden = false; $('#docClose').focus(); };
-  const close = () => { modal.hidden = true; opener && opener.focus(); };
-
-  $$('[data-preview]').forEach((b) => b.addEventListener('click', () => open(b.dataset.preview, b)));
-  $('#docClose').addEventListener('click', close);
-  modal.addEventListener('click', (e) => e.target === modal && close());
-  document.addEventListener('keydown', (e) => e.key === 'Escape' && !modal.hidden && close());
-
-  syncDecision();
-  recalc();
+  /* ================= 9. Mulai ================= */
+  renderStats();
+  renderRows();
+  selectReturn((RETURNS.find((r) => r.base !== 'Selesai') || RETURNS[0]).id, false);
 })();

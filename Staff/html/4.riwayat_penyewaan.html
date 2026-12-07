@@ -26,149 +26,183 @@
 
   <div class="flex min-h-screen w-full overflow-x-clip">
 
-    <!-- SIDEBAR STAFF + BACKDROP (sidebar.js) -->
+    <!-- SIDEBAR + BACKDROP (sidebar.js) -->
     <script src="../js/sidebar.js" data-role="staff" data-active="riwayat"></script>
 
     <div class="flex-1 flex flex-col min-w-0 w-full">
 
-    <div class="flex-1 flex flex-col min-w-0 w-full">
-      <!-- Top Header Bar (Disesuaikan dengan tombol toggle sidebar dari dashboard) -->
+      <!-- Top Header Bar -->
       <header class="bg-white border-b border-gray-100 px-4 sm:px-7 py-3.5 flex items-center justify-between gap-4 sticky top-0 z-20 w-full">
         <div class="flex items-center gap-3 flex-1 max-w-2xl">
-          <!-- Tombol Buka/Tutup Sidebar (hanya tampil di HP; di desktop klik logo/nama RYOKOU di sidebar) -->
+          <!-- Tombol Buka/Tutup Sidebar (hanya tampil di HP; di desktop pakai tombol di sidebar) -->
           <button id="toggleSidebarBtn" type="button" title="Buka / Tutup Menu Sidebar" class="lg:hidden p-2.5 rounded-xl bg-[#F3F2F0] hover:bg-[#E7E5E2] text-[#0C4651] transition-colors shrink-0 flex items-center justify-center">
             <svg id="toggleIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="16" rx="2.5" />
-              <line x1="9" y1="4" x2="9" y2="20" />
+              <rect x="3" y="4" width="18" height="16" rx="2.5" /><line x1="9" y1="4" x2="9" y2="20" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l-2 2 2 2" />
             </svg>
             <svg id="toggleIconClosed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="16" rx="2.5" />
-              <line x1="9" y1="4" x2="9" y2="20" />
+              <rect x="3" y="4" width="18" height="16" rx="2.5" /><line x1="9" y1="4" x2="9" y2="20" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 10l2 2-2 2" />
             </svg>
           </button>
         </div>
 
+        <!-- Profil (profile.js) -->
         <script src="../js/profile.js" data-name="Pegawai_001" data-email="pegawai001@gmail.com" data-role="Staff" data-initials="P1"></script>
       </header>
 
-      <!-- ==================== VIEW: RIWAYAT PENYEWAAN ==================== -->
-      <main id="view-riwayat" class="content w-full flex-1">
+      <!-- ==================== VIEW: RIWAYAT PENYEWAAN (struktur = halaman admin) ==================== -->
+      <main id="view-riwayat" class="rh-content w-full flex-1">
 
-        <div class="rw-head">
-          <div class="rw-head__main">
-            <div class="rw-eyebrow"><span><i></i>OPERASIONAL ARMADA • ARSIP &amp; REKAPITULASI</span><em>Tahun Operasional 2026</em></div>
-            <h1>Riwayat Penyewaan <span class="rw-ok">Arsip Terverifikasi</span></h1>
-            <p>Arsip seluruh riwayat transaksi penyewaan motor yang telah selesai maupun dibatalkan, lengkap dengan rekaman status pemesanan, log waktu serah-terima/pengembalian, dan riwayat bukti pembayaran.</p>
+        <!-- Breadcrumb -->
+        <nav class="rh-breadcrumb" aria-label="Breadcrumb">
+          <a href="0.Dahboard.html">Dashboard</a><span>›</span>
+          <span>Operasional</span><span>›</span>
+          <span class="current">Riwayat Penyewaan</span>
+        </nav>
+
+        <!-- Heading -->
+        <div class="rh-heading">
+          <div>
+            <h1>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2"/><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/></svg>
+              Riwayat Penyewaan
+            </h1>
+            <p>Arsip seluruh transaksi penyewaan beserta status pembayaran, denda, dan alur penyelesaiannya.</p>
           </div>
-          <div class="rw-head__act rw-noprint">
-            <div class="rw-head__row">
-              <button type="button" class="rw-btn rw-btn--ghost" id="periodLabel"><svg viewBox="0 0 24 24" class="stroke"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>1 Okt 2026 – 31 Okt 2026</button>
-              <button type="button" class="rw-btn rw-btn--line" id="exportBtn"><svg viewBox="0 0 24 24" class="stroke"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Ekspor Laporan</button>
-            </div>
-            <button type="button" class="rw-btn rw-btn--dark" id="printBtn"><svg viewBox="0 0 24 24" class="stroke"><path d="M7 9V3h10v6M7 17H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2M7 14h10v7H7z"/></svg>Cetak Rekap</button>
+          <div class="rh-heading__actions">
+            <button type="button" class="rh-btn" id="rpHistoryExport">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4M4 20h16"/></svg>Ekspor Riwayat
+            </button>
           </div>
         </div>
 
-        <!-- KPI -->
-        <section class="rw-kpis">
-          <article class="rw-kpi rw-kpi--teal">
-            <div class="rw-kpi__top"><span>TOTAL TRANSAKSI ARSIP</span><i class="rw-kpi__ico"><svg viewBox="0 0 24 24" class="stroke"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg></i></div>
-            <strong id="kpiTotal">13</strong>
-            <p><b class="rw-up"><svg viewBox="0 0 24 24" class="stroke"><path d="M4 16l6-6 4 4 6-7"/></svg>Data kanonik</b><small>sinkron dengan Admin</small></p>
-          </article>
-          <article class="rw-kpi rw-kpi--gold">
-            <div class="rw-kpi__top"><span>TOTAL OMZET TERKUMPUL</span><i class="rw-kpi__ico rw-kpi__ico--gold"><svg viewBox="0 0 24 24" class="stroke"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></i></div>
-            <strong class="rw-money"><small>Rp</small><span id="kpiRevenue">0</span></strong>
-            <p><b class="rw-up"><svg viewBox="0 0 24 24" class="stroke"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>100% Terekonsiliasi</b><small>Kas &amp; Gateway</small></p>
-          </article>
-          <article class="rw-kpi rw-kpi--green">
-            <div class="rw-kpi__top"><span>SELESAI TEPAT WAKTU</span><i class="rw-kpi__ico rw-kpi__ico--green"><svg viewBox="0 0 24 24" class="stroke"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></i></div>
-            <strong><span id="kpiOnTime">0</span> <em class="rw-chip">Rasio Prima</em></strong>
-            <div class="rw-meter" role="img" aria-label="92 persen"><i style="width:92%"></i></div>
-            <p><small>Tanpa penalti / kerusakan</small><small><b id="kpiOnTimeUnits">0 Unit</b></small></p>
-          </article>
-          <article class="rw-kpi rw-kpi--red">
-            <div class="rw-kpi__top"><span>PENGEMBALIAN BERMASALAH</span><i class="rw-kpi__ico rw-kpi__ico--red"><svg viewBox="0 0 24 24" class="stroke"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"/></svg></i></div>
-            <strong class="rw-bad"><span id="kpiIssues">0</span> <small>Unit</small></strong>
-            <p><small>Perlu pemeriksaan</small><small class="rw-bad" id="kpiFines">+Rp 0 denda</small></p>
-          </article>
+        <!-- Statistik -->
+        <section class="rh-stats">
+          <div class="rh-card rh-stat">
+            <span class="rh-stat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg></span>
+            <div><strong id="rpHistoryTotal">0</strong><span>Total Transaksi</span><small>Seluruh arsip penyewaan</small></div>
+          </div>
+          <div class="rh-card rh-stat">
+            <span class="rh-stat__icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span>
+            <div><strong id="rpHistoryDone">0</strong><span>Selesai</span><small>Unit sudah dikembalikan</small></div>
+          </div>
+          <div class="rh-card rh-stat">
+            <span class="rh-stat__icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span>
+            <div><strong id="rpHistoryCancel">0</strong><span>Dibatalkan</span><small>Pesanan tidak dilanjutkan</small></div>
+          </div>
+          <div class="rh-card rh-stat">
+            <span class="rh-stat__icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+            <div><strong id="rpHistoryRevenue" class="rh-stat__money">Rp 0</strong><span>Total Pendapatan</span><small>Dari transaksi selesai</small></div>
+          </div>
+          <div class="rh-card rh-stat">
+            <span class="rh-stat__icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"/></svg></span>
+            <div><strong id="rpHistoryFine" class="rh-stat__money">Rp 0</strong><span>Total Denda</span><small>Keterlambatan &amp; kerusakan</small></div>
+          </div>
         </section>
 
-        <!-- Filter + Tabel -->
-        <section class="rw-panel">
-          <div class="rw-filters rw-noprint">
-            <label class="rw-search"><svg viewBox="0 0 24 24" class="stroke"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
-              <input type="search" id="fSearch" placeholder="Cari ID, nama, atau motor" aria-label="Cari transaksi"></label>
-            <select id="fPlat" aria-label="Filter plat motor"><option value="">Semua Plat Motor</option></select>
-            <select id="fStatus" aria-label="Filter status">
-              <option value="">Semua Status (Selesai, Dibatalkan, Denda)</option>
-              <option value="done">Selesai / Lunas</option>
-              <option value="fine">Selesai + Denda Lunas</option>
-              <option value="cancel">Dibatalkan</option>
-            </select>
-            <select id="fMetode" aria-label="Filter metode pembayaran"><option value="">Semua Metode Pembayaran</option></select>
-            <select id="fBulan" aria-label="Filter periode">
-              <option value="2026-10">Bulan Ini (Oktober 2026)</option>
-              <option value="">Semua Periode</option>
-            </select>
-            <button type="button" class="rw-reset" id="fReset" title="Atur ulang filter" aria-label="Atur ulang filter"><svg viewBox="0 0 24 24" class="stroke"><path d="M4 12a8 8 0 018-8 8 8 0 016 3M20 4v4h-4M20 12a8 8 0 01-14 5M4 20v-4h4"/></svg></button>
+        <!-- Tabel riwayat -->
+        <section class="rh-card">
+          <div class="rh-card__head">
+            <div><h2>Daftar Riwayat Transaksi</h2><p>Klik baris atau tombol Detail untuk melihat alur penyewaan.</p></div>
           </div>
 
-          <div class="rw-scroll">
-            <table class="rw-table">
-              <thead><tr>
-                <th>ID TRANSAKSI &amp; BOOKING</th><th>DATA PELANGGAN</th><th>UNIT MOTOR &amp; PLAT</th>
-                <th>DURASI &amp; PENGEMBALIAN</th><th>TOTAL &amp; METODE</th><th>STATUS PESANAN</th><th class="rw-noprint">AKSI &amp; BUKTI</th>
-              </tr></thead>
-              <tbody id="rows"></tbody>
+          <div class="rh-toolbar">
+            <div class="rh-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="search" id="rpHistorySearch" class="rh-input" placeholder="Cari ID, nama, motor, atau no. polisi..." />
+            </div>
+            <select id="rpHistoryStatus" class="rh-input rh-input--auto" aria-label="Filter status">
+              <option value="">Semua Status</option>
+              <option>Menunggu Verifikasi</option><option>Dalam Penyewaan</option><option>Selesai</option><option>Dibatalkan</option>
+            </select>
+            <select id="rpHistoryBranch" class="rh-input rh-input--auto" aria-label="Filter cabang">
+              <option value="">Semua Cabang</option>
+              <option>Batu · Sarimun</option><option>Batu · Diponegoro</option><option>Malang · Lowokwaru</option><option>Malang · Klojen</option>
+            </select>
+            <label class="rh-date"><span>Dari</span><input type="date" id="rpHistoryFrom" class="rh-input rh-input--auto" /></label>
+            <label class="rh-date"><span>Sampai</span><input type="date" id="rpHistoryTo" class="rh-input rh-input--auto" /></label>
+            <button type="button" class="rh-btn" id="rpHistoryReset" title="Atur ulang filter">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5"/></svg>Reset
+            </button>
+          </div>
+
+          <div class="rh-table-wrap">
+            <table class="rh-table">
+              <thead>
+                <tr>
+                  <th>ID Transaksi</th><th>Pelanggan</th><th>Unit Motor</th><th>Periode Sewa</th>
+                  <th>Total</th><th>Denda</th><th>Status</th><th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="rpHistoryRows"></tbody>
             </table>
           </div>
 
-          <div class="rw-foot rw-noprint">
-            <p id="pageInfo">Menampilkan 0 dari 0 transaksi</p>
-            <nav id="pager" aria-label="Halaman"></nav>
+          <div class="rh-footer">
+            <span id="rpHistoryInfo">Menampilkan 0 transaksi</span>
+            <div class="rh-pager">
+              <button type="button" class="rh-page-btn" id="rpHistoryPrev" aria-label="Halaman sebelumnya">‹</button>
+              <button type="button" class="rh-page-btn active" data-page-number="1">1</button>
+              <button type="button" class="rh-page-btn" data-page-number="2">2</button>
+              <button type="button" class="rh-page-btn" data-page-number="3">3</button>
+              <button type="button" class="rh-page-btn" id="rpHistoryNext" aria-label="Halaman berikutnya">›</button>
+            </div>
           </div>
-        </section>
-
-        <!-- Bawah -->
-        <section class="rw-bottom">
-          <article class="rw-card">
-            <div class="rw-card__head"><svg viewBox="0 0 24 24" class="stroke"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h2>Protokol Validasi Pengembalian Digital</h2><span class="rw-sop">SOP Berlaku</span></div>
-            <p class="rw-card__txt">Setiap riwayat transaksi yang tersimpan di sistem telah melalui tahap inspeksi 4 titik: kondisi fisik bodi, kilometer akhir, status tangki bensin, dan kelengkapan 2 unit helm standar SNI.</p>
-            <div class="rw-stats">
-              <div><small>TINGKAT KETEPATAN</small><strong class="rw-up" id="kpiAccuracy">100%</strong><small>Sesuai jam booking</small></div>
-              <div><small>BEBAS INSIDEN BERAT</small><strong>100%</strong><small>No kecelakaan parah</small></div>
-              <div><small>DIGITAL RECEIPT QRIS</small><strong id="kpiDigital">13 / 13</strong><small>Arsip foto &amp; log rapi</small></div>
-            </div>
-            <div class="rw-card__foot"><small>Sinkronisasi basis data terakhir: <span id="kpiSync">3 Desember 2026</span></small><a href="#">Lihat Log Audit Sistem ›</a></div>
-          </article>
-
-          <article class="rw-fav">
-            <div class="rw-fav__top"><small>ARMADA FAVORIT BULAN INI</small><svg viewBox="0 0 24 24" class="stroke"><circle cx="12" cy="12" r="9"/><path d="M12 8l1.5 3 3.5.5-2.5 2.5.6 3.5L12 16l-3.1 1.5.6-3.5L7 11.5 10.5 11z"/></svg></div>
-            <h2>Honda Vario 125 Street</h2>
-            <p>Mencatatkan 64 siklus rental selesai dengan tingkat kepuasan pelanggan 4.9/5.0.</p>
-            <div class="rw-fav__img">
-              <svg viewBox="0 0 160 70" role="img" aria-label="Honda Vario 125 Street di showroom"><defs><linearGradient id="fv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6a5a43"/><stop offset="1" stop-color="#2d3b3c"/></linearGradient></defs><rect width="160" height="70" fill="url(#fv)"/><rect y="52" width="160" height="18" fill="#1c2a2c"/><circle cx="58" cy="54" r="10" fill="#0f1416"/><circle cx="108" cy="54" r="10" fill="#0f1416"/><path d="M50 46c4-12 14-18 26-18h16c6 0 9 3 11 9l7 12-13 2-5-7H64l-9 7z" fill="#1a2025"/></svg>
-              <span>Plat N 4421 MN</span>
-            </div>
-            <div class="rw-fav__foot"><small>Ketersediaan: Ready Pool A</small><b>Siap Disewa Kembali</b></div>
-          </article>
         </section>
       </main>
     </div>
   </div>
 
-  <!-- Modal bukti -->
-  <div class="rw-modal" id="proofModal" hidden>
-    <div class="rw-modal__box" role="dialog" aria-modal="true" aria-labelledby="proofTitle">
-      <div class="rw-modal__head"><h3 id="proofTitle">Bukti Transaksi</h3>
-        <button type="button" id="proofClose" aria-label="Tutup"><svg viewBox="0 0 24 24" class="stroke"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-      <dl class="rw-modal__list" id="proofBody"></dl>
+  <!-- Modal detail transaksi (tanpa Bootstrap) -->
+  <div class="rh-modal" id="riwayatDetailModal" hidden>
+    <div class="rh-modal__box" role="dialog" aria-modal="true" aria-labelledby="rhModalTitle">
+      <div class="rh-modal__head">
+        <div>
+          <h3 id="rhModalTitle">Detail Transaksi <span data-history-field="id">—</span></h3>
+          <span class="rh-pill gray" data-history-field="statusBadge">—</span>
+        </div>
+        <button type="button" id="rhModalClose" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="rh-modal__body">
+        <div class="rh-modal__cols">
+          <div>
+            <dl class="rh-modal-kv">
+              <dt>ID Transaksi</dt><dd data-history-field="id">—</dd>
+              <dt>Pelanggan</dt><dd data-history-field="customer">—</dd>
+              <dt>No. HP</dt><dd data-history-field="phone">—</dd>
+              <dt>Unit Motor</dt><dd data-history-field="motor">—</dd>
+              <dt>Cabang</dt><dd data-history-field="branch">—</dd>
+              <dt>Periode Sewa</dt><dd data-history-field="period">—</dd>
+              <dt>Status</dt><dd data-history-field="status">—</dd>
+              <dt>Pembayaran</dt><dd data-history-field="payment">—</dd>
+            </dl>
+            <div class="rh-modal-stats">
+              <div><small>Total Sewa</small><strong data-history-field="total">—</strong></div>
+              <div><small>Denda</small><strong data-history-field="fine">—</strong></div>
+              <div><small>Total Akhir</small><strong data-history-field="grand">—</strong></div>
+            </div>
+          </div>
+          <div>
+            <h4 class="rh-modal__sub">Alur Transaksi</h4>
+            <ul class="rh-timeline" id="rpHistoryTimeline"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="rh-modal__foot">
+        <button type="button" class="rh-btn" id="rhModalCancel">Tutup</button>
+        <a class="rh-btn primary" id="rpHistoryInvoiceBtn" href="6.invoice.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Lihat Invoice
+        </a>
+      </div>
     </div>
   </div>
-  <div class="rw-toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="rpToast" class="rh-toast" role="status" aria-live="polite"></div>
 
   <script src="../../Admin/js/ryokou-store.js"></script>
   <script src="../js/dashboard.js"></script>

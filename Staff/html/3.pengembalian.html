@@ -32,205 +32,308 @@
     <div class="flex-1 flex flex-col min-w-0 w-full">
 
       <!-- Top Header Bar (sama dengan halaman lain) -->
-    <div class="flex-1 flex flex-col min-w-0 w-full">
-      <!-- Top Header Bar (Disesuaikan dengan tombol toggle sidebar dari dashboard) -->
       <header class="bg-white border-b border-gray-100 px-4 sm:px-7 py-3.5 flex items-center justify-between gap-4 sticky top-0 z-20 w-full">
         <div class="flex items-center gap-3 flex-1 max-w-2xl">
-          <!-- Tombol Buka/Tutup Sidebar (hanya tampil di HP; di desktop klik logo/nama RYOKOU di sidebar) -->
+          <!-- Tombol Buka/Tutup Sidebar (hanya tampil di HP; di desktop pakai tombol di sidebar) -->
           <button id="toggleSidebarBtn" type="button" title="Buka / Tutup Menu Sidebar" class="lg:hidden p-2.5 rounded-xl bg-[#F3F2F0] hover:bg-[#E7E5E2] text-[#0C4651] transition-colors shrink-0 flex items-center justify-center">
             <svg id="toggleIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="16" rx="2.5" />
-              <line x1="9" y1="4" x2="9" y2="20" />
+              <rect x="3" y="4" width="18" height="16" rx="2.5" /><line x1="9" y1="4" x2="9" y2="20" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l-2 2 2 2" />
             </svg>
             <svg id="toggleIconClosed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="16" rx="2.5" />
-              <line x1="9" y1="4" x2="9" y2="20" />
+              <rect x="3" y="4" width="18" height="16" rx="2.5" /><line x1="9" y1="4" x2="9" y2="20" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 10l2 2-2 2" />
             </svg>
           </button>
         </div>
 
+        <!-- Profil (profile.js) -->
         <script src="../js/profile.js" data-name="Pegawai_001" data-email="pegawai001@gmail.com" data-role="Staff" data-initials="P1"></script>
       </header>
 
       <!-- ==================== VIEW: PENGEMBALIAN ==================== -->
-      <main id="view-pengembalian" class="content w-full flex-1">
+      <main id="view-pengembalian" class="w-full p-4 sm:p-6 lg:px-7 lg:py-6 space-y-5 flex-1">
 
-        <div class="rt-head">
-          <div>
-            <h1>Pengembalian Unit Motor</h1>
-            <p>Validasi pengembalian unit, inspeksi fisik kondisi motor, dan pemeriksaan legalitas berkas delegasi pengembalian pihak ketiga.</p>
+        <!-- Breadcrumb -->
+        <nav class="flex items-center gap-2 text-[12px] text-gray-400 font-medium" aria-label="Breadcrumb">
+          <a href="0.Dahboard.html" class="hover:text-[#0C4651]">Dashboard</a><span>›</span>
+          <span>Operasional</span><span>›</span>
+          <span class="text-[#0C4651] font-semibold">Pengembalian</span>
+        </nav>
+
+        <!-- Heading -->
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="min-w-0">
+            <h1 class="flex items-center gap-2.5 text-[24px] font-extrabold text-gray-900 tracking-tight">
+              <svg class="w-6 h-6 text-[#0C4651]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/></svg>
+              Pengembalian Motor
+            </h1>
+            <p class="mt-1 text-[13px] text-gray-500 max-w-2xl">Periksa kondisi unit, verifikasi pihak pengembalian, hitung denda, dan tutup transaksi penyewaan.</p>
           </div>
-          <div class="rt-head__side">
-            <span class="rt-flag"><i></i>PERLU REVIEW KHUSUS (DELEGASI)</span>
-            <a class="rt-btn rt-btn--soft" href="#"><svg viewBox="0 0 24 24" class="stroke"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Daftar Transaksi</a>
+          <div class="flex flex-wrap gap-2.5">
+            <a class="rp-btn" href="1.info_penyewaan.html">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></svg>Info Penyewaan
+            </a>
+            <button type="button" class="rp-btn" id="rpReturnExport">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M4 20h16"/></svg>Ekspor Daftar
+            </button>
           </div>
         </div>
 
-        <div class="rt-grid">
+        <!-- Row 1: statistik -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+          <div class="rp-card !p-5 flex items-center gap-4">
+            <span class="w-11 h-11 rounded-xl bg-[#FEF6E6] text-[#E59500] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2.5"/><path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/></svg>
+            </span>
+            <div class="min-w-0"><strong id="rpReturnToday" class="block text-[26px] font-extrabold text-gray-900 leading-none">0</strong><span class="block mt-1.5 text-[12.5px] font-semibold text-gray-600">Jadwal Pengembalian Hari Ini</span><small class="text-[11px] text-gray-400">Berdasarkan jadwal sewa</small></div>
+          </div>
+          <div class="rp-card !p-5 flex items-center gap-4">
+            <span class="w-11 h-11 rounded-xl bg-[#E6F2F4] text-[#0C4651] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 4V3h6v1M9 13l2 2 4-4"/></svg>
+            </span>
+            <div class="min-w-0"><strong id="rpReturnWaiting" class="block text-[26px] font-extrabold text-gray-900 leading-none">0</strong><span class="block mt-1.5 text-[12.5px] font-semibold text-gray-600">Menunggu Pemeriksaan</span><small class="text-[11px] text-gray-400">Perlu tindak lanjut</small></div>
+          </div>
+          <div class="rp-card !p-5 flex items-center gap-4">
+            <span class="w-11 h-11 rounded-xl bg-[#FEECEC] text-[#EF4444] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l10 18H2zM12 10v5M12 18v.01"/></svg>
+            </span>
+            <div class="min-w-0"><strong id="rpReturnLate" class="block text-[26px] font-extrabold text-gray-900 leading-none">0</strong><span class="block mt-1.5 text-[12.5px] font-semibold text-gray-600">Terlambat</span><small class="text-[11px] text-gray-400">Denda otomatis berjalan</small></div>
+          </div>
+          <div class="rp-card !p-5 flex items-center gap-4">
+            <span class="w-11 h-11 rounded-xl bg-[#E8F8F0] text-[#10B981] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 12l3 3 5-6"/></svg>
+            </span>
+            <div class="min-w-0"><strong id="rpReturnDone" class="block text-[26px] font-extrabold text-gray-900 leading-none">0</strong><span class="block mt-1.5 text-[12.5px] font-semibold text-gray-600">Selesai Dikembalikan</span><small class="text-[11px] text-gray-400">Unit siap disewakan lagi</small></div>
+          </div>
+        </section>
 
-          <!-- ============ KOLOM KIRI ============ -->
-          <div class="rt-col">
-
-            <!-- Informasi Sewa -->
-            <section class="rt-card">
-              <div class="rt-unit">
-                <div class="rt-photo">
-                  <img id="rtPhoto"
-                       src="../assets/motor/honda-vario.png"
-                       alt="Honda Vario 2024"
-                       loading="lazy"
-                       onerror="this.onerror=null; this.src='../assets/motor/placeholder.svg'">
-                  <span class="rt-plate" id="rtPlate">N 4421 MN</span>
-                </div>
-
-                <div>
-                  <span class="rt-eyebrow">MATIK PREMIUM FLEET</span>
-                  <h3 id="rtMotor">Honda Vario 125 Street 2024</h3>
-                  <p class="rt-meta">Warna: Matte Titanium • Helm 2 Pcs • Jas Hujan 2 Pcs</p>
-                  <dl class="rt-kv">
-                    <dt>Penyewa Asli:</dt><dd id="rtCustomer">Hash Aurelia</dd>
-                    <dt>No. KTP Asli:</dt><dd class="rt-mono">3578210908870003</dd>
-                    <dt>Kontak Terdaftar:</dt><dd id="rtPhone">+62 812-8888-7777</dd>
-                    <dt>Durasi Sewa:</dt><dd id="rtDuration">24 Apr - 26 Apr 2025 (2 Hari)</dd>
-                  </dl>
-                </div>
-              </div>
-            </section>
-
-            <!-- Kondisi Fisik & Denda -->
-            <section class="rt-card">
-              <div class="rt-card__head">
-                <span class="rt-ico rt-ico--soft"><svg viewBox="0 0 24 24" class="stroke"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12l3 3 5-6"/></svg></span>
-                <div><h2>Kondisi Fisik &amp; Kalkulator Denda Check-in</h2><small>Inspeksi bodi interaktif &amp; kalkulasi biaya keterlambatan realtime</small></div>
-                <span class="rt-pill" id="checkBadge">Semua Lolos Checklist</span>
-              </div>
-
-              <div class="rt-metrics">
-                <div class="rt-tile">
-                  <div class="rt-tile__top"><span class="rt-tile__title"><svg viewBox="0 0 24 24" class="stroke"><path d="M5 20V5a1 1 0 011-1h6a1 1 0 011 1v15M3 20h12M13 9h2a2 2 0 012 2v5a1.5 1.5 0 003 0V9l-3-3"/></svg>Tingkat BBM Kembali</span><span class="rt-pill">8/8 Bar (Penuh)</span></div>
-                  <div class="rt-bar" role="img" aria-label="BBM penuh"><i style="width:100%"></i></div>
-                  <small>Sesuai kondisi serah awal (Full-to-Full)</small>
-                </div>
-                <div class="rt-tile">
-                  <div class="rt-tile__top"><span class="rt-tile__title"><svg viewBox="0 0 24 24" class="stroke"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-3"/></svg>Odometer Masuk</span><b class="rt-mono">14.280 KM</b></div>
-                  <div class="rt-kv rt-kv--tight"><span>Odo Pinjam: 14.120 KM</span><span class="rt-right">Pemakaian: +160 KM</span></div>
-                  <small class="rt-good">Dalam toleransi pemakaian harian Malang Raya</small>
-                </div>
-              </div>
-
-              <div class="rt-late">
-                <span class="rt-ico rt-ico--soft"><svg viewBox="0 0 24 24" class="stroke"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-                <div><b>Waktu Keterlambatan Pengembalian</b><small>Tarif overtime: <b id="rtLateRate">Rp 20.000 / jam</b> (Toleransi 15 menit)</small></div>
-                <label class="rt-late__in"><small>Durasi Telat:</small>
-                  <span><input type="number" id="lateHours" min="0" max="99" value="0" inputmode="numeric" aria-label="Durasi telat dalam jam"><em>Jam</em></span>
-                </label>
-                <b class="rt-late__fee" id="lateFee">Rp 0</b>
-              </div>
-
-              <div class="rt-insp__head"><b>INSPEKSI BODI 4 SISI (KLIK UNTUK CATAT KERUSAKAN)</b><small>Klik tombol kartu untuk toggle kondisi</small></div>
-              <div class="rt-sides" id="sides">
-                <button type="button" class="rt-side" aria-pressed="false" data-ok="Headlamp &amp; Spakbor mulus"><span class="rt-side__t"><svg viewBox="0 0 24 24" class="stroke rt-i-ok"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><svg viewBox="0 0 24 24" class="stroke rt-i-bad"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg>Depan</span><span class="rt-side__d">Headlamp &amp; Spakbor mulus</span></button>
-                <button type="button" class="rt-side" aria-pressed="false" data-ok="Cover knalpot utuh"><span class="rt-side__t"><svg viewBox="0 0 24 24" class="stroke rt-i-ok"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><svg viewBox="0 0 24 24" class="stroke rt-i-bad"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg>Kanan</span><span class="rt-side__d">Cover knalpot utuh</span></button>
-                <button type="button" class="rt-side" aria-pressed="false" data-ok="CVT cover mulus"><span class="rt-side__t"><svg viewBox="0 0 24 24" class="stroke rt-i-ok"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><svg viewBox="0 0 24 24" class="stroke rt-i-bad"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg>Kiri</span><span class="rt-side__d">CVT cover mulus</span></button>
-                <button type="button" class="rt-side" aria-pressed="false" data-ok="Lampu rem &amp; sein aktif"><span class="rt-side__t"><svg viewBox="0 0 24 24" class="stroke rt-i-ok"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><svg viewBox="0 0 24 24" class="stroke rt-i-bad"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg>Belakang</span><span class="rt-side__d">Lampu rem &amp; sein aktif</span></button>
-              </div>
-
-              <div class="rt-fine" aria-live="polite">
-                <span class="rt-fine__ico"><svg viewBox="0 0 24 24" class="stroke"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span>
-                <div><b>Kalkulasi Denda / Kerusakan</b><small id="fineNote">Tidak ada denda bodi maupun keterlambatan jam</small></div>
-                <div class="rt-fine__sum"><strong id="fineTotal">Rp 0</strong><small id="fineSub">Bebas Biaya Tambahan</small></div>
-              </div>
-            </section>
+        <!-- Row 2: antrean pengembalian -->
+        <section class="rp-card">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div><h2 class="rp-h2">Antrean Pengembalian</h2><p class="rp-hint">Klik baris untuk membuka formulir pemeriksaan di bawah.</p></div>
+            <span class="rp-pill bg-[#E6F2F4] text-[#0C4651]">4 Cabang RYOKOU</span>
           </div>
 
-          <!-- ============ KOLOM KANAN ============ -->
-          <section class="rt-card rt-verif">
-            <div class="rt-verif__top"><span class="rt-tier">VERIFIKASI TINGKAT 2</span><small>Formulir Petugas Pool</small></div>
-            <h2 class="rt-verif__title">Verifikasi Delegasi Pengembalian</h2>
-            <p class="rt-verif__sub">Prosedur khusus pengembalian tidak langsung oleh penyewa asli. Dokumen kuasa &amp; identitas wajib diverifikasi.</p>
-
-            <div class="rt-warn">
-              <svg viewBox="0 0 24 24" class="stroke"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg>
-              <div><b>Waspada Penipuan / Penggelapan Armada</b><p>Pastikan nomor kontak penyewa asli telah dikonfirmasi dan fisik KTP pihak perwakilan asli dicocokkan langsung.</p></div>
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <div class="relative flex-1 min-w-[220px]">
+              <svg class="w-[18px] h-[18px] text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+              <input type="search" id="rpReturnSearch" class="rp-in !pl-10" placeholder="Cari ID, nama, atau no. polisi..." />
             </div>
+            <select id="rpReturnStatus" class="rp-in !w-auto" aria-label="Filter status">
+              <option value="">Semua Status</option>
+              <option>Terjadwal</option><option>Menunggu Pemeriksaan</option><option>Dalam Pemeriksaan</option><option>Terlambat</option><option>Selesai</option>
+            </select>
+            <select id="rpReturnBranch" class="rp-in !w-auto" aria-label="Filter cabang">
+              <option value="">Semua Cabang</option>
+              <option>Batu · Sarimun</option><option>Batu · Diponegoro</option><option>Malang · Lowokwaru</option><option>Malang · Klojen</option>
+            </select>
+            <span class="text-[11.5px] font-medium text-gray-400" id="rpReturnInfo">Menampilkan 0 data</span>
+          </div>
 
-            <!-- A -->
-            <div class="rt-block">
-              <div class="rt-block__head"><span class="rt-letter">A</span><b>Identitas Pihak Perwakilan</b><span class="rt-present"><svg viewBox="0 0 24 24" class="stroke"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6M16 17l2 2 4-4"/></svg>Hadir Fisik</span></div>
-              <dl class="rt-kv rt-kv--rows">
-                <dt>Nama Lengkap:</dt><dd>Dimas Setiawan</dd>
-                <dt>Hubungan:</dt><dd>Rekan Kantor / Saudara</dd>
-                <dt>No. NIK KTP:</dt><dd class="rt-mono">3579081203990001</dd>
-                <dt>No. WhatsApp/Telp:</dt><dd>+62 813-9988-1234</dd>
+          <div class="mt-3 flex flex-wrap gap-2" id="rpReturnChips">
+            <button type="button" class="rp-chip active" data-return-chip="">Semua</button>
+            <button type="button" class="rp-chip" data-return-chip="Terjadwal">Terjadwal</button>
+            <button type="button" class="rp-chip" data-return-chip="Menunggu Pemeriksaan">Menunggu Pemeriksaan</button>
+            <button type="button" class="rp-chip" data-return-chip="Terlambat">Terlambat</button>
+            <button type="button" class="rp-chip" data-return-chip="Selesai">Selesai</button>
+          </div>
+
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[760px]">
+              <thead>
+                <tr class="bg-[#0C4651] text-white text-[12.5px] font-semibold">
+                  <th class="py-3 px-4 rounded-l-xl">ID Transaksi</th>
+                  <th class="py-3 px-4">Pelanggan</th>
+                  <th class="py-3 px-4">Unit Motor</th>
+                  <th class="py-3 px-4">Cabang</th>
+                  <th class="py-3 px-4">Jadwal Kembali</th>
+                  <th class="py-3 px-4 text-center">Status</th>
+                  <th class="py-3 px-4 rounded-r-xl text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="rpReturnRows" class="divide-y divide-gray-100 text-[13px] font-semibold text-gray-800"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Row 3: formulir pemeriksaan -->
+        <section id="rpReturnForm" class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+          <!-- Kiri -->
+          <div class="xl:col-span-7 space-y-5 min-w-0">
+
+            <article class="rp-card">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div><h2 class="rp-h2">Detail Penyewaan</h2><p class="rp-hint">Data ini menjadi dasar perhitungan tagihan akhir.</p></div>
+                <span id="rpReturnStatusPill" class="rp-pill bg-[#FEF3C7] text-[#B45309]"><span data-return-field="pillStatus">—</span></span>
+              </div>
+
+              <h3 class="rp-sec">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path stroke-linecap="round" d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>
+                Data Penyewa <span class="rp-step">Langkah 1</span>
+              </h3>
+              <dl class="rp-kv">
+                <dt>ID Penyewaan</dt><dd data-return-field="id">—</dd>
+                <dt>Nama Penyewa</dt><dd data-return-field="customer">—</dd>
+                <dt>No. HP</dt><dd data-return-field="phone">—</dd>
+                <dt>Jaminan Identitas</dt><dd data-return-field="guarantee">—</dd>
               </dl>
-              <div class="rt-thumbs">
-                <button type="button" class="rt-thumb" data-preview="Scan KTP Perwakilan">
-                  <svg viewBox="0 0 100 60" aria-hidden="true"><rect width="100" height="60" fill="#33475a"/><rect x="12" y="12" width="76" height="40" rx="4" fill="#dbe8f5"/><rect x="18" y="20" width="18" height="22" rx="2" fill="#9db4cc"/><rect x="42" y="22" width="40" height="4" fill="#9db4cc"/><rect x="42" y="30" width="32" height="4" fill="#b9cade"/><rect x="42" y="38" width="36" height="4" fill="#b9cade"/></svg>
-                  <b>Scan KTP Perwakilan</b><small>NIK Terverifikasi</small>
+              <div class="rp-alert mt-3">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>
+                <span>Verifikasi jaminan fisik (KTP/SIM) sebelum unit diserahkan kembali. Jaminan tidak disimpan digital.</span>
+              </div>
+
+              <h3 class="rp-sec">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3"/><circle cx="18.5" cy="17.5" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 17.5h5l2.5-6h-5l-2 3.5H5.5M14 11.5l-1.5-3.5H10"/></svg>
+                Unit &amp; Waktu Sewa <span class="rp-step">Langkah 2</span>
+              </h3>
+              <dl class="rp-kv">
+                <dt>Unit Motor</dt><dd data-return-field="motor">—</dd>
+                <dt>No. Polisi</dt><dd data-return-field="plate">—</dd>
+                <dt>Cabang</dt><dd data-return-field="branch">—</dd>
+                <dt>Periode Sewa</dt><dd data-return-field="period">—</dd>
+                <dt>Lokasi Pengembalian</dt><dd data-return-field="location">—</dd>
+                <dt>Total Sewa</dt><dd data-return-field="rentTotal">—</dd>
+                <dt>Tarif Denda / Jam</dt><dd data-return-field="lateRate">—</dd>
+              </dl>
+            </article>
+
+            <article class="rp-card">
+              <div><h2 class="rp-h2">Pemeriksaan Pengembalian</h2><p class="rp-hint">Lengkapi seluruh langkah sebelum transaksi ditutup.</p></div>
+
+              <h3 class="rp-sec">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+                1. Waktu Pengembalian
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div><label class="rp-lbl" for="returnDeadline">Jadwal Pengembalian</label><input type="datetime-local" class="rp-in" id="returnDeadline" readonly></div>
+                <div><label class="rp-lbl" for="returnActual">Waktu Pengembalian Aktual <span class="text-red-500">*</span></label><input type="datetime-local" class="rp-in" id="returnActual"></div>
+              </div>
+              <div class="rp-alert mt-3" id="rpLateInfo">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 8v.01M12 11v5"/></svg>
+                <span>Belum ada keterlambatan. Isi waktu pengembalian aktual untuk menghitung denda otomatis.</span>
+              </div>
+
+              <h3 class="rp-sec">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path stroke-linecap="round" d="M14 10h4M14 14h4M6 16c.5-1.5 1.5-2 3-2s2.5.5 3 2"/></svg>
+                2. Pihak yang Mengembalikan
+              </h3>
+              <div class="space-y-2.5">
+                <label class="rp-radio"><input type="radio" name="returnBy" id="returnBySelf" value="self" checked class="mt-1 accent-[#0C4651]"><span><strong>Penyewa sendiri</strong><small>Identitas dan jaminan sesuai dengan data pesanan.</small></span></label>
+                <label class="rp-radio"><input type="radio" name="returnBy" id="returnByProxy" value="proxy" class="mt-1 accent-[#0C4651]"><span><strong>Diwakilkan</strong><small>Wajib melampirkan surat pertanggungjawaban dan bukti penyewa tidak dapat hadir.</small></span></label>
+              </div>
+              <div class="hidden mt-3 rounded-xl border border-gray-100 bg-[#F8FAFB] p-4 space-y-3" id="rpProxyForm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div><label class="rp-lbl" for="proxyName">Nama Penerima Kuasa <span class="text-red-500">*</span></label><input type="text" class="rp-in" id="proxyName" placeholder="Nama lengkap penerima kuasa"></div>
+                  <div><label class="rp-lbl" for="proxyRelation">Hubungan dengan Penyewa <span class="text-red-500">*</span></label><input type="text" class="rp-in" id="proxyRelation" placeholder="Contoh: teman, saudara"></div>
+                  <div><label class="rp-lbl" for="proxyLetter">Surat Pertanggungjawaban <span class="text-red-500">*</span></label><input type="file" class="rp-in !py-2 file:mr-3 file:rounded-lg file:border-0 file:bg-[#0C4651] file:text-white file:px-3 file:py-1 file:text-[12px]" id="proxyLetter" accept="image/*,.pdf"></div>
+                  <div><label class="rp-lbl" for="proxyProof">Bukti Penyewa Tidak Hadir <span class="text-red-500">*</span></label><input type="file" class="rp-in !py-2 file:mr-3 file:rounded-lg file:border-0 file:bg-[#0C4651] file:text-white file:px-3 file:py-1 file:text-[12px]" id="proxyProof" accept="image/*,.pdf"></div>
+                </div>
+              </div>
+
+              <h3 class="rp-sec">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg>
+                3. Foto Kondisi Motor <span class="rp-step">4 sisi wajib</span>
+              </h3>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="rpPhotoGrid">
+                <label class="rp-photo"><input type="file" accept="image/*"><svg class="rp-cam w-6 h-6 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg><img alt="Pratinjau motor tampak depan"><span class="cap">Tampak Depan</span></label>
+                <label class="rp-photo"><input type="file" accept="image/*"><svg class="rp-cam w-6 h-6 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg><img alt="Pratinjau motor tampak belakang"><span class="cap">Tampak Belakang</span></label>
+                <label class="rp-photo"><input type="file" accept="image/*"><svg class="rp-cam w-6 h-6 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg><img alt="Pratinjau motor samping kiri"><span class="cap">Samping Kiri</span></label>
+                <label class="rp-photo"><input type="file" accept="image/*"><svg class="rp-cam w-6 h-6 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg><img alt="Pratinjau motor samping kanan"><span class="cap">Samping Kanan</span></label>
+              </div>
+
+              <h3 class="rp-sec">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 4V3h6v1M9 13l2 2 4-4"/></svg>
+                4. Kondisi &amp; Catatan
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div><label class="rp-lbl" for="returnCondition">Kondisi Unit</label><select class="rp-in" id="returnCondition"><option>Baik</option><option>Perlu Pemeriksaan</option><option>Rusak</option></select></div>
+                <div><label class="rp-lbl" for="returnOdometer">Kilometer Akhir</label><input type="number" class="rp-in" id="returnOdometer" placeholder="Contoh: 12480"></div>
+                <div><label class="rp-lbl" for="returnFuel">Kadar BBM</label><select class="rp-in" id="returnFuel"><option>Sesuai saat penyerahan</option><option>Kurang</option><option>Hampir habis</option></select></div>
+              </div>
+              <label class="rp-lbl mt-3" for="returnNote">Catatan Pemeriksaan</label>
+              <textarea class="rp-in" id="returnNote" rows="2" placeholder="Contoh: bodi depan tergores, rem belakang perlu disetel..."></textarea>
+
+              <div class="mt-5 pt-4 border-t border-gray-100 flex flex-wrap justify-end gap-2.5">
+                <button type="button" class="rp-btn" id="resetReturnBtn">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5"/></svg>Atur Ulang
                 </button>
-                <button type="button" class="rt-thumb" data-preview="Foto Serah-Terima">
-                  <svg viewBox="0 0 100 60" aria-hidden="true"><rect width="100" height="60" fill="#2b2f35"/><circle cx="34" cy="24" r="8" fill="#e4b790"/><path d="M18 56c0-14 7-20 16-20s16 6 16 20z" fill="#e8eaed"/><circle cx="68" cy="26" r="7" fill="#d9a67c"/><path d="M54 56c0-12 6-18 14-18s14 6 14 18z" fill="#4b5a6a"/></svg>
-                  <b>Foto Serah-Terima</b><small>Di Pool Ryokou</small>
+                <button type="button" class="rp-btn" id="saveReturnBtn">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg>Simpan Draft
+                </button>
+                <button type="button" class="rp-btn rp-btn-primary" id="finishReturnBtn">
+                  <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Selesaikan Pengembalian
                 </button>
               </div>
-            </div>
+            </article>
+          </div>
 
-            <!-- B -->
-            <div class="rt-block">
-              <div class="rt-block__head"><span class="rt-letter">B</span><b>Surat Kuasa &amp; Pertanggungjawaban</b><span class="rt-pill">Ada Materai Rp10.000</span></div>
-              <div class="rt-file">
-                <span class="rt-pdf">PDF</span>
-                <div><b>Surat_Kuasa_TRX00…</b><small>Digital Scan • 2.4 MB</small><small>• Klausul Penuh</small></div>
-                <button type="button" class="rt-btn rt-btn--dark rt-btn--sm" data-preview="Surat Kuasa"><svg viewBox="0 0 24 24" class="stroke"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Pratinjau</button>
+          <!-- Kanan -->
+          <div class="xl:col-span-5 space-y-5 min-w-0">
+
+            <article class="rp-card">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div><h2 class="rp-h2">Rincian Denda</h2><p class="rp-hint">Denda dihitung otomatis kecuali kerusakan unit.</p></div>
+                <span class="rp-pill bg-[#DCFCE7] text-[#15803D]">Tagihan Akhir</span>
               </div>
-            </div>
 
-            <!-- C -->
-            <div class="rt-block">
-              <div class="rt-block__head"><span class="rt-letter">C</span><b>Bukti Valid Penyewa Asli Berhalangan</b><span class="rt-pill">Medis Darurat</span></div>
-              <div class="rt-file">
-                <span class="rt-medic"><svg viewBox="0 0 24 24" class="stroke"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M12 9v7M8.5 12.5h7"/></svg></span>
-                <div><b>Surat_Keterangan_</b><small>RS Hermina Malang</small><small>• Dr. Anita, Sp.PD</small></div>
-                <button type="button" class="rt-btn rt-btn--line rt-btn--sm" data-preview="Surat Keterangan Medis"><svg viewBox="0 0 24 24" class="stroke"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>Lihat Bukti</button>
+              <div class="mt-3">
+                <div class="rp-fine-row">
+                  <label>Keterlambatan <small data-fine-field="hours">0 jam</small></label>
+                  <span data-fine-field="late">Rp 0</span>
+                </div>
+                <div class="rp-fine-row">
+                  <label class="flex items-start gap-2.5 cursor-pointer"><input type="checkbox" id="fineRegion" class="mt-1 accent-[#0C4651]"><span>Pelanggaran wilayah <small>Wilayah aman: Malang–Batu</small></span></label>
+                  <span data-fine-field="region">Rp 0</span>
+                </div>
+                <div class="rp-fine-row">
+                  <label for="fineDamage">Kerusakan unit <small>Diinput manual oleh pegawai</small></label>
+                  <input type="number" min="0" class="rp-in !w-36 text-right" id="fineDamage" value="0">
+                </div>
               </div>
-            </div>
 
-            <!-- Keputusan -->
-            <p class="rt-cap">KEPUTUSAN VALIDASI PENGEMBALIAN</p>
-            <div class="rt-opts" role="radiogroup" aria-label="Keputusan validasi pengembalian">
-              <label class="rt-opt is-on">
-                <input type="radio" name="keputusan" value="accept" checked><span class="rt-radio"></span>
-                <span><b>Setujui Pengembalian &amp; Delegasi Sah</b><small>Semua berkas sah, tanda tangan cocok, unit motor dalam kondisi baik tanpa sengketa.</small></span>
-              </label>
-              <label class="rt-opt rt-opt--bad">
-                <input type="radio" name="keputusan" value="reject"><span class="rt-radio"></span>
-                <span><b>Tolak Delegasi &amp; Tahan Jaminan</b><small>Dokumen palsu/tidak lengkap, atau perwakilan menolak diverifikasi identitasnya.</small></span>
-              </label>
-            </div>
+              <label class="rp-lbl mt-4" for="damageNote">Perkiraan Biaya / Catatan Kerusakan</label>
+              <textarea class="rp-in" id="damageNote" rows="2" placeholder="Contoh: penggantian spion Rp 85.000 (persetujuan perbaikan sendiri tercatat)"></textarea>
+              <label class="mt-3 flex items-start gap-2.5 text-[12px] font-medium text-gray-600 cursor-pointer"><input type="checkbox" id="repairApproval" class="mt-0.5 accent-[#0C4651]"> Penyewa diperkenankan memperbaiki sendiri (persetujuan pegawai)</label>
 
-            <label class="rt-cap" for="adminNote">CATATAN PEMERIKSAAN ADMIN / POOL STAFF</label>
-            <textarea id="adminNote" class="rt-note" rows="4">Surat kuasa bermaterai telah diverifikasi. Penyewa asli Hash Aurelia telah dikonfirmasi via panggilan video. Identitas pihak perwakilan cocok dengan KTP.</textarea>
-            <p class="rt-err" id="noteErr" role="alert" hidden>Catatan wajib diisi untuk menolak delegasi.</p>
+              <div class="rp-total bg-[#E6F2F4] text-[#0C4651]"><span>Total Denda</span><strong class="text-[15px]" data-fine-field="fineTotal">Rp 0</strong></div>
+              <div class="rp-total bg-[#F4F7F8] text-gray-600"><span>Total Sewa + Denda</span><strong class="text-[15px]" data-fine-field="grandTotal">Rp 0</strong></div>
+            </article>
 
-            <button type="button" class="rt-btn rt-btn--dark rt-btn--block" id="confirmBtn"><svg viewBox="0 0 24 24" class="stroke"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span id="confirmLabel">Konfirmasi Validasi &amp; Tutup Rental</span></button>
-            <a class="rt-call" id="rtCallLink" href="tel:+6281123456789"><svg viewBox="0 0 24 24" class="stroke"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span id="rtCallText">Hubungi Penyewa Asli (Hash Aurelia: +62 811-2345-6789)</span></a>
-          </section>
-        </div>
+            <article class="rp-card">
+              <div><h2 class="rp-h2">Alur Pengembalian</h2><p class="rp-hint">Status berjalan sesuai tahapan pemeriksaan.</p></div>
+              <ul class="rp-tl mt-4">
+                <li class="done"><strong>Penjemputan unit</strong><span>Pegawai menjemput di lokasi yang disepakati</span></li>
+                <li class="done"><strong>Verifikasi pihak pengembalian</strong><span>Penyewa sendiri / penerima kuasa</span></li>
+                <li class="current"><strong>Pemeriksaan 4 sisi &amp; denda</strong><span>Foto, kondisi, keterlambatan, wilayah, kerusakan</span></li>
+                <li><strong>Penyelesaian tagihan</strong><span>Invoice final &amp; bukti pembayaran</span></li>
+                <li><strong>Status motor diperbarui</strong><span>Tersedia atau masuk perbaikan</span></li>
+              </ul>
+            </article>
+
+            <article class="rp-card">
+              <div><h2 class="rp-h2">Kebijakan Pengembalian</h2><p class="rp-hint">Rujukan perhitungan denda RYOKOU.</p></div>
+              <ul class="mt-3 space-y-2.5 text-[12.5px] text-gray-600 leading-relaxed list-disc pl-5 marker:text-[#0C4651]">
+                <li>Denda keterlambatan = tarif per jam unit × jumlah jam keterlambatan (dibulatkan ke atas, toleransi 15 menit).</li>
+                <li>Pelanggaran batas wilayah aman Malang–Batu: <b>Rp 300.000</b>.</li>
+                <li>Kerusakan unit diganti sesuai perkiraan biaya perbaikan yang diinput pegawai, atau diperbaiki sendiri setelah mendapat persetujuan.</li>
+                <li>Pengembalian diwakilkan wajib menyertakan surat pertanggungjawaban dan bukti ketidakhadiran penyewa.</li>
+                <li>Jaminan KTP/SIM fisik dikembalikan setelah seluruh tagihan lunas.</li>
+              </ul>
+              <div class="mt-5 pt-4 border-t border-gray-100 flex justify-end">
+                <a class="rp-btn rp-btn-primary" href="6.invoice.html">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Lihat Invoice
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
       </main>
     </div>
   </div>
 
-  <!-- Modal pratinjau -->
-  <div class="rt-modal" id="docModal" hidden>
-    <div class="rt-modal__box" role="dialog" aria-modal="true" aria-labelledby="docTitle">
-      <div class="rt-modal__head"><h3 id="docTitle">Pratinjau</h3>
-        <button type="button" id="docClose" aria-label="Tutup"><svg viewBox="0 0 24 24" class="stroke"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-      <div class="rt-modal__body">Pratinjau berkas akan tampil di sini.<br><small>Hubungkan dengan file asli dari server.</small></div>
-    </div>
-  </div>
-  <div class="rt-toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div id="rpToast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 max-w-sm rounded-xl bg-[#0C4651] text-white text-[13px] font-semibold px-4 py-3 shadow-xl opacity-0 pointer-events-none translate-y-2 transition-all duration-200"></div>
 
   <script src="../../Admin/js/ryokou-store.js"></script>
   <script src="../js/dashboard.js"></script>
